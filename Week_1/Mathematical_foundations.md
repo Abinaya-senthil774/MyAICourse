@@ -1,4 +1,5 @@
-So, What is Mathematics? 
+# So, What is Mathematics? 
+
 An expression that is used to define the entities of a real world and it's relation with one another in a compact numerical format. 
 Numerical format in the sense, numbers itself are of various types like real numbers, Imaginary numbers, complex numbers. Each Number is stored as variables and constants depending on their ability to change their quantity. 
 
