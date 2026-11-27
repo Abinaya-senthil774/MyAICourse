@@ -30,3 +30,7 @@ The mathematical relationships and equations are assighned some output to each p
 
 Functions are of different types like the Linear and quadratic functions, Polynomial and rational functions, Exponential and logarithmic functions, Trigonometric functions, Composite(output of one function becomes the input of other function used in applications like transfer learning) and inverse functions, Piecewise functions and Multivariable functions.These functions plotted in the form of graphs and plots are transformed with operations like vertical translation, horizontal translation, vertical scaling, and relfections. 
 
+Graphs are important visual aspects to understand the mathematical setting of the system, changes made with operations. The graphs is a coordinate system of data points and directions. Data points in the system can be classified into the X axis of a system representing the independent variable and y axis represents the dependent variable. The coordinate system can be derived into frames for a robotic perspective to easily visualize direction. A robot system consists of world frame, base, frame, joint frame, and tool frame. 
+
+
+
