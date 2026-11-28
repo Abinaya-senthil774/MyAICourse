@@ -32,5 +32,14 @@ Functions are of different types like the Linear and quadratic functions, Polyno
 
 Graphs are important visual aspects to understand the mathematical setting of the system, changes made with operations. The graphs is a coordinate system of data points and directions. Data points in the system can be classified into the X axis of a system representing the independent variable and y axis represents the dependent variable. The coordinate system can be derived into frames for a robotic perspective to easily visualize direction. A robot system consists of world frame, base, frame, joint frame, and tool frame. 
 
-Graphs showcases data points in various forms based on the objective required, like the line graph showcases continous change over time, scatter plots shows relationships between two variables, bar graphs shows performance comparisons, histogram shows the disribution of data.Graphs can be of 2D and 3D representation
+Graphs showcases data points in various forms based on the objective required, like the line graph showcases continous change over time, scatter plots shows relationships between two variables, bar graphs shows performance comparisons, histogram shows the disribution of data.
+
+Graphs showcases various forms of data including the positions of robots, change in robot dynamics, all of these data points are stored under vectors, and collection of vectors are stored as matrices, these matrices are and its operations are covered under the module Linear Algebra.
+
+To reach the position the robot must produce a certain velocity and acceleration to move, the connection between the robot velocities, joint angles, is covered under the module Calculus. 
+
+An optimized trajectory is important to reach the position with minimal energy and time spent, to satify this objective optimization techniques is utilized. 
+
+All of the topics are covered in the course module wise. 
+
 

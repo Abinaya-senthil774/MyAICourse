@@ -27,3 +27,18 @@ Joint angles, Position and orientation, Velocity and acceleration, Force and tor
 
 A. Domain restriction is important in engineering because mathematical functions may produce results that are not physically possible or meaningful in real-world systems.
 Restricting the domain ensures that calculations remain within safe and practical operating limits.
+
+## Q6. What is the difference between a 2D and a 3D coordinate system?
+
+
+## Q7. What does the slope of a position-time graph represent?
+
+## Q8. What does a negative slope indicate?
+
+## Q9. What is the difference between a local minimum and a global minimum?
+
+## Q10. Why are contour plots useful in optimization?
+
+## Q11. Which graph would you use to study sensor noise distribution?
+
+## Q12. What is the difference between a world frame and a robot base frame?
