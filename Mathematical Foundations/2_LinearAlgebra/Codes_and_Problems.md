@@ -1,387 +1,376 @@
-## Solve these Manually
+# Codes and Problems
+ 
+## Problems
+ 
+## Vectors
+ 
 ### Problem 1: Vector magnitude
-
-Calculate the magnitude of:
-\[
-\vec A=
-\begin{bmatrix}
-6\\
-8
-\end{bmatrix}
-\]
-
+$\vec A=\begin{bmatrix}6\\8\end{bmatrix}$
+ 
+$$|\vec A|=\sqrt{6^2+8^2}=\sqrt{100}=\mathbf{10}$$
+ 
 ### Problem 2: Vector addition
-
-Given:
-\[
-\vec A=
-\begin{bmatrix}
-2\\
-5\\
-3
-\end{bmatrix}
-\]
-
-\[
-\vec B=
-\begin{bmatrix}
-4\\
-1\\
-6
-\end{bmatrix}
-\]
-
-Calculate:
-\[
-\vec A+\vec B
-\]
-
+$$\vec A+\vec B=\begin{bmatrix}2+4\\5+1\\3+6\end{bmatrix}=\begin{bmatrix}6\\6\\9\end{bmatrix}$$
+ 
 ### Problem 3: Dot product
-
-Calculate:
-\[
-\vec A\cdot\vec B
-\]
-
-For:
-\[
-\vec A=
-\begin{bmatrix}
-2\\
-3
-\end{bmatrix},
-\quad
-\vec B=
-\begin{bmatrix}
-4\\
-5
-\end{bmatrix}
-\]
-
+$$\vec A\cdot\vec B=2(4)+3(5)=8+15=\mathbf{23}$$
+ 
 ### Problem 4: Unit vector
-
-Normalize:
-\[
-A=
-\begin{bmatrix}
-6\\8
-\end{bmatrix}
-\]
-
+$$\hat A=\frac{\vec A}{|\vec A|}=\frac{1}{10}\begin{bmatrix}6\\8\end{bmatrix}=\begin{bmatrix}0.6\\0.8\end{bmatrix}$$
+ 
 ### Problem 5: Vector components
-
-Resolve a 200 N force acting at 60° to the horizontal into X and Y components.
-
+$$F_x=200\cos60^\circ=\mathbf{100\ N}$$
+$$F_y=200\sin60^\circ=100\sqrt3\approx\mathbf{173.2\ N}$$
+ 
+---
+ 
+## Matrices
+ 
 ### Problem 6: Matrix dimensions
-
-Given:
-\[
-A_{2\times3},\quad B_{3\times4}
-\]
-
-Can AB be calculated? What will be the dimensions of the result?
-
+$A_{2\times3}$ and $B_{3\times4}$: the inner dimensions match (3 = 3), so **yes, $AB$ can be calculated**. The result is **$2\times4$**.
+ 
 ### Problem 7: Matrix addition
-
-Calculate:
-\[
-A+B
-\]
-
-Where:
-\[
-A=
-\begin{bmatrix}
-1&3\\
-2&4
-\end{bmatrix}
-\]
-
-\[
-B=
-\begin{bmatrix}
-5&2\\
-6&1
-\end{bmatrix}
-\]
-
+$$A+B=\begin{bmatrix}1+5&3+2\\2+6&4+1\end{bmatrix}=\begin{bmatrix}6&5\\8&5\end{bmatrix}$$
+ 
 ### Problem 8: Matrix multiplication
-
-Calculate:
-\[
-AB
-\]
-
-Using the same matrices from Problem 7.
-
-### Problem 9: Matrix transpose
-
-Find:
-\[
-A^T
-\]
-
-Where:
-\[
-A=
-\begin{bmatrix}
-1&2&3\\
-4&5&6
-\end{bmatrix}
-\]
-
-### Problem 10: Robotics rotation
-
-A robot is located at:
-\[
-P=
-\begin{bmatrix}
-5\\
-2
-\end{bmatrix}
-\]
-
-Rotate it by 90° counterclockwise around the origin.
-
-Find its new position.
-
+$$AB=\begin{bmatrix}1&3\\2&4\end{bmatrix}\begin{bmatrix}5&2\\6&1\end{bmatrix}=\begin{bmatrix}1(5)+3(6)&1(2)+3(1)\\2(5)+4(6)&2(2)+4(1)\end{bmatrix}=\begin{bmatrix}23&5\\34&8\end{bmatrix}$$
+ 
+### Problem 9: Transpose
+$$A^T=\begin{bmatrix}1&4\\2&5\\3&6\end{bmatrix}$$
+ 
+### Problem 10: Robotics rotation (90° CCW)
+$$R=\begin{bmatrix}\cos90^\circ&-\sin90^\circ\\\sin90^\circ&\cos90^\circ\end{bmatrix}=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$$
+ 
+$$P'=RP=\begin{bmatrix}0(5)-1(2)\\1(5)+0(2)\end{bmatrix}=\begin{bmatrix}-2\\5\end{bmatrix}$$
+ 
+New position: **(−2, 5)**
+ 
 ### Problem 11: Neural network calculation
-
-Given:
-\[
-W=
-\begin{bmatrix}
-2&1\\
-1&3
-\end{bmatrix}
-\]
-
-\[
-x=
-\begin{bmatrix}
-2\\
-4
-\end{bmatrix}
-\]
-
-\[
-b=
-\begin{bmatrix}
-1\\
-2
-\end{bmatrix}
-\]
-
-Calculate:
-\[
-y=Wx+b
-\]
-
-### Problem 12 : Determinant
-
-Calculate:
-\[
-A=
-\begin{bmatrix}
-4&2\\
-3&5
-\end{bmatrix}
-\]
-
+$$Wx=\begin{bmatrix}2(2)+1(4)\\1(2)+3(4)\end{bmatrix}=\begin{bmatrix}8\\14\end{bmatrix},\qquad y=Wx+b=\begin{bmatrix}9\\16\end{bmatrix}$$
+ 
+---
+ 
+## Determinant, Inverse, Rank
+ 
+### Problem 12: Determinant
+$$\det A=4(5)-2(3)=20-6=\mathbf{14}$$
+ 
 ### Problem 13: Singular or non-singular?
-
-Determine whether the following matrix is singular:
-\[
-B=
-\begin{bmatrix}
-2&6\\
-1&3
-\end{bmatrix}
-\]
-
+$$\det B=2(3)-6(1)=0$$
+ 
+$B$ is **singular** (row 1 = 2 × row 2).
+ 
 ### Problem 14: Inverse
-
-Calculate the inverse:
-\[
-C=
-\begin{bmatrix}
-3&1\\
-2&1
-\end{bmatrix}
-\]
-
+$\det C=3(1)-1(2)=1$
+ 
+$$C^{-1}=\frac{1}{1}\begin{bmatrix}1&-1\\-2&3\end{bmatrix}=\begin{bmatrix}1&-1\\-2&3\end{bmatrix}$$
+ 
+Check: $CC^{-1}=\begin{bmatrix}3-2&-3+3\\2-2&-2+3\end{bmatrix}=I$ ✓
+ 
 ### Problem 15: Rank
-
-Find the rank:
-\[
-D=
-\begin{bmatrix}
-1&2&3\\
-2&4&6\\
-3&6&9
-\end{bmatrix}
-\]
-
-### Problem 16: Solve simultaneous equations
-
-Solve:
-\[
-3x+y=11
-\]
-
-\[
-x+2y=9
-\]
-
-Use matrix representation.
-
+Row 2 = 2 × Row 1 and Row 3 = 3 × Row 1, so only one independent row.
+ 
+$$\operatorname{rank}(D)=\mathbf{1}$$
+ 
+---
+ 
+## Linear Systems
+ 
+### Problem 16: Simultaneous equations (matrix form)
+$$\begin{bmatrix}3&1\\1&2\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}11\\9\end{bmatrix}$$
+ 
+$\det=6-1=5$, so $A^{-1}=\frac15\begin{bmatrix}2&-1\\-1&3\end{bmatrix}$:
+ 
+$$\begin{bmatrix}x\\y\end{bmatrix}=\frac15\begin{bmatrix}22-9\\-11+27\end{bmatrix}=\begin{bmatrix}2.6\\3.2\end{bmatrix}$$
+ 
+$x=13/5=2.6,\ y=16/5=3.2$. Check: $3(2.6)+3.2=11$ ✓, $2.6+2(3.2)=9$ ✓
+ 
 ### Problem 17: Gaussian elimination
-
-Solve:
-\[
-2x+3y=12
-\]
-
-\[
-4x+y=10
-\]
-
+$$\left[\begin{array}{cc|c}2&3&12\\4&1&10\end{array}\right]\xrightarrow{R_2-2R_1}\left[\begin{array}{cc|c}2&3&12\\0&-5&-14\end{array}\right]$$
+ 
+$-5y=-14\Rightarrow y=2.8$. Then $2x=12-3(2.8)=3.6\Rightarrow x=1.8$.
+ 
+**Solution: $x=1.8,\ y=2.8$.** Check: $4(1.8)+2.8=10$ ✓
+ 
 ### Problem 18: Robotics application
-
-A simplified system has:
-\[
-2u_1+u_2=8
-\]
-
-\[
-u_1+2u_2=7
-\]
-
-Calculate \(u_1\) and \(u_2\).
-
+$$\begin{bmatrix}2&1\\1&2\end{bmatrix}\begin{bmatrix}u_1\\u_2\end{bmatrix}=\begin{bmatrix}8\\7\end{bmatrix}$$
+ 
+$\det=3$, $A^{-1}=\frac13\begin{bmatrix}2&-1\\-1&2\end{bmatrix}$:
+ 
+$$u=\frac13\begin{bmatrix}16-7\\-8+14\end{bmatrix}=\begin{bmatrix}3\\2\end{bmatrix}$$
+ 
+**$u_1=3,\ u_2=2$.** Check: $2(3)+2=8$ ✓, $3+2(2)=7$ ✓
+ 
 ### Problem 19: Orthogonality
-
-Determine whether these vectors are orthogonal:
-\[
-A=
-\begin{bmatrix}
-2\\3
-\end{bmatrix}
-,\quad
-B=
-\begin{bmatrix}
-3\\-2
-\end{bmatrix}
-\]
-
+$$A\cdot B=2(3)+3(-2)=0$$
+ 
+Dot product is zero, so the vectors **are orthogonal**.
+ 
 ### Problem 20: Linear combination
-
-Given:
-\[
-A=
-\begin{bmatrix}
-1\\0
-\end{bmatrix}
-,\quad
-B=
-\begin{bmatrix}
-0\\1
-\end{bmatrix}
-\]
-
-Express:
-\[
-C=
-\begin{bmatrix}
-5\\7
-\end{bmatrix}
-\]
-
-as a linear combination of A and B.
-
-### Problem 21: Eigenvalues
-
-Find the eigenvalues of:
-\[
-A=
-\begin{bmatrix}
-3&0\\
-0&7
-\end{bmatrix}
-\]
-
+$$C=5A+7B=5\begin{bmatrix}1\\0\end{bmatrix}+7\begin{bmatrix}0\\1\end{bmatrix}$$
+ 
+---
+ 
+## Eigenvalues and Applications
+ 
+### Problem 21: Eigenvalues of a diagonal matrix
+For a diagonal matrix the eigenvalues are the diagonal entries: **$\lambda=3,\ 7$**.
+ 
 ### Problem 22: Characteristic equation
-
-Calculate the eigenvalues of:
-\[
-B=
-\begin{bmatrix}
-2&1\\
-1&2
-\end{bmatrix}
-\]
-
+$$\det(B-\lambda I)=(2-\lambda)^2-1=0\;\Rightarrow\;\lambda^2-4\lambda+3=0\;\Rightarrow\;(\lambda-1)(\lambda-3)=0$$
+ 
+**$\lambda=1,\ 3$**
+ 
 ### Problem 23: Eigenvector verification
-
-Verify whether:
-\[
-v=
-\begin{bmatrix}
-1\\1
-\end{bmatrix}
-\]
-
-is an eigenvector of:
-\[
-A=
-\begin{bmatrix}
-3&1\\
-1&3
-\end{bmatrix}
-\]
-
-If it is, find its eigenvalue.
-
-### Problem 24: Stability
-
-A discrete-time system has eigenvalues:
-\[
-0.5,\quad0.9
-\]
-
-Is it asymptotically stable?
-
-What if the eigenvalues are:
-\[
-0.5,\quad1.2
-\]
-
+$$Av=\begin{bmatrix}3&1\\1&3\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix}=\begin{bmatrix}4\\4\end{bmatrix}=4\begin{bmatrix}1\\1\end{bmatrix}$$
+ 
+Yes, $v$ **is an eigenvector**, with **eigenvalue $\lambda=4$**.
+ 
+### Problem 24: Stability (discrete-time)
+A discrete-time system is asymptotically stable if all eigenvalues satisfy $|\lambda|<1$.
+ 
+- Eigenvalues $0.5,\ 0.9$: both inside the unit circle → **asymptotically stable**.
+- Eigenvalues $0.5,\ 1.2$: $|1.2|>1$ → **unstable** (that mode grows).
 ### Problem 25: PCA
-
-A dataset has two principal component eigenvalues:
-\[
-\lambda_1=90,\quad\lambda_2=10
-\]
-
-Calculate the percentage of variance explained by the first principal component.
-## Code 
-### Using python 
-Calculating the position of a simple robotic arm. Assume the link lengths, base position.
-
-### Implement a simple neural-network linear layer using NumPy.
-
-### Perform LU decomposition using SciPy.
-
-### Build a small Python program that accepts a matrix and solves a linear system.
-
-### Calculate eigenvalues and eigenvectors for three matrices.
-
-###  Verify the eigenvector equation using Python.
-
-### Perform diagonalization on a suitable matrix.
-
-### Perform SVD on a rectangular matrix.
-
-### Apply PCA to a sample dataset. Calculate explained variance.
-
-### Simulate a simple discrete-time system and observe its stability.
+$$\text{Variance explained}=\frac{\lambda_1}{\lambda_1+\lambda_2}=\frac{90}{100}=\mathbf{90\%}$$
+ 
+---
+ 
+## Orthogonalization
+ 
+### Problem 26: Gram–Schmidt
+$a_1=[1,0,1]^T,\ a_2=[1,1,0]^T$
+ 
+**Step 1:** $\|a_1\|=\sqrt2$, so $e_1=\frac{1}{\sqrt2}[1,0,1]^T$.
+ 
+**Step 2:** Remove the component of $a_2$ along $e_1$:
+- $a_2\cdot e_1=\frac{1}{\sqrt2}$
+- $u_2=a_2-(a_2\cdot e_1)e_1=[1,1,0]^T-\tfrac12[1,0,1]^T=[\tfrac12,\,1,\,-\tfrac12]^T$
+- $\|u_2\|=\sqrt{\tfrac14+1+\tfrac14}=\sqrt{3/2}=\tfrac{\sqrt6}{2}$
+- $e_2=\frac{1}{\sqrt6}[1,2,-1]^T$
+**Orthonormal basis:**
+$$e_1=\frac{1}{\sqrt2}\begin{bmatrix}1\\0\\1\end{bmatrix},\qquad e_2=\frac{1}{\sqrt6}\begin{bmatrix}1\\2\\-1\end{bmatrix}$$
+ 
+**Verification:**
+- $e_1\cdot e_2=\frac{1(1)+0(2)+1(-1)}{\sqrt{12}}=0$ ✓
+- $\|e_1\|^2=\tfrac12+\tfrac12=1$ ✓
+- $\|e_2\|^2=\tfrac{1+4+1}{6}=1$ ✓
+### Problem 27: QR decomposition
+$A=\begin{bmatrix}1&1\\1&0\\0&1\end{bmatrix}$, columns $a_1=[1,1,0]^T,\ a_2=[1,0,1]^T$.
+ 
+**Step 1:** $r_{11}=\|a_1\|=\sqrt2$, $q_1=\frac{1}{\sqrt2}[1,1,0]^T$.
+ 
+**Step 2:** $r_{12}=q_1\cdot a_2=\frac{1}{\sqrt2}$.
+$u_2=a_2-r_{12}q_1=[1,0,1]^T-\tfrac12[1,1,0]^T=[\tfrac12,-\tfrac12,1]^T$,
+$r_{22}=\|u_2\|=\frac{\sqrt6}{2}$, $q_2=\frac{1}{\sqrt6}[1,-1,2]^T$.
+ 
+$$Q=\begin{bmatrix}\frac1{\sqrt2}&\frac1{\sqrt6}\\\frac1{\sqrt2}&-\frac1{\sqrt6}\\0&\frac2{\sqrt6}\end{bmatrix},\qquad R=\begin{bmatrix}\sqrt2&\frac1{\sqrt2}\\0&\frac{\sqrt6}{2}\end{bmatrix}$$
+ 
+**Verify $A=QR$:**
+- Column 1: $\sqrt2\,q_1=[1,1,0]^T$ ✓
+- Column 2: $\frac1{\sqrt2}q_1+\frac{\sqrt6}{2}q_2=[\tfrac12,\tfrac12,0]+[\tfrac12,-\tfrac12,1]=[1,0,1]^T$ ✓
+---
+ 
+# Part B: Python Code
+ 
+All examples use NumPy/SciPy/Matplotlib. Install with `pip install numpy scipy matplotlib`.
+ 
+## 1. Position of a simple robotic arm (2-link planar, forward kinematics)
+ 
+```python
+import numpy as np
+ 
+# Assumed parameters
+base = np.array([0.0, 0.0])      # base position
+l1, l2 = 1.0, 0.8                # link lengths (m)
+q1, q2 = np.deg2rad(40), np.deg2rad(30)   # joint angles
+ 
+# Joint 2 (elbow) and end-effector positions
+elbow = base + np.array([l1*np.cos(q1), l1*np.sin(q1)])
+end   = elbow + np.array([l2*np.cos(q1+q2), l2*np.sin(q1+q2)])
+ 
+print("Elbow position:", elbow.round(4))
+print("End-effector  :", end.round(4))
+```
+ 
+## 2. Neural-network linear layer (NumPy)
+ 
+```python
+import numpy as np
+ 
+class Linear:
+    def __init__(self, n_in, n_out, seed=0):
+        rng = np.random.default_rng(seed)
+        self.W = rng.normal(0, 0.1, size=(n_out, n_in))
+        self.b = np.zeros(n_out)
+ 
+    def forward(self, x):
+        return self.W @ x + self.b       # y = Wx + b
+ 
+layer = Linear(3, 2)
+x = np.array([1.0, 2.0, 3.0])
+print("Output:", layer.forward(x))
+ 
+# Check against Problem 11
+W = np.array([[2, 1], [1, 3]]); x = np.array([2, 4]); b = np.array([1, 2])
+print(W @ x + b)                         # [ 9 16]
+```
+ 
+## 3. LU decomposition (SciPy)
+ 
+```python
+import numpy as np
+from scipy.linalg import lu, lu_factor, lu_solve
+ 
+A = np.array([[2., 1., 1.], [4., -6., 0.], [-2., 7., 2.]])
+P, L, U = lu(A)
+print("P =\n", P, "\nL =\n", L, "\nU =\n", U)
+print("A == P @ L @ U ?", np.allclose(A, P @ L @ U))
+ 
+# Reuse the factorization to solve Ax = b
+b = np.array([5., -2., 9.])
+x = lu_solve(lu_factor(A), b)
+print("x =", x)
+```
+ 
+## 4. Program that accepts a matrix and solves a linear system
+ 
+```python
+import numpy as np
+ 
+def read_matrix():
+    n = int(input("Number of equations/unknowns n: "))
+    print(f"Enter the {n}x{n} matrix A, one row per line (space-separated):")
+    A = np.array([list(map(float, input().split())) for _ in range(n)])
+    b = np.array(list(map(float, input(f"Enter b ({n} values): ").split())))
+    return A, b
+ 
+def main():
+    A, b = read_matrix()
+    rank = np.linalg.matrix_rank(A)
+    if rank < A.shape[0]:
+        print(f"Matrix is singular (rank {rank}); no unique solution.")
+        return
+    x = np.linalg.solve(A, b)
+    print("Solution:", x)
+    print("Residual ||Ax-b||:", np.linalg.norm(A @ x - b))
+ 
+if __name__ == "__main__":
+    main()
+```
+ 
+## 5. Eigenvalues and eigenvectors for three matrices
+ 
+```python
+import numpy as np
+ 
+matrices = {
+    "diagonal":  np.array([[3, 0], [0, 7]]),
+    "symmetric": np.array([[2, 1], [1, 2]]),
+    "general":   np.array([[4, 1], [2, 3]]),
+}
+ 
+for name, M in matrices.items():
+    vals, vecs = np.linalg.eig(M)
+    print(f"\n{name}:\n eigenvalues  = {vals}\n eigenvectors (columns) =\n{vecs}")
+```
+ 
+## 6. Verify the eigenvector equation $Av=\lambda v$
+ 
+```python
+import numpy as np
+ 
+A = np.array([[3., 1.], [1., 3.]])
+vals, vecs = np.linalg.eig(A)
+ 
+for i in range(len(vals)):
+    v, lam = vecs[:, i], vals[i]
+    print(f"lambda={lam:.3f}:  Av={A @ v},  lambda*v={lam * v},  "
+          f"equal? {np.allclose(A @ v, lam * v)}")
+```
+ 
+## 7. Diagonalization ($A=PDP^{-1}$)
+ 
+```python
+import numpy as np
+ 
+A = np.array([[2., 1.], [1., 2.]])      # symmetric -> diagonalizable
+vals, P = np.linalg.eig(A)
+D = np.diag(vals)
+ 
+print("D =\n", D)
+print("A = P D P^-1 ?", np.allclose(A, P @ D @ np.linalg.inv(P)))
+ 
+# Payoff: fast matrix powers  A^5 = P D^5 P^-1
+A5 = P @ np.diag(vals**5) @ np.linalg.inv(P)
+print("A^5 matches:", np.allclose(A5, np.linalg.matrix_power(A, 5)))
+```
+ 
+## 8. SVD of a rectangular matrix
+ 
+```python
+import numpy as np
+ 
+A = np.array([[1., 1.], [1., 0.], [0., 1.]])   # 3x2
+U, s, Vt = np.linalg.svd(A, full_matrices=False)
+print("Singular values:", s)
+print("Rank:", np.sum(s > 1e-10))
+ 
+# Reconstruct
+print("Reconstruction OK:", np.allclose(A, U @ np.diag(s) @ Vt))
+ 
+# Condition number = s_max / s_min
+print("Condition number:", s[0] / s[-1])
+```
+ 
+## 9. PCA on a sample dataset with explained variance
+ 
+```python
+import numpy as np
+ 
+rng = np.random.default_rng(1)
+# 200 correlated 2D points
+X = rng.multivariate_normal([0, 0], [[3, 2], [2, 2]], size=200)
+ 
+Xc = X - X.mean(axis=0)                     # centre the data
+C = np.cov(Xc, rowvar=False)                # covariance matrix
+vals, vecs = np.linalg.eigh(C)              # eigh for symmetric matrices
+ 
+idx = np.argsort(vals)[::-1]                # sort descending
+vals, vecs = vals[idx], vecs[:, idx]
+ 
+explained = vals / vals.sum()
+print("Eigenvalues:", vals)
+print("Explained variance ratio:", explained)
+print("PC1 explains {:.1f}%".format(100 * explained[0]))
+ 
+Z = Xc @ vecs[:, :1]                        # project onto first PC
+```
+ 
+## 10. Discrete-time system and stability
+ 
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+ 
+def simulate(A, x0, steps=30):
+    xs = [x0]
+    for _ in range(steps):
+        xs.append(A @ xs[-1])
+    return np.array(xs)
+ 
+A_stable   = np.diag([0.5, 0.9])
+A_unstable = np.diag([0.5, 1.2])
+ 
+for name, A in [("stable", A_stable), ("unstable", A_unstable)]:
+    rho = max(abs(np.linalg.eigvals(A)))    # spectral radius
+    print(f"{name}: spectral radius = {rho}  ->  "
+          f"{'asymptotically stable' if rho < 1 else 'NOT stable'}")
+    traj = simulate(A, np.array([1.0, 1.0]))
+    plt.plot(np.linalg.norm(traj, axis=1), label=name)
+ 
+plt.xlabel("step k"); plt.ylabel("||x_k||"); plt.legend(); plt.yscale("log")
+plt.title("Discrete-time stability"); plt.show()
+```
+ 
+**Observation:** the stable system's state decays to zero (spectral radius < 1), while the unstable one grows without bound (spectral radius > 
