@@ -26,17 +26,17 @@
 
 ```text
 Vectors ─► Dot / Cross ─► Unit vectors & Projection ─► Linear independence
- │
- ▼
+   │
+   ▼
 Matrices ─► Determinant ─► Linear systems (inverse, Gaussian elimination)
- │
- ▼
+   │
+   ▼
 Vector spaces (rank, null space) ─► Orthogonality ─► Gram-Schmidt ─► QR ─► Least squares
- │
- ▼
+   │
+   ▼
 Eigenvalues ─► Diagonalization ─► SVD ─► PCA
- │
- ▼
+   │
+   ▼
 Quadratic forms (positive definite) ─► LU / Cholesky ─► Pseudoinverse ─► Numerical practice
 ```
 
@@ -69,7 +69,7 @@ This immediately raises questions that the rest of this guide answers:
 4. **When does the arm lose the ability to move in some direction?** → *Determinants, rank, singularities* (Sections 7, 9).
 5. **How do we find joint motions for a desired hand motion?** → *Linear systems, least squares, pseudoinverse* (Sections 8, 11, 18).
 
-> ** Key takeaway:** Robotics and AI both reduce to the same operations: store quantities as vectors, transform them with matrices, and solve for unknowns.
+**Key takeaway:** Robotics and AI both reduce to the same operations: store quantities as vectors, transform them with matrices, and solve for unknowns.
 
 ---
 
@@ -121,11 +121,11 @@ $$
 
 The robot's speed (a scalar) is 5 m/s; its velocity (a vector) also tells us it is heading $53.13^\circ$ from the $x$-axis.
 
-> ** Robotics example: the state vector.** A mobile robot's pose can be stored as $\mathbf{x}=[x,\;y,\;\theta]^T$ and a six-joint arm's configuration as $\mathbf{q}=[q_1,\dots,q_6]^T\in\mathbb{R}^6$. Position, velocity, force and torque are all vectors expressed through components along coordinate axes.
+**Robotics example: the state vector.** A mobile robot's pose can be stored as $\mathbf{x}=[x,\;y,\;\theta]^T$ and a six-joint arm's configuration as $\mathbf{q}=[q_1,\dots,q_6]^T\in\mathbb{R}^6$. Position, velocity, force and torque are all vectors expressed through components along coordinate axes.
 
-> ** AI example: the feature vector.** A data sample is a vector. A house described by (area, rooms, age) is $[120,\;3,\;15]^T$. A word embedding is a vector in $\mathbb{R}^{768}$. The "length" and "direction" ideas above are exactly what is used to compare embeddings.
+**AI example: the feature vector.** A data sample is a vector. A house described by (area, rooms, age) is $[120,\;3,\;15]^T$. A word embedding is a vector in $\mathbb{R}^{768}$. The "length" and "direction" ideas above are exactly what is used to compare embeddings.
 
-> ** Key takeaway:** Vectors store related numbers together. Magnitude answers "how much?"; direction answers "which way?".
+**Key takeaway:** Vectors store related numbers together. Magnitude answers "how much?"; direction answers "which way?".
 
 ---
 
@@ -166,7 +166,7 @@ $$
 =\frac{4}{\sqrt5\,\sqrt5}=0.8
 $$
 
-> ** AI example.** Every neuron computes a dot product, $z=\mathbf{w}\cdot\mathbf{x}+b$. Transformer attention scores are dot products between query and key vectors. Search engines and recommenders rank items by cosine similarity.
+**AI example.** Every neuron computes a dot product, $z=\mathbf{w}\cdot\mathbf{x}+b$. Transformer attention scores are dot products between query and key vectors. Search engines and recommenders rank items by cosine similarity.
 
 ### 3.2 Cross product (vector product)
 
@@ -205,17 +205,17 @@ The torque is 5 N·m about the $z$-axis: exactly what a joint motor must resist 
 ```python
 import numpy as np
 
-F = np.array([10, 0]); d = np.array([3, 4])
-print(F @ d) # work = 30
+F = np.array([10, 0]);  d = np.array([3, 4])
+print(F @ d)                                   # work = 30
 
 a, b = np.array([1, 2]), np.array([2, 1])
-print(a @ b / (np.linalg.norm(a) * np.linalg.norm(b))) # cosine = 0.8
+print(a @ b / (np.linalg.norm(a) * np.linalg.norm(b)))   # cosine = 0.8
 
 r, F3 = np.array([0.5, 0, 0]), np.array([0, 10, 0])
-print(np.cross(r, F3)) # torque = [0, 0, 5]
+print(np.cross(r, F3))                         # torque = [0, 0, 5]
 ```
 
-> ** Key takeaway:** Dot product → scalar (alignment, work, similarity). Cross product → vector (torque, rotation axis, surface normals).
+**Key takeaway:** Dot product → scalar (alignment, work, similarity). Cross product → vector (torque, rotation axis, surface normals).
 
 ---
 
@@ -245,7 +245,7 @@ $$
 \mathbf{v}=2\begin{bmatrix}0.6\\0.8\end{bmatrix}=\begin{bmatrix}1.2\\1.6\end{bmatrix}\ \text{m/s}
 $$
 
-> ** AI example.** Embeddings are often L2-normalized so that the dot product *is* the cosine similarity. Batch/layer normalization also rescales vectors to keep training stable.
+**AI example.** Embeddings are often L2-normalized so that the dot product *is* the cosine similarity. Batch/layer normalization also rescales vectors to keep training stable.
 
 ### 4.2 Basis vectors
 
@@ -293,11 +293,11 @@ $$
 
 The component of $\mathbf{A}$ along the $X$ direction is 4.
 
-> ** Robotics example.** A drone's velocity is $[4,3]^T$. Projecting onto the corridor direction $[1,0]^T$ gives its forward progress (4 m/s); the remainder (3 m/s) is sideways drift that a controller should cancel. Collision avoidance similarly removes the component of velocity that points into a wall.
->
-> ** AI example.** PCA projects data onto a few important directions (Section 15). Gram-Schmidt (Section 10) is built entirely from repeated projections.
+**Robotics example.** A drone's velocity is $[4,3]^T$. Projecting onto the corridor direction $[1,0]^T$ gives its forward progress (4 m/s); the remainder (3 m/s) is sideways drift that a controller should cancel. Collision avoidance similarly removes the component of velocity that points into a wall.
 
-> ** Key takeaway:** Normalize to get direction, use a basis to get coordinates, project to get "how much along that direction".
+**AI example.** PCA projects data onto a few important directions (Section 15). Gram-Schmidt (Section 10) is built entirely from repeated projections.
+
+**Key takeaway:** Normalize to get direction, use a basis to get coordinates, project to get "how much along that direction".
 
 ---
 
@@ -336,11 +336,11 @@ If a nonzero solution exists, the vectors are **linearly dependent**.
 
 In $\mathbb{R}^n$ you can never have more than $n$ independent vectors.
 
-> ** Robotics example.** Two range sensors mounted side by side report nearly the same distance. As columns of a measurement matrix they are almost dependent, so the estimator cannot tell their contributions apart. Adding a sensor along a genuinely different direction (e.g., an IMU in addition to wheel odometry) adds independent information.
->
-> ** AI example.** If one feature is "temperature in °C" and another is "temperature in °F", the columns of the data matrix are dependent (multicollinearity). Linear regression then has no unique solution, and the matrix $X^TX$ becomes singular (Sections 7 and 11).
+**Robotics example.** Two range sensors mounted side by side report nearly the same distance. As columns of a measurement matrix they are almost dependent, so the estimator cannot tell their contributions apart. Adding a sensor along a genuinely different direction (e.g., an IMU in addition to wheel odometry) adds independent information.
 
-> ** Key takeaway:** Independent vectors each contribute a new direction; dependent vectors are redundant.
+**AI example.** If one feature is "temperature in °C" and another is "temperature in °F", the columns of the data matrix are dependent (multicollinearity). Linear regression then has no unique solution, and the matrix $X^TX$ becomes singular (Sections 7 and 11).
+
+**Key takeaway:** Independent vectors each contribute a new direction; dependent vectors are redundant.
 
 ---
 ## 6. Matrices
@@ -353,28 +353,55 @@ $$
 
 ### 6.1 Types of matrices
 
-| # | Type | Example | Description | Typical use |
-|---|---|---|---|---|
-| 1 | **Row matrix** | $\begin{bmatrix}1&2&3\end{bmatrix}$ | One row | A single data sample; a weight vector $\mathbf{w}^T$ |
-| 2 | **Column matrix** | $\begin{bmatrix}1\\2\\3\end{bmatrix}$ | One column | A state or position vector |
-| 3 | **Square matrix** | $\begin{bmatrix}1&2\\3&4\end{bmatrix}$ | Equal numbers of rows and columns | Rotations, covariance matrices, dynamics |
-| 4 | **Zero matrix** | $\begin{bmatrix}0&0\\0&0\end{bmatrix}$ | Every element is zero | Initialising unused terms |
-| 5 | **Identity matrix** | $\begin{bmatrix}1&0\\0&1\end{bmatrix}$ | Ones on the main diagonal; leaves any vector unchanged | "Do nothing" transform; regularisation $\lambda I$ |
-| 6 | **Diagonal matrix** | $\begin{bmatrix}2&0\\0&5\end{bmatrix}$ | Nonzero values only on the main diagonal | Independent scaling of each axis; per-feature scaling |
+1. **Row matrix** — one row. Used for a single data sample or a weight vector $\mathbf{w}^T$.
+
+   $$
+   \begin{bmatrix}1&2&3\end{bmatrix}
+   $$
+
+2. **Column matrix** — one column. Used for a state or position vector.
+
+   $$
+   \begin{bmatrix}1\\2\\3\end{bmatrix}
+   $$
+
+3. **Square matrix** — equal numbers of rows and columns. Used for rotations, covariance matrices and dynamics.
+
+   $$
+   \begin{bmatrix}1&2\\3&4\end{bmatrix}
+   $$
+
+4. **Zero matrix** — every element is zero. Used for initialising unused terms.
+
+   $$
+   \begin{bmatrix}0&0\\0&0\end{bmatrix}
+   $$
+
+5. **Identity matrix** — ones on the main diagonal; leaves any vector unchanged. Used as a "do nothing" transform; regularisation is represented by $\lambda I$.
+
+   $$
+   \begin{bmatrix}1&0\\0&1\end{bmatrix}
+   $$
+
+6. **Diagonal matrix** — nonzero values only on the main diagonal. Used for independent scaling of each axis and per-feature scaling.
+
+   $$
+   \begin{bmatrix}2&0\\0&5\end{bmatrix}
+   $$
 
 ### 6.2 Matrix multiplication: composing transformations
 
 For $A\in\mathbb{R}^{m\times n}$ and $B\in\mathbb{R}^{n\times p}$, the product $AB\in\mathbb{R}^{m\times p}$ has entries $(AB)_{ij}=\sum_k A_{ik}B_{kj}$. Matrix multiplication applies one transformation after another, and it is generally **not commutative** ($AB\neq BA$).
 
-> ** Robotics example: rotation matrices and frame changes.** In 2D, rotating a vector by angle $\theta$ is multiplication by
->
-> $$R(\theta)=\begin{bmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{bmatrix}$$
->
-> Rotating $[1,0]^T$ by $90^\circ$ gives $[0,1]^T$. To express a point $\mathbf{p}_{\text{body}}$ measured by a robot's sensor in the world frame, apply a rotation and a translation:
-> $\mathbf{p}_{\text{world}}=R\,\mathbf{p}_{\text{body}}+\mathbf{t}$.
-> For a six-joint arm, the hand pose is the product of one transformation matrix per joint, $T_{0}^{6}=T_0^1T_1^2\cdots T_5^6$. This is how the end-effector position is computed from the six joint angles posed in Section 1.
+**Robotics example: rotation matrices and frame changes.** In 2D, rotating a vector by angle $\theta$ is multiplication by
 
-> ** AI example: a neural-network layer.** A fully connected layer computes $\mathbf{y}=W\mathbf{x}+\mathbf{b}$. Stacking layers is multiplying by $W_2W_1\cdots$ (with nonlinearities in between). A batch of data $X\in\mathbb{R}^{n\times d}$ passes through a layer as the single matrix product $XW^T$, which is why GPUs, built for fast matrix multiplication, drive deep learning.
+$$R(\theta)=\begin{bmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{bmatrix}$$
+
+Rotating $[1,0]^T$ by $90^\circ$ gives $[0,1]^T$. To express a point $\mathbf{p}_{\text{body}}$ measured by a robot's sensor in the world frame, apply a rotation and a translation:
+$\mathbf{p}_{\text{world}}=R\,\mathbf{p}_{\text{body}}+\mathbf{t}$.
+For a six-joint arm, the hand pose is the product of one transformation matrix per joint, $T_{0}^{6}=T_0^1T_1^2\cdots T_5^6$. This is how the end-effector position is computed from the six joint angles posed in Section 1.
+
+**AI example: a neural-network layer.** A fully connected layer computes $\mathbf{y}=W\mathbf{x}+\mathbf{b}$. Stacking layers is multiplying by $W_2W_1\cdots$ (with nonlinearities in between). A batch of data $X\in\mathbb{R}^{n\times d}$ passes through a layer as the single matrix product $XW^T$, which is why GPUs, built for fast matrix multiplication, drive deep learning.
 
 ### 6.3 Transpose
 
@@ -397,7 +424,7 @@ $$
 
 which is symmetric and shows up in linear regression, sensor calibration and PCA (Sections 11 and 15).
 
-> ** Key takeaway:** A matrix is a transformation. Multiplying matrices chains transformations; the transpose flips rows and columns and produces the symmetric matrix $X^TX$.
+**Key takeaway:** A matrix is a transformation. Multiplying matrices chains transformations; the transpose flips rows and columns and produces the symmetric matrix $X^TX$.
 
 ---
 
@@ -444,9 +471,9 @@ Take a square of area 1 and transform it by $A$:
 
 Example: $\begin{bmatrix}2&0\\0&1\end{bmatrix}$ stretches $x$ by 2, so $\det=2$. The reflection $\begin{bmatrix}1&0\\0&-1\end{bmatrix}$ has $\det=-1$.
 
-> ** Robotics example.** A proper rotation matrix has $\det(R)=+1$ (it preserves size *and* handedness). If a computed "rotation" has $\det=-1$, a coordinate frame has been mirrored, a classic bug when mixing left-handed and right-handed sensor conventions.
->
-> ** AI example.** Normalizing-flow generative models track how a transformation stretches probability volume through $\log\lvert\det J\rvert$. The log-determinant also appears in the Gaussian log-likelihood.
+**Robotics example.** A proper rotation matrix has $\det(R)=+1$ (it preserves size *and* handedness). If a computed "rotation" has $\det=-1$, a coordinate frame has been mirrored, a classic bug when mixing left-handed and right-handed sensor conventions.
+
+**AI example.** Normalizing-flow generative models track how a transformation stretches probability volume through $\log\lvert\det J\rvert$. The log-determinant also appears in the Gaussian log-likelihood.
 
 ### 7.4 Robotic singularities
 
@@ -532,9 +559,9 @@ The second column is twice the first column, so $B$ is singular.
 | $A\mathbf{x}=\mathbf{b}$ | unique solution | none or infinitely many |
 | Robot meaning | all directions reachable | some direction lost |
 
-> ** Practical note.** In real software a determinant that is merely *very small* is also dangerous (the matrix is nearly singular and noise gets hugely amplified). Engineers therefore use the **condition number** or singular values (Section 14) rather than $\det$ alone.
+**Practical note.** In real software a determinant that is merely *very small* is also dangerous (the matrix is nearly singular and noise gets hugely amplified). Engineers therefore use the **condition number** or singular values (Section 14) rather than $\det$ alone.
 
-> ** Key takeaway:** $\det(A)=0$ means information is lost: no inverse, dependent columns, and, for a robot Jacobian, a singular pose.
+**Key takeaway:** $\det(A)=0$ means information is lost: no inverse, dependent columns, and, for a robot Jacobian, a singular pose.
 
 ---
 
@@ -606,15 +633,15 @@ Back-substitution: $y=1$, then $2x+1=5\Rightarrow x=2$. Check: $4(2)+3(1)=11$ .
 
 Notice the multiplier 2 used in the elimination. It is stored in the matrix $L$ of the **LU decomposition** (Section 17), which packages Gaussian elimination so it can be reused.
 
-> ** Robotics example.** Solving the static equilibrium of a structure, the node voltages of a sensor circuit, or the linearized dynamics of a robot at each control step all reduce to $A\mathbf{x}=\mathbf{b}$.
->
-> ** AI example.** Training a linear model in closed form requires solving $X^TX\mathbf{w}=X^T\mathbf{y}$ (Section 11), and Gaussian processes require solving a system with the kernel matrix.
+**Robotics example.** Solving the static equilibrium of a structure, the node voltages of a sensor circuit, or the linearized dynamics of a robot at each control step all reduce to $A\mathbf{x}=\mathbf{b}$.
+
+**AI example.** Training a linear model in closed form requires solving $X^TX\mathbf{w}=X^T\mathbf{y}$ (Section 11), and Gaussian processes require solving a system with the kernel matrix.
 
 ### 8.3 What if the matrix is not square or not invertible?
 
 If there are more equations than unknowns, or the matrix is singular, the ordinary inverse does not exist. Handling these cases requires vector spaces, rank and the pseudoinverse, which are the subjects of Sections 9, 11 and 18.
 
-> ** Key takeaway:** For square non-singular systems, the inverse gives $\mathbf{x}=A^{-1}\mathbf{b}$, but in practice Gaussian elimination (LU) is what computers use.
+**Key takeaway:** For square non-singular systems, the inverse gives $\mathbf{x}=A^{-1}\mathbf{b}$, but in practice Gaussian elimination (LU) is what computers use.
 
 ---
 
@@ -671,7 +698,7 @@ $$
 
 and its velocity $V=[v_x,v_y,v_z]^T$ both belong to a three-dimensional vector space.
 
-> ** Not everything in robotics is a vector space.** A robot configuration may have joint-angle limits, and 3D orientations form the rotation group $SO(3)$. Adding two rotation matrices does not give a rotation matrix, so such configurations belong to a *constrained space* rather than the whole $\mathbb{R}^n$. Linear algebra is applied locally (e.g., to small motions or velocities), where it works well.
+**Not everything in robotics is a vector space.** A robot configuration may have joint-angle limits, and 3D orientations form the rotation group $SO(3)$. Adding two rotation matrices does not give a rotation matrix, so such configurations belong to a *constrained space* rather than the whole $\mathbb{R}^n$. Linear algebra is applied locally (e.g., to small motions or velocities), where it works well.
 
 ### 9.3 Column space, null space and rank
 
@@ -737,15 +764,15 @@ $$
 
 For our example: $1+2=3$. This is a fundamental relationship: inputs are either "seen" by the output (rank) or lost to the null space (nullity).
 
-> ** Robotics example: reading the Jacobian.** Treat $A$ above as a Jacobian mapping three joint velocities to a 2D hand velocity.
->
-> - **Column space** = the set of hand velocities the arm can currently produce. Here only a single line, so the arm is at a (degenerate) singular pose.
-> - **Null space** = joint motions that produce *no* hand motion, called **self-motion** or **null-space motion**. A healthy 3-joint planar arm (rank 2) has a 1-dimensional null space (3 − 2 = 1), which the controller can use to dodge obstacles or stay away from joint limits while the hand stays still.
-> - **Rank** tells how many independent task directions are controllable.
->
-> ** AI example.** The rank of a weight matrix tells how many independent directions it really uses. Techniques such as LoRA fine-tune large models by adding **low-rank** updates, which exploits exactly this idea. A data matrix whose rank is lower than its number of columns has redundant features.
+**Robotics example: reading the Jacobian.** Treat $A$ above as a Jacobian mapping three joint velocities to a 2D hand velocity.
 
-> ** Key takeaway:** Column space = what you can reach; null space = what you can change without changing the output; rank + nullity = number of inputs.
+- **Column space** = the set of hand velocities the arm can currently produce. Here only a single line, so the arm is at a (degenerate) singular pose.
+- **Null space** = joint motions that produce *no* hand motion, called **self-motion** or **null-space motion**. A healthy 3-joint planar arm (rank 2) has a 1-dimensional null space (3 − 2 = 1), which the controller can use to dodge obstacles or stay away from joint limits while the hand stays still.
+- **Rank** tells how many independent task directions are controllable.
+
+**AI example.** The rank of a weight matrix tells how many independent directions it really uses. Techniques such as LoRA fine-tune large models by adding **low-rank** updates, which exploits exactly this idea. A data matrix whose rank is lower than its number of columns has redundant features.
+
+**Key takeaway:** Column space = what you can reach; null space = what you can change without changing the output; rank + nullity = number of inputs.
 
 ---
 ## 10. Orthogonality and Gram-Schmidt
@@ -788,9 +815,9 @@ Orthonormal bases simplify many operations:
 - **Lengths and angles are preserved**, so rotations do not distort anything.
 - **Numerical stability.** Orthogonal operations do not amplify rounding errors.
 
-> ** Robotics example.** The columns of a rotation matrix are the axes of the new frame expressed in the old frame, and they are orthonormal. To reverse a rotation, a robot just transposes the matrix instead of inverting it, which is cheap and exact.
->
-> ** AI example.** Orthogonal weight initialization keeps signals from exploding or vanishing in deep networks, and PCA components form an orthonormal basis for the data.
+**Robotics example.** The columns of a rotation matrix are the axes of the new frame expressed in the old frame, and they are orthonormal. To reverse a rotation, a robot just transposes the matrix instead of inverting it, which is cheap and exact.
+
+**AI example.** Orthogonal weight initialization keeps signals from exploding or vanishing in deep networks, and PCA components form an orthonormal basis for the data.
 
 ### 10.4 Gram-Schmidt orthogonalization
 
@@ -845,7 +872,7 @@ $$
 \mathbf{q}_2=\frac{1}{\sqrt2}\begin{bmatrix}1\\-1\end{bmatrix}
 $$
 
-Check: $\mathbf{q}_1\cdot\mathbf{q}_2=\tfrac12(1-1)=0$ and both have length 1 .
+Check: $\mathbf{q}_1\cdot\mathbf{q}_2=\tfrac12(1-1)=0$  and both have length 1 .
 
 #### Classical versus modified Gram-Schmidt
 
@@ -856,7 +883,7 @@ There is an important numerical issue. In exact arithmetic, classical Gram-Schmi
 
 **Applications:** coordinate transformations, rotation matrices, PCA, signal processing, computer vision, numerical optimization.
 
-> ** Key takeaway:** Gram-Schmidt turns any independent set into a clean, perpendicular, unit-length coordinate system.
+**Key takeaway:** Gram-Schmidt turns any independent set into a clean, perpendicular, unit-length coordinate system.
 
 ---
 
@@ -906,7 +933,7 @@ $$
 
 and for a proper 2D or 3D rotation $\det(R)=1$. This explains why rotation matrices **preserve vector lengths and angles**: $\lVert R\mathbf{x}\rVert^2=\mathbf{x}^TR^TR\mathbf{x}=\lVert\mathbf{x}\rVert^2$.
 
-> ** Robotics example.** Over many updates, an estimated orientation matrix drifts slightly away from being a true rotation because of rounding errors. Running Gram-Schmidt or QR on its columns *re-orthonormalizes* it, restoring $R^TR=I$.
+**Robotics example.** Over many updates, an estimated orientation matrix drifts slightly away from being a true rotation because of rounding errors. Running Gram-Schmidt or QR on its columns *re-orthonormalizes* it, restoring $R^TR=I$.
 
 ### 11.2 Least squares
 
@@ -936,7 +963,7 @@ $$
 
 This is an upper-triangular system, solved quickly by back-substitution. It is generally preferable to forming the normal equations explicitly, because forming $A^TA$ can worsen numerical conditioning (Section 19).
 
-> **Important:** this reduced-QR derivation assumes **full column rank**. Rank-deficient problems require additional care, such as pivoted QR or SVD.
+**Important:** this reduced-QR derivation assumes **full column rank**. Rank-deficient problems require additional care, such as pivoted QR or SVD.
 
 #### Worked example: calibrating a distance sensor
 
@@ -963,15 +990,15 @@ A = np.array([[1, 0], [1, 1], [1, 2]], dtype=float)
 b = np.array([1, 3, 4], dtype=float)
 
 x, residuals, rank, sing_vals = np.linalg.lstsq(A, b, rcond=None)
-print(x) # [1.1667 1.5]
+print(x)        # [1.1667 1.5]
 
-Q, R = np.linalg.qr(A) # reduced QR
-print(np.linalg.solve(R, Q.T @ b)) # same answer via R x = Q^T b
+Q, R = np.linalg.qr(A)               # reduced QR
+print(np.linalg.solve(R, Q.T @ b))   # same answer via R x = Q^T b
 ```
 
-> ** AI example.** Linear regression *is* least squares: $A$ is the data matrix $X$, $\mathbf{x}$ the weights, $\mathbf{b}$ the targets. Robotics uses it for sensor calibration, trajectory fitting and estimating a pose from many noisy point correspondences.
+**AI example.** Linear regression *is* least squares: $A$ is the data matrix $X$, $\mathbf{x}$ the weights, $\mathbf{b}$ the targets. Robotics uses it for sensor calibration, trajectory fitting and estimating a pose from many noisy point correspondences.
 
-> ** Key takeaway:** QR gives a stable way to solve overdetermined (noisy) systems by solving a triangular system $R\mathbf{x}=Q^T\mathbf{b}$.
+**Key takeaway:** QR gives a stable way to solve overdetermined (noisy) systems by solving a triangular system $R\mathbf{x}=Q^T\mathbf{b}$.
 
 ---
 
@@ -1022,7 +1049,7 @@ So $\lambda_1=5$ and $\lambda_2=2$. The eigenvectors come from $(A-\lambda I)\ma
 - $\lambda=5$: $\begin{bmatrix}-1&1\\2&-2\end{bmatrix}\mathbf{v}=\mathbf{0}\Rightarrow\mathbf{v}_1=\begin{bmatrix}1\\1\end{bmatrix}$
 - $\lambda=2$: $\begin{bmatrix}2&1\\2&1\end{bmatrix}\mathbf{v}=\mathbf{0}\Rightarrow\mathbf{v}_2=\begin{bmatrix}1\\-2\end{bmatrix}$
 
-Check: $A\mathbf{v}_1=[5,5]^T=5\mathbf{v}_1$ and $A\mathbf{v}_2=[2,-4]^T=2\mathbf{v}_2$ .
+Check: $A\mathbf{v}_1=[5,5]^T=5\mathbf{v}_1$  and $A\mathbf{v}_2=[2,-4]^T=2\mathbf{v}_2$ .
 
 ### 12.3 Important properties
 
@@ -1050,11 +1077,11 @@ For our example: $5\times2=10$ and $\det(A)=4(3)-1(2)=10$ .
 
 ### 12.4 Where eigenvalues appear
 
-> ** Robotics example: stability.** A linearized discrete-time system $\mathbf{x}_{k+1}=A\mathbf{x}_k$ is stable if and only if every eigenvalue satisfies $\lvert\lambda\rvert<1$. Our example matrix has eigenvalues 5 and 2, so any component along those eigenvectors grows each step: unstable. A controller's job is to choose gains that move the eigenvalues of the closed-loop matrix inside the stable region. Eigenvalues also give the natural vibration frequencies of a robot arm's structure (vibration modes), which matter for fast, smooth motion.
->
-> ** AI example.** The eigenvectors of a data covariance matrix are the principal components (Section 15). The eigenvalues of a loss function's Hessian describe how steep or flat the training landscape is in each direction, and Google's PageRank is an eigenvector computation.
+**Robotics example: stability.** A linearized discrete-time system $\mathbf{x}_{k+1}=A\mathbf{x}_k$ is stable if and only if every eigenvalue satisfies $\lvert\lambda\rvert<1$. Our example matrix has eigenvalues 5 and 2, so any component along those eigenvectors grows each step: unstable. A controller's job is to choose gains that move the eigenvalues of the closed-loop matrix inside the stable region. Eigenvalues also give the natural vibration frequencies of a robot arm's structure (vibration modes), which matter for fast, smooth motion.
 
-> ** Key takeaway:** Eigenvectors are the directions a matrix only stretches; eigenvalues are the stretch factors. Their sum is the trace and their product is the determinant.
+**AI example.** The eigenvectors of a data covariance matrix are the principal components (Section 15). The eigenvalues of a loss function's Hessian describe how steep or flat the training landscape is in each direction, and Google's PageRank is an eigenvector computation.
+
+**Key takeaway:** Eigenvectors are the directions a matrix only stretches; eigenvalues are the stretch factors. Their sum is the trace and their product is the determinant.
 
 ---
 
@@ -1098,9 +1125,9 @@ $$
 
 **Check for $n=2$:** directly, $A^2=\begin{bmatrix}18&7\\14&11\end{bmatrix}$. Via diagonalization, $PD^2P^{-1}$ with $D^2=\mathrm{diag}(25,4)$ gives the same matrix .
 
-> ** Robotics example.** To predict a robot's state $k$ steps ahead under $\mathbf{x}_{k+1}=A\mathbf{x}_k$, we need $A^k\mathbf{x}_0$. Instead of $k$ multiplications, diagonalize once: each eigen-direction just scales by $\lambda_i^k$, and one can read off immediately which modes grow, decay or oscillate.
->
-> ** AI example.** The behaviour of repeated multiplication explains **vanishing and exploding gradients** in recurrent networks: if the recurrent weight matrix has eigenvalues with $\lvert\lambda\rvert>1$, signals explode over many time steps; if $\lvert\lambda\rvert<1$, they vanish.
+**Robotics example.** To predict a robot's state $k$ steps ahead under $\mathbf{x}_{k+1}=A\mathbf{x}_k$, we need $A^k\mathbf{x}_0$. Instead of $k$ multiplications, diagonalize once: each eigen-direction just scales by $\lambda_i^k$, and one can read off immediately which modes grow, decay or oscillate.
+
+**AI example.** The behaviour of repeated multiplication explains **vanishing and exploding gradients** in recurrent networks: if the recurrent weight matrix has eigenvalues with $\lvert\lambda\rvert>1$, signals explode over many time steps; if $\lvert\lambda\rvert<1$, they vanish.
 
 ### Caveats
 
@@ -1108,7 +1135,7 @@ $$
 - For a **real symmetric** matrix, the eigenvectors can be chosen orthonormal, giving the cleaner **orthogonal diagonalization** $A=Q\Lambda Q^T$ (revisited in Section 17.3).
 - For general rectangular matrices, eigenvalues are not defined at all. That is the problem the next topic, SVD, solves.
 
-> ** Key takeaway:** In the eigenvector basis, a complicated matrix becomes independent scalings, which makes powers, dynamics and stability easy to analyse.
+**Key takeaway:** In the eigenvector basis, a complicated matrix becomes independent scalings, which makes powers, dynamics and stability easy to analyse.
 
 ---
 ## 14. Singular Value Decomposition (SVD)
@@ -1215,21 +1242,21 @@ and the approximation error (in the 2-norm) is exactly the discarded singular va
 - Analysing ill-conditioned systems
 - Identifying poorly observable directions in estimation problems
 
-> ** Robotics example.** For a manipulator Jacobian $J$, the smallest singular value $\sigma_{\min}(J)$ measures how close the arm is to a singularity. As $\sigma_{\min}\to0$ the arm loses mobility in one direction; the singular vectors say *which* direction. The singular values and vectors define the manipulability ellipsoid.
->
-> ** AI example.** Compressing an image or a neural-network weight matrix by keeping only the top $k$ singular values stores far fewer numbers while keeping most of the information.
+**Robotics example.** For a manipulator Jacobian $J$, the smallest singular value $\sigma_{\min}(J)$ measures how close the arm is to a singularity. As $\sigma_{\min}\to0$ the arm loses mobility in one direction; the singular vectors say *which* direction. The singular values and vectors define the manipulability ellipsoid.
+
+**AI example.** Compressing an image or a neural-network weight matrix by keeping only the top $k$ singular values stores far fewer numbers while keeping most of the information.
 
 ```python
 import numpy as np
 
 A = np.array([[3., 0.], [4., 5.]])
 U, S, Vt = np.linalg.svd(A)
-print(S) # [6.708 2.236]
-A1 = S[0] * np.outer(U[:, 0], Vt[0]) # best rank-1 approximation
-print(np.linalg.cond(A)) # 3.0 (= 6.708 / 2.236)
+print(S)                      # [6.708 2.236]
+A1 = S[0] * np.outer(U[:, 0], Vt[0])   # best rank-1 approximation
+print(np.linalg.cond(A))      # 3.0  (= 6.708 / 2.236)
 ```
 
-> ** Key takeaway:** SVD = rotate, stretch, rotate. It works for any matrix and exposes rank, conditioning, null space and the best low-rank approximation.
+**Key takeaway:** SVD = rotate, stretch, rotate. It works for any matrix and exposes rank, conditioning, null space and the best low-rank approximation.
 
 ---
 
@@ -1297,20 +1324,20 @@ This is how libraries compute PCA, because SVD is more numerically reliable than
 import numpy as np
 
 def pca(X, k):
- Xc = X - X.mean(axis=0) # step 2: center
- U, S, Vt = np.linalg.svd(Xc, full_matrices=False)
- explained = S**2 / (len(X) - 1) # eigenvalues of covariance
- Z = Xc @ Vt[:k].T # project onto top-k directions
- return Z, explained
+    Xc = X - X.mean(axis=0)                      # step 2: center
+    U, S, Vt = np.linalg.svd(Xc, full_matrices=False)
+    explained = S**2 / (len(X) - 1)              # eigenvalues of covariance
+    Z = Xc @ Vt[:k].T                            # project onto top-k directions
+    return Z, explained
 ```
 
-> ** AI example.** PCA is used to visualize high-dimensional embeddings in 2D, to remove noisy or redundant features before training, and to speed up learning.
->
-> ** Robotics example.** Fitting a plane to a LiDAR point cloud: the eigenvector with the *smallest* eigenvalue of the points' covariance is the surface normal. A robot compresses thousands of sensor channels or joint-trajectory samples into a few principal "movement synergies".
+**AI example.** PCA is used to visualize high-dimensional embeddings in 2D, to remove noisy or redundant features before training, and to speed up learning.
 
-> ** Caution:** PCA is sensitive to feature scale. Standardize features with different units (amps vs. degrees) first.
+**Robotics example.** Fitting a plane to a LiDAR point cloud: the eigenvector with the *smallest* eigenvalue of the points' covariance is the surface normal. A robot compresses thousands of sensor channels or joint-trajectory samples into a few principal "movement synergies".
 
-> ** Key takeaway:** PCA = eigenvectors of the covariance matrix = right singular vectors of the centered data.
+**Caution:** PCA is sensitive to feature scale. Standardize features with different units (amps vs. degrees) first.
+
+**Key takeaway:** PCA = eigenvectors of the covariance matrix = right singular vectors of the centered data.
 
 ---
 
@@ -1369,7 +1396,7 @@ $$
 
 Here $Q$ penalizes state-tracking errors and $R$ penalizes control effort. Their mathematical properties strongly influence the optimization problem.
 
-> ** AI example.** The squared-error loss $\lVert A\mathbf{x}-\mathbf{b}\rVert^2$ is a quadratic form in $\mathbf{x}$; weight decay adds $\lambda\mathbf{w}^T\mathbf{w}$, a quadratic form with $A=\lambda I$; Gaussian likelihoods contain $(\mathbf{x}-\boldsymbol\mu)^T\Sigma^{-1}(\mathbf{x}-\boldsymbol\mu)$.
+**AI example.** The squared-error loss $\lVert A\mathbf{x}-\mathbf{b}\rVert^2$ is a quadratic form in $\mathbf{x}$; weight decay adds $\lambda\mathbf{w}^T\mathbf{w}$, a quadratic form with $A=\lambda I$; Gaussian likelihoods contain $(\mathbf{x}-\boldsymbol\mu)^T\Sigma^{-1}(\mathbf{x}-\boldsymbol\mu)$.
 
 ### 16.3 Positive, negative and indefinite matrices
 
@@ -1419,7 +1446,7 @@ Check: $3>0$ and $3\cdot2-1^2=5>0$ .
 
 For a $3\times3$ matrix, check the top-left $1\times1$ determinant, the top-left $2\times2$ determinant and the full $3\times3$ determinant; all three must be positive.
 
-> **Important:** checking only the determinant is **not** sufficient. For example $\mathrm{diag}(-1,-1)$ has $\det=1>0$ but is negative definite.
+**Important:** checking only the determinant is **not** sufficient. For example $\mathrm{diag}(-1,-1)$ has $\det=1>0$ but is negative definite.
 
 #### Method 3: Cholesky factorization
 
@@ -1466,9 +1493,9 @@ If $A$ is positive definite, the Hessian is positive definite, so $J$ is **stric
 
 Gradient descent $\mathbf{x}\leftarrow\mathbf{x}-\alpha\,2A\mathbf{x}$ converges when $\alpha<1/\lambda_{\max}$, and the speed depends on the ratio $\kappa=\lambda_{\max}/\lambda_{\min}$. Here $\kappa\approx2.62$, a gentle bowl; a very elongated ellipse (large $\kappa$) makes the algorithm zig-zag and converge slowly.
 
-> ** Robotics example.** In LQR/MPC, $Q$ must be PSD and $R$ PD so the optimal control problem has a unique, well-defined solution. Covariance matrices in a Kalman filter must be PSD; a numerically non-PSD covariance is a classic cause of filter divergence.
+**Robotics example.** In LQR/MPC, $Q$ must be PSD and $R$ PD so the optimal control problem has a unique, well-defined solution. Covariance matrices in a Kalman filter must be PSD; a numerically non-PSD covariance is a classic cause of filter divergence.
 
-> ** Key takeaway:** Positive definite ⇒ all eigenvalues positive ⇒ bowl-shaped cost ⇒ unique minimum. Test it with eigenvalues, Sylvester's criterion, or Cholesky.
+**Key takeaway:** Positive definite ⇒ all eigenvalues positive ⇒ bowl-shaped cost ⇒ unique minimum. Test it with eigenvalues, Sylvester's criterion, or Cholesky.
 
 ---
 
@@ -1516,7 +1543,7 @@ $$
 
 This is the same multiplier 2 we used in the Gaussian-elimination example. To solve $A\mathbf{x}=\mathbf{b}$ with $\mathbf{b}=[5,11]^T$: solve $L\mathbf{y}=\mathbf{b}$ (forward substitution: $y_1=5$, $y_2=11-10=1$), then $U\mathbf{x}=\mathbf{y}$ (back substitution: $x_2=1$, $x_1=2$).
 
-> ** Robotics application.** In a control or estimation loop, the coefficient matrix is often the same while the right-hand side changes every step. Factorize **once**, then reuse $L$ and $U$ for each new $\mathbf{b}$, which is much cheaper than solving from scratch, provided the matrix remains unchanged.
+**Robotics application.** In a control or estimation loop, the coefficient matrix is often the same while the right-hand side changes every step. Factorize **once**, then reuse $L$ and $U$ for each new $\mathbf{b}$, which is much cheaper than solving from scratch, provided the matrix remains unchanged.
 
 ### 17.2 Cholesky decomposition
 
@@ -1531,7 +1558,7 @@ $$
 
 It needs roughly half the work of LU.
 
-> ** Robotics application.** Quadratic optimization (MPC solvers) and covariance computations. Cholesky is also used to **sample** from a Gaussian with covariance $\Sigma=LL^T$: draw $\mathbf{z}\sim\mathcal{N}(0,I)$ and compute $\boldsymbol\mu+L\mathbf{z}$. This is how particle filters and Monte-Carlo simulations generate correlated noise.
+**Robotics application.** Quadratic optimization (MPC solvers) and covariance computations. Cholesky is also used to **sample** from a Gaussian with covariance $\Sigma=LL^T$: draw $\mathbf{z}\sim\mathcal{N}(0,I)$ and compute $\boldsymbol\mu+L\mathbf{z}$. This is how particle filters and Monte-Carlo simulations generate correlated noise.
 
 ### 17.3 Eigenvalue decomposition
 
@@ -1549,7 +1576,7 @@ $$
 
 called **orthogonal diagonalization**. Why is it useful? It transforms a *coupled* linear operation into *independent* scaling operations along the eigenvector directions. This is central to understanding PCA (Section 15), stability and general matrix behaviour.
 
-> ** Key takeaway:** Factor once, solve many times. LU for general square systems, Cholesky for positive definite ones (fastest), QR for least squares, SVD for rank-deficient or ill-conditioned problems.
+**Key takeaway:** Factor once, solve many times. LU for general square systems, Cholesky for positive definite ones (fastest), QR for least squares, SVD for rank-deficient or ill-conditioned problems.
 
 ---
 ## 18. The Pseudoinverse
@@ -1646,9 +1673,9 @@ $$
 
 Here $(I-J^+J)$ projects any secondary motion $\dot{\mathbf{q}}_0$ (e.g., "move away from the joint limit") onto the null space of $J$, so it does not disturb the hand motion at all. Near a singularity the plain pseudoinverse produces huge joint velocities, so robots commonly use **damped least squares**, $J^T(JJ^T+\lambda^2I)^{-1}$, which trades a small tracking error for bounded joint speeds.
 
-> ** AI example.** The closed-form linear-regression weights are $\mathbf{w}=X^+\mathbf{y}$. When features are redundant ($X^TX$ singular), the pseudoinverse still returns the minimum-norm weights, which is a form of implicit regularisation.
+**AI example.** The closed-form linear-regression weights are $\mathbf{w}=X^+\mathbf{y}$. When features are redundant ($X^TX$ singular), the pseudoinverse still returns the minimum-norm weights, which is a form of implicit regularisation.
 
-> ** Key takeaway:** The pseudoinverse solves *any* linear system in the best-fit, smallest-size sense; in robotics it is the workhorse of redundant-arm inverse kinematics.
+**Key takeaway:** The pseudoinverse solves *any* linear system in the best-fit, smallest-size sense; in robotics it is the workhorse of redundant-arm inverse kinematics.
 
 ---
 
@@ -1681,7 +1708,7 @@ This means the normal equations **square the condition number**. A poorly condit
 | **SVD** | Handles rank deficiency and reveals numerical rank | Often more computationally expensive |
 | **`np.linalg.lstsq`** | Convenient, robust solver | Internal method is implementation-dependent |
 
-> **Practical rule:** Prefer a reliable least-squares solver such as `np.linalg.lstsq` over explicitly forming and inverting $A^TA$. For difficult or rank-deficient problems, SVD-based methods are especially useful.
+**Practical rule:** Prefer a reliable least-squares solver such as `np.linalg.lstsq` over explicitly forming and inverting $A^TA$. For difficult or rank-deficient problems, SVD-based methods are especially useful.
 
 ```python
 import numpy as np
@@ -1689,16 +1716,16 @@ import numpy as np
 A = np.array([[1, 0], [1, 1], [1, 2]], dtype=float)
 b = np.array([1, 3, 4], dtype=float)
 
-x_bad = np.linalg.inv(A.T @ A) @ A.T @ b # avoid: squares the condition number
-x_good = np.linalg.lstsq(A, b, rcond=None)[0] # preferred: stable solver
-x_svd = np.linalg.pinv(A) @ b # SVD-based pseudoinverse
+x_bad  = np.linalg.inv(A.T @ A) @ A.T @ b        # avoid: squares the condition number
+x_good = np.linalg.lstsq(A, b, rcond=None)[0]    # preferred: stable solver
+x_svd  = np.linalg.pinv(A) @ b                   # SVD-based pseudoinverse
 
-print(np.linalg.cond(A), np.linalg.cond(A.T @ A)) # second is the square of the first
+print(np.linalg.cond(A), np.linalg.cond(A.T @ A))  # second is the square of the first
 ```
 
-> ** Robotics / AI example.** Camera calibration, SLAM back-ends, pose-graph optimization and neural-network fitting all reduce to huge least-squares problems. Production libraries use QR, Cholesky on carefully regularised systems, or SVD, never an explicit matrix inverse, because sensor data are noisy and often nearly degenerate.
+**Robotics /  AI example.** Camera calibration, SLAM back-ends, pose-graph optimization and neural-network fitting all reduce to huge least-squares problems. Production libraries use QR, Cholesky on carefully regularised systems, or SVD, never an explicit matrix inverse, because sensor data are noisy and often nearly degenerate.
 
-> ** Key takeaway:** Do not invert $A^TA$. Use QR for well-conditioned full-rank problems and SVD when rank or conditioning is in doubt.
+**Key takeaway:** Do not invert $A^TA$. Use QR for well-conditioned full-rank problems and SVD when rank or conditioning is in doubt.
 
 ---
 
