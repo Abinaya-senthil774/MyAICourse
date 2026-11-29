@@ -395,7 +395,9 @@ For $A\in\mathbb{R}^{m\times n}$ and $B\in\mathbb{R}^{n\times p}$, the product $
 
 **Robotics example: rotation matrices and frame changes.** In 2D, rotating a vector by angle $\theta$ is multiplication by
 
-$$R(\theta)=\begin{bmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{bmatrix}$$
+$$
+R(\theta)=\begin{bmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{bmatrix}
+$$
 
 Rotating $[1,0]^T$ by $90^\circ$ gives $[0,1]^T$. To express a point $\mathbf{p}_{\text{body}}$ measured by a robot's sensor in the world frame, apply a rotation and a translation:
 $\mathbf{p}_{\text{world}}=R\,\mathbf{p}_{\text{body}}+\mathbf{t}$.
@@ -1538,7 +1540,7 @@ where $P$ is a permutation matrix (row swaps).
 $$
 L=\begin{bmatrix}1&0\\2&1\end{bmatrix},\quad
 U=\begin{bmatrix}2&1\\0&1\end{bmatrix},\quad
-LU=\begin{bmatrix}2&1\\4&3\end{bmatrix}=A\ 
+LU=\begin{bmatrix}2&1\\4&3\end{bmatrix}=A
 $$
 
 This is the same multiplier 2 we used in the Gaussian-elimination example. To solve $A\mathbf{x}=\mathbf{b}$ with $\mathbf{b}=[5,11]^T$: solve $L\mathbf{y}=\mathbf{b}$ (forward substitution: $y_1=5$, $y_2=11-10=1$), then $U\mathbf{x}=\mathbf{y}$ (back substitution: $x_2=1$, $x_1=2$).
