@@ -372,5 +372,76 @@ for name, A in [("stable", A_stable), ("unstable", A_unstable)]:
 plt.xlabel("step k"); plt.ylabel("||x_k||"); plt.legend(); plt.yscale("log")
 plt.title("Discrete-time stability"); plt.show()
 ```
- 
 **Observation:** the stable system's state decays to zero (spectral radius < 1), while the unstable one grows without bound (spectral radius > 
+
+## 11. Norms
+Vector and matrix norms
+For at least five vectors and five matrices, calculate:
+- L1 norm.
+- L2 norm.
+- L-infinity norm.
+- Frobenius norm.
+- Induced matrix norms.
+Explain what each measurement tells you.
+
+## 12. Condition-number experiment
+Construct five matrices with different condition numbers.
+
+For example:
+\[
+A_1=
+\begin{bmatrix}
+1&0\\0&1
+\end{bmatrix}
+\]
+
+\[
+A_2=
+\begin{bmatrix}
+1&0\\0&0.1
+\end{bmatrix}
+\]
+
+\[
+A_3=
+\begin{bmatrix}
+1&0\\0&0.001
+\end{bmatrix}
+\]
+
+Continue with more extreme values.
+
+Plot:
+- Condition number.
+- Relative input perturbation.
+- Relative solution error.
+
+## 13. Robotics Jacobian
+Implement a two-link planar robot Jacobian.
+
+Vary the second joint angle from \(0\) to \(\pi\).
+
+Calculate:
+\[
+\kappa_2(J)
+\]
+
+Plot condition number against joint angle.
+
+Explain where the singularities occur.
+
+## 14. Damped least-squares inverse kinematics
+Implement:
+\[
+\dot{\mathbf q}
+=
+J^T(JJ^T+\lambda^2I)^{-1}\dot{\mathbf x}
+\]
+
+Compare:
+- Ordinary pseudoinverse.
+- Damped least squares.
+Test the robot near a singular configuration.
+
+Measure joint velocity magnitude and end-effector velocity error.
+ 

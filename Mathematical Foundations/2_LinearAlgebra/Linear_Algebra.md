@@ -1811,3 +1811,460 @@ We began with a six-joint arm and asked how to compute and control its end-effec
 4. A matrix has eigenvalues 3 and 0. Is it singular? *(Yes: the product of eigenvalues, the determinant, is 0.)*
 5. Why should you avoid `inv(A.T @ A)` for regression? *(It squares the condition number; use `lstsq`, QR or SVD.)*
 6. A symmetric matrix has eigenvalues $2,\,-1$. Is it a valid positive definite cost matrix? *(No: it is indefinite.)*
+
+## New additions
+
+Vector norms
+2.1 L1 norm – Manhattan norm
+The L1 norm is the sum of the absolute values of all vector components.
+\[
+\boxed{
+\|\mathbf x\|_1=\sum_{i=1}^{n}|x_i|
+}
+\]
+
+Example:
+\[
+\mathbf x=
+\begin{bmatrix}
+3\\-4\\2
+\end{bmatrix}
+\]
+
+\[
+\|\mathbf x\|_1=|3|+|-4|+|2|
+\]
+
+\[
+\boxed{\|\mathbf x\|_1=9}
+\]
+
+Engineering interpretation: It measures total absolute magnitude.
+
+Applications include:
+- Sparse optimization.
+- L1 regularization in machine learning.
+- Penalizing the total absolute control effort in a robot.
+2.2 L2 norm – Euclidean norm
+The L2 norm is the ordinary geometric length of a vector.
+\[
+\boxed{
+\|\mathbf x\|_2=
+\sqrt{\sum_{i=1}^{n}x_i^2}
+}
+\]
+
+For our vector:
+\[
+\mathbf x=
+\begin{bmatrix}
+3\\-4\\2
+\end{bmatrix}
+\]
+
+\[
+\|\mathbf x\|_2=\sqrt{9+16+4}
+\]
+
+\[
+\boxed{\|\mathbf x\|_2=\sqrt{29}\approx5.385}
+\]
+
+Applications:
+- Robot joint displacement.
+- Position error.
+- Trajectory tracking error.
+- Least-squares optimization.
+2.3 L-infinity norm – Maximum norm
+This norm measures the largest absolute component.
+\[
+\boxed{
+\|\mathbf x\|_\infty=\max_i|x_i|
+}
+\]
+
+For:
+\[
+\mathbf x=
+\begin{bmatrix}
+3\\-4\\2
+\end{bmatrix}
+\]
+
+\[
+\boxed{\|\mathbf x\|_\infty=4}
+\]
+
+Applications:
+- Maximum joint tracking error.
+- Worst-case sensor error.
+- Maximum deviation from a desired position.
+- Constraint monitoring.
+2.4 Comparing the norms
+For the same vector:
+\[
+\mathbf x=
+\begin{bmatrix}
+3\\-4\\2
+\end{bmatrix}
+\]
+
+Norm	Result
+L1	9
+L2	5.385
+L-infinity	4
+
+
+
+
+
+
+
+
+
+ubcmath.github.io
+
+
+The different norms measure magnitude differently. They are not competing definitions of physical distance; they are different mathematical tools suited to different objectives.
+
+3. Fundamental properties of norms
+A function qualifies as a norm if it satisfies four properties.
+
+For any vectors \(\mathbf x,\mathbf y\) and scalar \(a\):
+
+Property 1 – Non-negativity
+\[
+\|\mathbf x\|\geq0
+\]
+
+Property 2 – Definiteness
+\[
+\|\mathbf x\|=0
+\iff
+\mathbf x=\mathbf0
+\]
+
+Property 3 – Absolute homogeneity
+\[
+\|a\mathbf x\|=|a|\|\mathbf x\|
+\]
+
+Property 4 – Triangle inequality
+\[
+\boxed{
+\|\mathbf x+\mathbf y\|
+\leq
+\|\mathbf x\|+\|\mathbf y\|
+}
+\]
+
+These properties ensure that the norm behaves consistently as a measure of magnitude.
+
+For example, the triangle inequality says that travelling directly between two points cannot be longer than travelling through an intermediate point, when distance is measured using a norm.
+4. Matrix norms
+We have studied vector norms. Now we need to measure matrices.
+
+A matrix norm measures the magnitude of a matrix.
+
+Consider:
+\[
+A=
+\begin{bmatrix}
+1&2\\
+3&4
+\end{bmatrix}
+\]
+
+4.1 Frobenius norm
+The Frobenius norm is the square root of the sum of squares of all matrix elements.
+\[
+\boxed{
+\|A\|_F=
+\sqrt{\sum_{i=1}^{m}\sum_{j=1}^{n}a_{ij}^2}
+}
+\]
+
+For our matrix:
+\[
+\|A\|_F=
+\sqrt{1^2+2^2+3^2+4^2}
+\]
+
+\[
+\boxed{\|A\|_F=\sqrt{30}\approx5.477}
+\]
+
+Applications:
+- Measuring matrix reconstruction error.
+- Comparing predicted and actual matrices.
+- Evaluating SVD approximations.
+- Measuring error in numerical simulations.
+4.2 Induced matrix norm
+An induced matrix norm measures the maximum amplification of a vector by a matrix.
+\[
+\boxed{
+\|A\|=\max_{\mathbf x\neq0}
+\frac{\|A\mathbf x\|}{\|\mathbf x\|}
+}
+\]
+
+In simple terms:
+
+How much can matrix \(A\) stretch a vector at most?
+
+For common induced norms:
+
+Induced L1 norm:
+\[
+\boxed{
+\|A\|_1=
+\max_j\sum_i|a_{ij}|
+}
+\]
+
+Maximum absolute column sum.
+
+Induced L-infinity norm:
+\[
+\boxed{
+\|A\|_\infty=
+\max_i\sum_j|a_{ij}|
+}
+\]
+
+Maximum absolute row sum.
+
+Induced L2 norm:
+\[
+\boxed{
+\|A\|_2=\sigma_{\max}(A)
+}
+\]
+
+This is the largest singular value of the matrix.
+
+For the example matrix:
+\[
+A=
+\begin{bmatrix}
+1&2\\
+3&4
+\end{bmatrix}
+\]
+
+\[
+\|A\|_1=\max(4,6)=6
+\]
+
+\[
+\|A\|_\infty=\max(3,7)=7
+\]
+
+The L2 norm requires the largest singular value, which we will calculate using Python.
+
+What is a condition number?
+Now we reach the most important concept in this lesson.
+
+Consider the linear system:
+\[
+A\mathbf x=\mathbf b
+\]
+
+Suppose we solve it and obtain:
+\[
+\mathbf x=A^{-1}\mathbf b
+\]
+
+Now imagine that the measured input \(\mathbf b\) contains a tiny error.
+
+Will the solution \(\mathbf x\) also change only slightly?
+
+Not necessarily.
+
+Some matrices are highly sensitive to small changes in their inputs.
+
+The condition number measures this sensitivity.
+
+For a nonsingular matrix:
+\[
+\boxed{
+\kappa(A)=\|A\|\|A^{-1}\|
+}
+\]
+
+For the induced L2 norm:
+\[
+\boxed{
+\kappa_2(A)=
+\frac{\sigma_{\max}(A)}
+{\sigma_{\min}(A)}
+}
+\]
+
+where:
+- \(\sigma_{\max}\) is the largest singular value.
+- \(\sigma_{\min}\) is the smallest singular value.
+The condition number is always at least 1 for a nonsingular square matrix.
+Interpretation
+Condition number	Interpretation
+Close to 1	Well-conditioned
+10–100	Some sensitivity
+1,000–1,000,000	Potentially sensitive
+Extremely large	Highly ill-conditioned
+Infinite	Singular matrix
+
+These are illustrative ranges, not universal pass/fail thresholds. The acceptable condition number depends on the problem, precision and required accuracy.
+
+Numerical experiment: small input error, large output error
+Consider:
+\[
+A=
+\begin{bmatrix}
+1&0\\
+0&0.001
+\end{bmatrix}
+\]
+
+Original input:
+\[
+\mathbf b=
+\begin{bmatrix}
+1\\0.001
+\end{bmatrix}
+\]
+
+Solution:
+\[
+\mathbf x=
+\begin{bmatrix}
+1\\1
+\end{bmatrix}
+\]
+
+Now perturb the second input:
+\[
+\Delta\mathbf b=
+\begin{bmatrix}
+0\\0.0001
+\end{bmatrix}
+\]
+
+New input:
+\[
+\mathbf b'=
+\begin{bmatrix}
+1\\0.0011
+\end{bmatrix}
+\]
+
+New solution:
+\[
+\mathbf x'=
+\begin{bmatrix}
+1\\1.1
+\end{bmatrix}
+\]
+
+A 10% change in the second input produced a 10% change in the second solution component.
+
+The overall relative change is smaller because the first component did not change. This example shows directional sensitivity.
+
+For a general nonsingular system, a standard bound is:
+\[
+\frac{\|\Delta\mathbf x\|}{\|\mathbf x\|}
+\leq
+\kappa(A)
+\frac{\|\Delta\mathbf b\|}{\|\mathbf b\|}
+\]
+
+This assumes \(A\) is unchanged and the same induced norm is used consistently.
+
+The condition number gives a worst-case amplification bound, not a prediction that every perturbation will be amplified by exactly that factor.
+
+Connection to robotics: singularities in inverse kinematics
+This concept is extremely important in robotics.
+
+Recall the velocity relationship:
+\[
+\dot{\mathbf x}=J(\mathbf q)\dot{\mathbf q}
+\]
+
+Where \(J\) is the robot Jacobian.
+
+To calculate joint velocities:
+\[
+\dot{\mathbf q}=J^{-1}\dot{\mathbf x}
+\]
+
+For a square, nonsingular Jacobian, this is mathematically possible.
+
+But near a singular configuration, the smallest singular value of \(J\) approaches zero.
+\[
+\sigma_{\min}(J)\rightarrow0
+\]
+
+Therefore:
+\[
+\kappa_2(J)=
+\frac{\sigma_{\max}(J)}
+{\sigma_{\min}(J)}
+\rightarrow\infty
+\]
+
+This means tiny changes in the desired end-effector velocity can cause very large changes in calculated joint velocities.
+
+
+
+
+
+
+
+
+compu-tools.com
+
+
+Example: two-link planar robot
+For a two-link arm, the Jacobian is:
+\[
+J=
+\begin{bmatrix}
+-l_1\sin q_1-l_2\sin(q_1+q_2)&-l_2\sin(q_1+q_2)\\
+l_1\cos q_1+l_2\cos(q_1+q_2)&l_2\cos(q_1+q_2)
+\end{bmatrix}
+\]
+
+Its determinant is:
+\[
+\det(J)=l_1l_2\sin q_2
+\]
+
+When:
+\[
+q_2=0
+\]
+
+or:
+\[
+q_2=\pi
+\]
+
+the determinant becomes zero.
+
+The arm is fully extended or folded, and the Jacobian becomes singular.
+
+This is why robot arms may struggle to generate certain end-effector motions near particular configurations.
+Engineering solution: damped least squares
+Instead of directly using the pseudoinverse near singularities, one option is damped least squares:
+\[
+\boxed{
+\dot{\mathbf q}
+=
+J^T(JJ^T+\lambda^2I)^{-1}
+\dot{\mathbf x}
+}
+\]
+
+Here:
+- \(\lambda\) is the damping parameter.
+- \(I\) is the identity matrix.
+The damping term improves numerical behaviour near singularities, at the cost of some task-space accuracy.
