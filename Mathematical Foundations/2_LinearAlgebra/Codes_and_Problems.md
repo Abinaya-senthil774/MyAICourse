@@ -243,8 +243,7 @@ Calculate:
 4. The ratio between maximum and minimum principal variances.
 5. Explain how this information can help sensor placement or localization analysis.
 
-### Problem 31: 
- Diagonalization
+### Problem 31:  Diagonalization
 Given:
 \[
 A=
@@ -262,9 +261,7 @@ Calculate:
 5. Verify \(A=PDP^{-1}\).
 6. Calculate \(A^5\) using diagonalization.
 
-### Problem 32: 
-
-Stability diagnosis
+### Problem 32: Stability diagnosis
 A discrete-time robot controller has eigenvalues:
 \[
 0.8,\quad -0.95,\quad 1.02
@@ -276,6 +273,69 @@ Answer:
 3. What does the negative eigenvalue indicate?
 4. What happens to the system if the initial condition has no component along the unstable eigenvector?
 5. Why is checking only the determinant insufficient for stability?
+
+### Problem 33: singular values and robot movement
+A robot Jacobian has singular values:
+\[
+\sigma_1=5,\qquad \sigma_2=0.5
+\]
+
+Calculate:
+1. The 2-norm of the Jacobian.
+2. The condition number.
+3. The ratio between maximum and minimum directional stretching.
+4. Explain what happens if the second singular value approaches zero.
+
+### Problem 34: rank and degrees of freedom
+A robot's task Jacobian has singular values:
+\[
+[4,\ 2,\ 0,\ 0]
+\]
+
+Find:
+1. The numerical rank.
+2. The number of independent task-space directions.
+3. The dimension of the null space if the Jacobian has four columns.
+4. What this implies about the robot's ability to achieve arbitrary task-space velocities.
+
+### Problem 35:pseudoinverse
+Given:
+\[
+A=
+\begin{bmatrix}
+2&0\\
+0&4
+\end{bmatrix}
+,\qquad
+b=
+\begin{bmatrix}
+6\\8
+\end{bmatrix}
+\]
+
+Calculate \(A^+\) and solve:
+\[
+x=A^+b
+\]
+
+Verify by substituting into \(Ax=b\).
+Problem 4: low-rank approximation
+A data matrix has singular values:
+\[
+[10,\ 5,\ 2,\ 1]
+\]
+
+Calculate:
+1. Total squared singular-value energy.
+2. Energy retained by a rank-1 approximation.
+3. Energy retained by a rank-2 approximation.
+4. Rank required to retain at least 95% of the energy.
+Explain why retaining 95% of energy may not be sufficient for a safety-critical perception task.
+
+### Problem 36: point-cloud alignment
+A robot observes a set of points before and after a rigid transformation.
+
+Explain why the centroids must be subtracted before estimating rotation. What error could arise if you estimate rotation directly from the uncentred coordinates?
 
 # Part B: Python Code
  
@@ -560,3 +620,19 @@ Measure joint velocity magnitude and end-effector velocity error.
 ## 17. Write a simulation that calculates x(k+1) = Ax(k) for 100 steps.
 
 ## 18. Implement a generalized eigenvalue solver for a mechanical vibration system.
+
+## 19. Write a function that verifies:
+\[
+|A-U\Sigma V^T|_F<10^{-10}
+\]
+for a well-scaled test matrix.
+
+## 20. Implement numerical rank using a tolerance you calculate yourself.
+
+## 21.Implement a pseudoinverse using SVD, including a configurable singular-value cutoff.
+
+## 22. Write a low-rank approximation function that accepts the requested rank \(r\).
+
+## 23. Implement the Kabsch alignment algorithm and test it using a known 3D rotation and translation.
+
+## 24. Add Gaussian noise to the transformed point cloud and measure how the alignment error changes.

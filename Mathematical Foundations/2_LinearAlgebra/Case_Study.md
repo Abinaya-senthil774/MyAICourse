@@ -161,7 +161,7 @@ But when the robot has **more joints than task-space dimensions**, or when $J$ i
 
 $$\boxed{\dot{\mathbf q}=J^+\dot{\mathbf x}}$$
 
-### Example: redundant manipulator
+### Case Study 6 - redundant manipulator
 
 $$J=\begin{bmatrix}1&0&1\\0&1&1\end{bmatrix},\qquad \dot{\mathbf x}=\begin{bmatrix}2\\3\end{bmatrix}$$
 
@@ -174,3 +174,237 @@ Since $J$ has full row rank, $J^+ = J^T(JJ^T)^{-1}$.
 **Verify:** $1/3+5/3=2$ ✓ and $4/3+5/3=3$ ✓
 
 This is the **minimum-norm solution**: of all the infinitely many $\dot{\mathbf q}$ that produce the required motion, it is the one with the smallest $\|\dot{\mathbf q}\|$. All three joints contribute to the desired motion.
+
+### Case Study 7 - singularity and manipulability of a robot arm
+A robot manipulator's Jacobian maps joint velocities to end-effector velocity:
+\[
+\dot{x}=J(q)\dot{q}
+\]
+
+For a planar two-joint robot, consider a simplified Jacobian at a particular configuration:
+\[
+J=
+\begin{bmatrix}
+1&0\\
+0&0.01
+\end{bmatrix}
+\]
+
+This example represents a configuration where movement in the second Cartesian direction is much less responsive than movement in the first.
+Step 1: Calculate singular values
+\[
+J^TJ=
+\begin{bmatrix}
+1&0\\
+0&0.0001
+\end{bmatrix}
+\]
+
+Its eigenvalues are:
+\[
+\lambda_1=1,\qquad\lambda_2=0.0001
+\]
+
+Therefore:
+\[
+\sigma_1=1,\qquad\sigma_2=0.01
+\]
+
+Step 2: Calculate condition number
+\[
+\kappa_2(J)=\frac{1}{0.01}=100
+\]
+
+The Jacobian is poorly conditioned.
+Step 3: Understand the engineering consequence
+Suppose the robot must produce:
+\[
+\dot{x}=
+\begin{bmatrix}
+0.1\\
+0.1
+\end{bmatrix}
+\]
+
+Then:
+\[
+\dot{q}=J^{-1}\dot{x}
+=
+\begin{bmatrix}
+1&0\\
+0&100
+\end{bmatrix}
+\begin{bmatrix}
+0.1\\
+0.1
+\end{bmatrix}
+\]
+
+\[
+\boxed{
+\dot{q}=
+\begin{bmatrix}
+0.1\\
+10
+\end{bmatrix}
+}
+\]
+
+A modest end-effector velocity requires a very high velocity at joint 2.
+
+That may exceed actuator limits, cause vibration, or make control sensitive to measurement noise.
+Step 4: Damped least-squares solution
+One way to reduce excessive joint velocities is damped least squares:
+\[
+\boxed{
+\dot q=
+J^T(JJ^T+\lambda^2I)^{-1}\dot x
+}
+\]
+
+The damping factor \(\lambda\) controls the trade-off between tracking accuracy and solution magnitude.
+
+For this diagonal Jacobian, the second joint velocity becomes:
+\[
+\dot q_2=
+\frac{0.01}{0.01^2+\lambda^2}(0.1)
+\]
+
+If \(\lambda=0.05\):
+\[
+\dot q_2=
+\frac{0.001}{0.0026}
+\approx0.3846
+\]
+
+Compare this with the undamped value of 10.
+
+The damped result is much smaller, although it no longer produces the requested Cartesian velocity exactly.
+Engineering investigation
+Build an experiment in which the second singular value decreases from 1 to 0.0001. Record:
+- Minimum singular value.
+- Condition number.
+- Required joint velocity.
+- Cartesian tracking error.
+- Effect of different damping values.
+This demonstrates why SVD is valuable in inverse kinematics and robot control.
+
+## Case Study 8 - aligning two 3D point clouds using SVD
+A mobile robot or robotic arm may observe the same physical object from two different positions. The point clouds must be aligned to estimate the relative rotation and translation.
+
+This is a common problem in:
+- LiDAR-based localization.
+- 3D scanning.
+- Robot mapping.
+- Object pose estimation.
+- Point-cloud registration.
+Problem definition
+Suppose a sensor observes three corresponding points in its original coordinate system:
+\[
+P=
+\begin{bmatrix}
+0&0&0\\
+1&0&0\\
+0&1&0
+\end{bmatrix}
+\]
+
+A second observation contains the same points after a 90-degree rotation around the Z-axis and a translation:
+\[
+R=
+\begin{bmatrix}
+0&-1&0\\
+1&0&0\\
+0&0&1
+\end{bmatrix}
+\]
+
+\[
+t=
+\begin{bmatrix}
+2\\3\\1
+\end{bmatrix}
+\]
+
+Using row-vector point storage, the transformed points are:
+\[
+Q=PR^T+\mathbf{1}t^T
+\]
+
+Therefore:
+\[
+Q=
+\begin{bmatrix}
+2&3&1\\
+2&4&1\\
+1&3&1
+\end{bmatrix}
+\]
+
+Your task is to recover \(R\) and \(t\) from \(P\) and \(Q\).
+Step 1: Calculate centroids
+\[
+\bar p=\frac{1}{N}\sum_i p_i
+,\qquad
+\bar q=\frac{1}{N}\sum_i q_i
+\]
+
+For the first point cloud:
+\[
+\bar p=
+\begin{bmatrix}
+1/3&1/3&0
+\end{bmatrix}
+\]
+
+For the second:
+\[
+\bar q=
+\begin{bmatrix}
+5/3&10/3&1
+\end{bmatrix}
+\]
+
+Step 2: Centre the point clouds
+\[
+P_c=P-\bar p,\qquad Q_c=Q-\bar q
+\]
+
+This removes the translation component.
+Step 3: Construct the covariance matrix
+Using the row-vector convention:
+\[
+H=P_c^TQ_c
+\]
+
+Step 4: Perform SVD
+\[
+H=U\Sigma V^T
+\]
+
+The optimal rotation estimate is:
+\[
+\boxed{R=V
+\begin{bmatrix}
+1&0&0\\
+0&1&0\\
+0&0&\det(VU^T)
+\end{bmatrix}
+U^T}
+\]
+
+The determinant correction is important. Without it, the solution can accidentally be a reflection rather than a proper rotation.
+Step 5: Recover translation
+\[
+\boxed{t=\bar q^T-R\bar p^T}
+\]
+
+With the correct convention, the algorithm should recover the specified rotation and translation, up to numerical precision.
+Why this is a research-worthy application
+A real point-cloud dataset contains noise, missing points, outliers and imperfect correspondences. A useful experiment should compare:
+1. Clean point clouds.
+2. Gaussian measurement noise.
+3. Different point distributions.
+4. Outlier contamination.
+5. Nearly collinear or nearly planar points.
+Measure rotation error, translation error, point alignment RMSE and runtime. SVD gives the least-squares rigid alignment for known correspondences, but it does not by itself solve the correspondence or outlier problem.

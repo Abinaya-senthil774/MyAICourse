@@ -2432,15 +2432,6 @@ So:
 Engineering interpretation
 
 
-
-
-
-
-
-
-slideserve.com
-
-
 - First mode: both masses move in the same direction.
 - Second mode: the masses move in opposite directions.
 - Each eigenvalue determines the square of a natural frequency.
@@ -2620,3 +2611,249 @@ from scipy.linalg import eigheigenvalues, modes = eigh(K, M)
 
 
 The eigh solver is appropriate here because both matrices are real symmetric and \(M\) is positive definite.
+
+## SVD
+For a square matrix \(A\), an eigenvector keeps its direction under multiplication by \(A\):
+\[
+Av=\lambda v
+\]
+
+But eigenvalue decomposition has limitations:
+- It is principally defined for square matrices.
+- A matrix may not have a complete set of linearly independent eigenvectors.
+- It does not directly provide the same geometric description for arbitrary rectangular matrices.
+- It can be less useful for understanding rank, least-squares problems and numerical stability.
+SVD provides a more general decomposition. It works for any real matrix:
+\[
+A\in\mathbb R^{m\times n}
+\]
+
+It is particularly useful in robotics because robot Jacobians are often rectangular, redundant, rank-deficient or poorly conditioned.
+
+Why does the decomposition work?
+From the definition of \(u_i\):
+\[
+Av_i=\sigma_i u_i
+\]
+
+Putting all these relationships together:
+\[
+AV=U\Sigma
+\]
+
+Multiplying on the right by \(V^T\):
+\[
+AVV^T=U\Sigma V^T
+\]
+
+Since \(VV^T=I\):
+\[
+\boxed{A=U\Sigma V^T}
+\]
+
+That is the central construction.
+Geometric interpretation: rotate, stretch, rotate
+SVD is more than a matrix factorization. It describes exactly how a linear transformation changes space.
+\[
+A=U\Sigma V^T
+\]
+
+Think of applying the transformation in three stages:
+Stage 1 – \(V^T\): change the input orientation
+
+
+
+
+
+
+
+
+ctm.pages.compute.dtu.dk
+
+
+The input is expressed along the right singular-vector directions.
+
+
+Stage 2 – \(\Sigma\): stretch or compress
+
+
+
+
+
+
+
+
+hengyiwang.github.io
+
+
+Each singular value determines the scale along one principal direction.
+
+
+Stage 3 – \(U\): change the output orientation
+
+
+
+
+
+
+
+
+mlwithramin.com
+
+
+The stretched shape is oriented in the output coordinate system.
+
+
+For a 2D unit circle, a general linear transformation produces an ellipse. The ellipse's principal axes are oriented along the left singular vectors, and their lengths are the singular values.
+3.1 What do the singular values tell us?
+Singular value behaviour	Geometric meaning
+Large \(\sigma_i\)	Strong stretching
+Small \(\sigma_i\)	Strong compression
+\(\sigma_i=0\)	A direction is collapsed
+Similar singular values	Similar scaling in all directions
+Very different singular values	Anisotropic transformation
+
+The largest singular value gives the maximum possible stretching:
+\[
+\boxed{\|A\|_2=\sigma_{\max}}
+\]
+
+The smallest singular value (for a full-column-rank matrix) gives the minimum stretching over unit input vectors.
+3.2 Connection to eigenvalues
+The singular values are related to the eigenvalues of \(A^TA\):
+\[
+\boxed{\sigma_i=\sqrt{\lambda_i(A^TA)}}
+\]
+
+For a real symmetric positive semidefinite matrix, its singular values equal its eigenvalues because those eigenvalues are non-negative.
+
+But for a general matrix, eigenvalues and singular values are not interchangeable.
+
+Important distinction: eigenvalues can be negative or complex; singular values are always real and non-negative.
+Full, reduced and compact SVD
+These forms are important when implementing SVD for large datasets.
+
+For \(A\in\mathbb R^{m\times n}\):
+Form	\(U\) dimensions	\(\Sigma\) dimensions	\(V^T\) dimensions
+Full	\(m\times m\)	\(m\times n\)	\(n\times n\)
+Reduced	\(m\times k\)	\(k\times k\)	\(k\times n\)
+
+Here \(k=\min(m,n)\).
+
+A compact rank-\(r\) SVD retains only the \(r\) nonzero singular values and their corresponding vectors:
+\[
+A=U_r\Sigma_rV_r^T
+\]
+
+For a rank-deficient matrix, this representation avoids carrying unnecessary zero singular-value directions.
+Rank, pseudoinverse and condition number using SVD
+6.1 Numerical rank
+The rank of a matrix is the number of nonzero singular values:
+\[
+\boxed{\operatorname{rank}(A)=
+\#\{i:\sigma_i>0\}}
+\]
+
+In real computation, floating-point rounding means exact zero is not a reliable test.
+
+A common tolerance is:
+\[
+\tau=\max(m,n)\,\epsilon\,\sigma_{\max}
+\]
+
+where \(\epsilon\) is machine precision.
+
+Count singular values greater than \(\tau\).
+6.2 Pseudoinverse from SVD
+For a full-rank matrix:
+\[
+A=U\Sigma V^T
+\]
+
+The Moore–Penrose pseudoinverse is:
+\[
+\boxed{A^+=V\Sigma^+U^T}
+\]
+
+Here \(\Sigma^+\) is formed by taking the reciprocal of each nonzero singular value and transposing the rectangular diagonal structure.
+
+For example:
+\[
+\Sigma=
+\begin{bmatrix}
+4&0\\
+0&2\\
+0&0
+\end{bmatrix}
+\quad\Longrightarrow\quad
+\Sigma^+=
+\begin{bmatrix}
+1/4&0&0\\
+0&1/2&0
+\end{bmatrix}
+\]
+
+The pseudoinverse is useful for solving:
+\[
+Ax\approx b
+\]
+
+and gives a least-squares solution. When infinitely many least-squares solutions exist, it returns the minimum Euclidean norm solution.
+6.3 Condition number
+For a full-rank matrix:
+\[
+\boxed{\kappa_2(A)=
+\frac{\sigma_{\max}}{\sigma_{\min}}}
+\]
+
+A high condition number means small input or measurement errors can produce large changes in the solution.
+
+For the worked matrix:
+\[
+\sigma_{\max}=2,\quad\sigma_{\min}=1
+\]
+
+\[
+\kappa_2(A)=2
+\]
+
+This is relatively well-conditioned.
+
+For a rank-deficient matrix, the conventional condition number is infinite.
+
+7. Low-rank approximation and data compression
+SVD can identify the dominant directions in a matrix.
+
+Suppose:
+\[
+A=U\Sigma V^T
+\]
+
+Retain only the first \(r\) singular values:
+\[
+\boxed{A_r=U_r\Sigma_rV_r^T}
+\]
+
+This is the best rank-\(r\) approximation of \(A\) in both the spectral norm and Frobenius norm.
+
+The Frobenius reconstruction error is:
+\[
+\boxed{
+\|A-A_r\|_F=
+\sqrt{\sum_{i=r+1}^{k}\sigma_i^2}
+}
+\]
+
+The proportion of squared singular-value energy retained is:
+\[
+E_r=
+\frac{\sum_{i=1}^{r}\sigma_i^2}
+{\sum_{i=1}^{k}\sigma_i^2}
+\]
+
+This is useful for:
+- Compressing image and sensor datasets.
+- Removing weak components from noisy data.
+- Reducing the dimensionality of learned features.
+- Building efficient approximations of large matrices.
+Caution: a small reconstruction error does not automatically mean the discarded information is irrelevant to the robot's task. A low-energy feature may still be important for detecting a small obstacle or a fault.
