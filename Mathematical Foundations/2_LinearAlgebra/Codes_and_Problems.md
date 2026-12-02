@@ -170,7 +170,113 @@ $$Q=\begin{bmatrix}\frac1{\sqrt2}&\frac1{\sqrt6}\\\frac1{\sqrt2}&-\frac1{\sqrt6}
 - Column 1: $\sqrt2\,q_1=[1,1,0]^T$ ✓
 - Column 2: $\frac1{\sqrt2}q_1+\frac{\sqrt6}{2}q_2=[\tfrac12,\tfrac12,0]+[\tfrac12,-\tfrac12,1]=[1,0,1]^T$ ✓
 ---
- 
+
+### Problem 28: Robot actuator response
+A simplified actuator system has the state-transition matrix:
+\[
+A=
+\begin{bmatrix}
+0.7&0\\
+0&0.9
+\end{bmatrix}
+\]
+
+Initial state:
+\[
+x_0=
+\begin{bmatrix}
+5\\3
+\end{bmatrix}
+\]
+
+Calculate:
+1. Eigenvalues and eigenvectors.
+2. State after 5 iterations.
+3. State after 20 iterations.
+4. Which mode decays faster?
+5. Estimate how many iterations are required for each component to fall below 1% of its initial magnitude.
+
+### Problem 29: Manipulator vibration
+A robot structure has:
+\[
+M=
+\begin{bmatrix}
+2&0\\
+0&1
+\end{bmatrix}
+\]
+
+\[
+K=
+\begin{bmatrix}
+6&-2\\
+-2&4
+\end{bmatrix}
+\]
+
+Calculate:
+
+1. The generalized eigenvalues from:
+\[
+\det(K-\lambda M)=0
+\]
+
+2. The natural frequencies.
+3. The corresponding mode shapes.
+4. Which mode has the higher frequency?
+5. What structural change might increase the natural frequencies?
+
+### Problem 30: Robot localization uncertainty
+A robot has covariance matrix:
+\[
+P=
+\begin{bmatrix}
+9&3\\
+3&4
+\end{bmatrix}
+\]
+
+Calculate:
+1. Eigenvalues.
+2. Eigenvectors.
+3. Principal uncertainty directions.
+4. The ratio between maximum and minimum principal variances.
+5. Explain how this information can help sensor placement or localization analysis.
+
+### Problem 31: 
+ Diagonalization
+Given:
+\[
+A=
+\begin{bmatrix}
+6&2\\
+2&3
+\end{bmatrix}
+\]
+
+Calculate:
+1. Characteristic polynomial.
+2. Eigenvalues.
+3. Eigenvectors.
+4. \(P\), \(D\) and \(P^{-1}\).
+5. Verify \(A=PDP^{-1}\).
+6. Calculate \(A^5\) using diagonalization.
+
+### Problem 32: 
+
+Stability diagnosis
+A discrete-time robot controller has eigenvalues:
+\[
+0.8,\quad -0.95,\quad 1.02
+\]
+
+Answer:
+1. Is the system asymptotically stable?
+2. Which mode grows?
+3. What does the negative eigenvalue indicate?
+4. What happens to the system if the initial condition has no component along the unstable eigenvector?
+5. Why is checking only the determinant insufficient for stability?
+
 # Part B: Python Code
  
 All examples use NumPy/SciPy/Matplotlib. Install with `pip install numpy scipy matplotlib`.
@@ -445,3 +551,12 @@ Test the robot near a singular configuration.
 
 Measure joint velocity magnitude and end-effector velocity error.
  
+## 15. Write a function that calculates eigenvalues and eigenvectors and verifies each eigenpair.
+
+
+## 16. Write a function that checks whether a matrix is diagonalizable numerically.
+
+
+## 17. Write a simulation that calculates x(k+1) = Ax(k) for 100 steps.
+
+## 18. Implement a generalized eigenvalue solver for a mechanical vibration system.

@@ -2268,3 +2268,355 @@ Here:
 - \(\lambda\) is the damping parameter.
 - \(I\) is the identity matrix.
 The damping term improves numerical behaviour near singularities, at the cost of some task-space accuracy.
+
+
+Case study 1 – Vibration analysis of a two-degree-of-freedom robot structure
+Engineering case study
+Imagine a robot mounting structure with two moving masses connected by springs.
+
+The system can vibrate in two independent natural modes.
+
+This is a simplified model of vibration behaviour in robotic structures, gantry systems and mechanical assemblies.
+Problem definition
+Assume:
+- Two equal masses, each \(m=1\text{ kg}\).
+- Two springs, each with stiffness \(k=1\text{ N/m}\).
+- One spring connects the two masses, and the other connects the first mass to a fixed support.
+The mass and stiffness matrices are:
+\[
+M=
+\begin{bmatrix}
+1&0\\
+0&1
+\end{bmatrix}
+\]
+
+\[
+K=
+\begin{bmatrix}
+2&-1\\
+-1&1
+\end{bmatrix}
+\]
+
+The undamped vibration equation is:
+\[
+M\ddot{\mathbf x}+K\mathbf x=0
+\]
+
+Assume a harmonic response:
+\[
+\mathbf x(t)=\boldsymbol\phi e^{j\omega t}
+\]
+
+Differentiating twice:
+\[
+\ddot{\mathbf x}=-\omega^2\boldsymbol\phi e^{j\omega t}
+\]
+
+Substitute:
+\[
+-\omega^2M\boldsymbol\phi e^{j\omega t}
++K\boldsymbol\phi e^{j\omega t}=0
+\]
+
+Cancel the exponential:
+\[
+(K-\omega^2M)\boldsymbol\phi=0
+\]
+
+This is a generalised eigenvalue problem.
+\[
+\boxed{K\boldsymbol\phi=\lambda M\boldsymbol\phi}
+\]
+
+where:
+\[
+\lambda=\omega^2
+\]
+
+Step 1 – Calculate eigenvalues
+Because \(M=I\):
+\[
+\det(K-\lambda I)=0
+\]
+
+\[
+\begin{vmatrix}
+2-\lambda&-1\\
+-1&1-\lambda
+\end{vmatrix}=0
+\]
+
+\[
+(2-\lambda)(1-\lambda)-1=0
+\]
+
+\[
+\lambda^2-3\lambda+1=0
+\]
+
+Therefore:
+\[
+\lambda_{1,2}=\frac{3\pm\sqrt5}{2}
+\]
+
+Numerically:
+\[
+\lambda_1=0.382,\qquad \lambda_2=2.618
+\]
+
+Step 2 – Calculate natural frequencies
+\[
+\omega_i=\sqrt{\lambda_i}
+\]
+
+Therefore:
+\[
+\omega_1\approx0.618\text{ rad/s}
+\]
+
+\[
+\omega_2\approx1.618\text{ rad/s}
+\]
+
+Convert to Hz:
+\[
+f_i=\frac{\omega_i}{2\pi}
+\]
+
+\[
+f_1\approx0.0984\text{ Hz}
+\]
+
+\[
+f_2\approx0.2576\text{ Hz}
+\]
+
+Step 3 – Calculate mode shapes
+For the lower eigenvalue:
+\[
+(K-\lambda_1I)\boldsymbol\phi_1=0
+\]
+
+The first equation gives:
+\[
+(2-0.382)\phi_{11}-\phi_{12}=0
+\]
+
+\[
+\phi_{12}=1.618\phi_{11}
+\]
+
+Choose \(\phi_{11}=1\):
+\[
+\boldsymbol\phi_1=
+\begin{bmatrix}
+1\\1.618
+\end{bmatrix}
+\]
+
+For the higher eigenvalue:
+\[
+\phi_{12}=-0.618\phi_{11}
+\]
+
+So:
+\[
+\boldsymbol\phi_2=
+\begin{bmatrix}
+1\\-0.618
+\end{bmatrix}
+\]
+
+Engineering interpretation
+
+
+
+
+
+
+
+
+slideserve.com
+
+
+- First mode: both masses move in the same direction.
+- Second mode: the masses move in opposite directions.
+- Each eigenvalue determines the square of a natural frequency.
+- Each eigenvector describes the relative motion of the masses.
+Why is this relevant to robotics?
+Suppose a robot arm carries a payload at its end.
+
+Its motion can excite structural vibration. If the commanded trajectory contains frequencies close to the natural frequencies, unwanted vibration may occur.
+
+Eigenvalue analysis helps engineers:
+1. Identify natural frequencies.
+2. Identify vibration mode shapes.
+3. Select appropriate trajectory profiles.
+4. Design structural stiffness.
+5. Avoid excitation near resonant frequencies.
+Important limitation: This is an undamped linear model. Real robot structures may have damping, changing configurations, nonlinear stiffness and coupled actuator dynamics. Those need more detailed models.
+
+9. Case study 2 – Stability of a discrete-time robot control system
+Control systems application
+Consider a simplified robot tracking controller represented by:
+\[
+\mathbf x_{k+1}=A\mathbf x_k
+\]
+
+Here:
+- \(\mathbf x_k\) is the state at time step \(k\).
+- \(A\) is the state-transition matrix.
+Suppose:
+\[
+A=
+\begin{bmatrix}
+0.8&0\\
+0&1.1
+\end{bmatrix}
+\]
+
+Initial state:
+\[
+\mathbf x_0=
+\begin{bmatrix}
+1\\1
+\end{bmatrix}
+\]
+
+The system evolves according to:
+\[
+\mathbf x_1=A\mathbf x_0
+\]
+
+\[
+\mathbf x_2=A^2\mathbf x_0
+\]
+
+In general:
+\[
+\boxed{\mathbf x_k=A^k\mathbf x_0}
+\]
+
+Step 1 – Identify eigenvalues
+Because \(A\) is diagonal:
+\[
+\lambda_1=0.8,\qquad\lambda_2=1.1
+\]
+
+Step 2 – Understand the behaviour
+The first state component evolves as:
+\[
+x_{1,k}=0.8^k
+\]
+
+It approaches zero.
+
+The second evolves as:
+\[
+x_{2,k}=1.1^k
+\]
+
+It grows without bound.
+
+Therefore, the system is unstable.
+Discrete-time stability condition
+For an autonomous linear discrete-time system:
+\[
+\boxed{|\lambda_i|<1\quad\text{for every eigenvalue}}
+\]
+
+is the condition for asymptotic stability.
+
+If any eigenvalue has magnitude greater than one, the system is unstable.
+
+If eigenvalues have magnitude exactly one, further analysis is required; simply checking the magnitude is not enough to conclude asymptotic stability.
+Engineering application problem
+A robot controller has three closed-loop eigenvalues:
+\[
+\lambda_1=0.65,\quad
+\lambda_2=0.92,\quad
+\lambda_3=1.04
+\]
+
+Determine:
+1. Whether the system is asymptotically stable.
+2. Which mode is unstable.
+3. What happens if the initial condition contains a component in the unstable eigenvector direction.
+4. Why reducing the controller sampling interval or retuning gains might change the eigenvalues.
+Research question: How does the spectral radius of a closed-loop system relate to its convergence rate?
+
+The spectral radius is:
+\[
+\rho(A)=\max_i|\lambda_i|
+\]
+
+For an asymptotically stable discrete-time system, it is less than one. A value close to one generally indicates a slowly decaying mode.
+
+10. Case study 3 – Eigenvalue analysis for robot sensor fusion
+AI and estimation application
+Suppose a mobile robot estimates its two-dimensional position using GPS and wheel encoders.
+
+The uncertainty in its position estimate is represented by:
+\[
+P=
+\begin{bmatrix}
+4&1\\
+1&2
+\end{bmatrix}
+\]
+
+This is a covariance matrix.
+
+Its eigenvalues describe the variance along its principal uncertainty directions.
+Step 1 – Calculate eigenvalues
+\[
+\det(P-\lambda I)=0
+\]
+
+\[
+(4-\lambda)(2-\lambda)-1=0
+\]
+
+\[
+\lambda^2-6\lambda+7=0
+\]
+
+Therefore:
+\[
+\lambda_{1,2}=3\pm\sqrt2
+\]
+
+\[
+\lambda_1\approx4.414
+\]
+
+\[
+\lambda_2\approx1.586
+\]
+
+Step 2 – Interpret the results
+The direction corresponding to the larger eigenvalue has greater uncertainty.
+
+The direction corresponding to the smaller eigenvalue has lower uncertainty.
+
+The eigenvectors identify these principal directions.
+
+This is the same mathematical principle used in:
+- PCA.
+- Covariance ellipse analysis.
+- Kalman filtering.
+- Point-cloud analysis.
+- Robot localization.
+Practical question
+If the robot moves into an environment with poor GPS reception, what might happen to its covariance matrix?
+
+Discuss which uncertainty directions might increase and how sensor fusion could reduce uncertainty using wheel encoder and IMU measurements.
+
+For a general mass matrix \(M\), use a generalized eigenvalue solver such as:
+from scipy.linalg import eigheigenvalues, modes = eigh(K, M)
+
+
+
+The eigh solver is appropriate here because both matrices are real symmetric and \(M\) is positive definite.
