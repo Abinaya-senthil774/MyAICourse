@@ -1,26 +1,34 @@
 # Linear Algebra
 ## Table of Contents
 
-1. [Why Linear Algebra Matters](#1-why-linear-algebra-matters)
-2. [Scalars and Vectors](#2-scalars-and-vectors)
-3. [Vector Operations: Dot and Cross Product](#3-vector-operations-dot-and-cross-product)
-4. [Unit Vectors, Basis Vectors and Projections](#4-unit-vectors-basis-vectors-and-projections)
-5. [Linear Independence](#5-linear-independence)
-6. [Matrices](#6-matrices)
-7. [Determinants and Singularity](#7-determinants-and-singularity)
-8. [Solving Linear Systems](#8-solving-linear-systems)
-9. [Vector Spaces, Rank and Null Space](#9-vector-spaces-rank-and-null-space)
-10. [Orthogonality and Gram-Schmidt](#10-orthogonality-and-gram-schmidt)
-11. [QR Decomposition and Least Squares](#11-qr-decomposition-and-least-squares)
-12. [Eigenvalues and Eigenvectors](#12-eigenvalues-and-eigenvectors)
-13. [Diagonalization](#13-diagonalization)
-14. [Singular Value Decomposition (SVD)](#14-singular-value-decomposition-svd)
-15. [Principal Component Analysis (PCA)](#15-principal-component-analysis-pca)
-16. [Quadratic Forms and Positive Definite Matrices](#16-quadratic-forms-and-positive-definite-matrices)
-17. [Matrix Decompositions: LU, Cholesky and Eigen](#17-matrix-decompositions-lu-cholesky-and-eigen)
-18. [The Pseudoinverse](#18-the-pseudoinverse)
-19. [Choosing a Least-Squares Method in Practice](#19-choosing-a-least-squares-method-in-practice)
-20. [Summary and Quick Reference](#20-summary-and-quick-reference)
+### Core progression
+1. Why Linear Algebra Matters
+2. Scalars and Vectors
+3. Vector Operations: Dot and Cross Product
+4. Unit Vectors, Basis Vectors and Projections
+5. Linear Independence
+6. Matrices
+7. Determinants and Singularity
+8. Solving Linear Systems
+9. Vector Spaces, Rank and Null Space
+10. Orthogonality and Gram-Schmidt
+11. QR Decomposition and Least Squares
+12. Eigenvalues and Eigenvectors
+13. Diagonalization
+14. Singular Value Decomposition (SVD)
+15. Principal Component Analysis (PCA)
+16. Quadratic Forms and Positive Definite Matrices
+17. Matrix Decompositions: LU, Cholesky and Eigen
+18. The Pseudoinverse
+19. Choosing a Least-Squares Method in Practice
+20. Integration Checkpoint: Summary and Quick Reference
+21. Vector norms and matrix norms
+22. Conditioning, sensitivity and near-singular systems
+23. Robot inverse-kinematics conditioning and damped least squares
+24. Engineering case studies: vibration, stability and sensor uncertainty
+25. Extended SVD: numerical rank, pseudoinverse and conditioning
+26. Extended PCA: derivation, variance, reconstruction and feature scaling
+27. Vector and matrix differentiation: foundations, derivations and robotics applications
 
 ### Roadmap: how the topics build on each other
 
@@ -70,6 +78,8 @@ This immediately raises questions that the rest of this guide answers:
 5. **How do we find joint motions for a desired hand motion?** → *Linear systems, least squares, pseudoinverse* (Sections 8, 11, 18).
 
 **Key takeaway:** Robotics and AI both reduce to the same operations: store quantities as vectors, transform them with matrices, and solve for unknowns.
+
+**Bridge to the next question:** The robot's controller receives several numerical quantities at once. Which of them describe only an amount, and which must also describe a direction? We begin by distinguishing scalars from vectors.
 
 ---
 
@@ -126,6 +136,8 @@ The robot's speed (a scalar) is 5 m/s; its velocity (a vector) also tells us it 
 **AI example: the feature vector.** A data sample is a vector. A house described by (area, rooms, age) is $[120,\;3,\;15]^T$. A word embedding is a vector in $\mathbb{R}^{768}$. The "length" and "direction" ideas above are exactly what is used to compare embeddings.
 
 **Key takeaway:** Vectors store related numbers together. Magnitude answers "how much?"; direction answers "which way?".
+
+**Bridge to the next question:** Once the robot's velocity and force are vectors, how can it determine whether two directions are aligned, how much work a force performs, or what torque a force creates? We need vector products.
 
 ---
 
@@ -217,6 +229,8 @@ print(np.cross(r, F3))                         # torque = [0, 0, 5]
 
 **Key takeaway:** Dot product → scalar (alignment, work, similarity). Cross product → vector (torque, rotation axis, surface normals).
 
+**Bridge to the next question:** A controller often needs only a direction, not the original distance or magnitude. How can a vector be converted into a pure direction, expressed in a coordinate basis, or reduced to its component along a target direction?
+
 ---
 
 ## 4. Unit Vectors, Basis Vectors and Projections
@@ -299,6 +313,8 @@ The component of $\mathbf{A}$ along the $X$ direction is 4.
 
 **Key takeaway:** Normalize to get direction, use a basis to get coordinates, project to get "how much along that direction".
 
+**Bridge to the next question:** If a robot has several sensors or candidate motion directions, do all of them contribute genuinely new information? Or are some measurements duplicates that can be built from the others? This leads to linear independence.
+
 ---
 
 ## 5. Linear Independence
@@ -341,6 +357,8 @@ In $\mathbb{R}^n$ you can never have more than $n$ independent vectors.
 **AI example.** If one feature is "temperature in °C" and another is "temperature in °F", the columns of the data matrix are dependent (multicollinearity). Linear regression then has no unique solution, and the matrix $X^TX$ becomes singular (Sections 7 and 11).
 
 **Key takeaway:** Independent vectors each contribute a new direction; dependent vectors are redundant.
+
+**Bridge to the next question:** We now have collections of vectors. How can we organise many vectors and equations into one object that maps an input state to an output state? This is the role of matrices.
 
 ---
 ## 6. Matrices
@@ -427,6 +445,8 @@ $$
 which is symmetric and shows up in linear regression, sensor calibration and PCA (Sections 11 and 15).
 
 **Key takeaway:** A matrix is a transformation. Multiplying matrices chains transformations; the transpose flips rows and columns and produces the symmetric matrix $X^TX$.
+
+**Bridge to the next question:** A matrix can stretch, rotate, reflect or collapse space. How can we tell whether a transformation preserves all dimensions or has destroyed information? The determinant provides the first test.
 
 ---
 
@@ -565,6 +585,8 @@ The second column is twice the first column, so $B$ is singular.
 
 **Key takeaway:** $\det(A)=0$ means information is lost: no inverse, dependent columns, and, for a robot Jacobian, a singular pose.
 
+**Bridge to the next question:** If the transformation has not collapsed a dimension, can we recover the unknown input from a measured output? We now solve the system $A\mathbf{x}=\mathbf{b}$.
+
 ---
 
 ## 8. Solving Linear Systems
@@ -644,6 +666,8 @@ Notice the multiplier 2 used in the elimination. It is stored in the matrix $L$ 
 If there are more equations than unknowns, or the matrix is singular, the ordinary inverse does not exist. Handling these cases requires vector spaces, rank and the pseudoinverse, which are the subjects of Sections 9, 11 and 18.
 
 **Key takeaway:** For square non-singular systems, the inverse gives $\mathbf{x}=A^{-1}\mathbf{b}$, but in practice Gaussian elimination (LU) is what computers use.
+
+**Bridge to the next question:** Real robots are not always square, fully actuated systems. A robot may have more joint variables than task coordinates, or measurements may be redundant. How do we describe the set of reachable outputs and the motions that produce no output change?
 
 ---
 
@@ -776,6 +800,8 @@ For our example: $1+2=3$. This is a fundamental relationship: inputs are either 
 
 **Key takeaway:** Column space = what you can reach; null space = what you can change without changing the output; rank + nullity = number of inputs.
 
+**Bridge to the next question:** We know which directions are reachable, but the coordinate directions may not be perpendicular. Can we construct a clean orthogonal coordinate system so that components are easy to measure and computations are stable?
+
 ---
 ## 10. Orthogonality and Gram-Schmidt
 
@@ -886,6 +912,8 @@ There is an important numerical issue. In exact arithmetic, classical Gram-Schmi
 **Applications:** coordinate transformations, rotation matrices, PCA, signal processing, computer vision, numerical optimization.
 
 **Key takeaway:** Gram-Schmidt turns any independent set into a clean, perpendicular, unit-length coordinate system.
+
+**Bridge to the next question:** Once the columns are orthonormal, can we store the orthogonal directions and the coefficients needed to reconstruct the original matrix? This produces QR decomposition and a practical route to least squares.
 
 ---
 
@@ -1002,6 +1030,8 @@ print(np.linalg.solve(R, Q.T @ b))   # same answer via R x = Q^T b
 
 **Key takeaway:** QR gives a stable way to solve overdetermined (noisy) systems by solving a triangular system $R\mathbf{x}=Q^T\mathbf{b}$.
 
+**Bridge to the next question:** Least squares finds a best fit, but it does not yet explain the dominant directions of a transformation or a system's natural modes. Are there special directions that a matrix only stretches or shrinks?
+
 ---
 
 ## 12. Eigenvalues and Eigenvectors
@@ -1085,6 +1115,8 @@ For our example: $5\times2=10$ and $\det(A)=4(3)-1(2)=10$ .
 
 **Key takeaway:** Eigenvectors are the directions a matrix only stretches; eigenvalues are the stretch factors. Their sum is the trace and their product is the determinant.
 
+**Bridge to the next question:** If we use eigenvectors as a new coordinate basis, can the transformation become a set of independent scalar operations? That is the motivation for diagonalization.
+
 ---
 
 ## 13. Diagonalization
@@ -1138,6 +1170,8 @@ $$
 - For general rectangular matrices, eigenvalues are not defined at all. That is the problem the next topic, SVD, solves.
 
 **Key takeaway:** In the eigenvector basis, a complicated matrix becomes independent scalings, which makes powers, dynamics and stability easy to analyse.
+
+**Bridge to the next question:** Eigen-decomposition requires a square matrix and enough independent eigenvectors. What if our robot's data matrix is rectangular, or the matrix cannot be diagonalized? We need a more general factorization.
 
 ---
 ## 14. Singular Value Decomposition (SVD)
@@ -1260,6 +1294,8 @@ print(np.linalg.cond(A))      # 3.0  (= 6.708 / 2.236)
 
 **Key takeaway:** SVD = rotate, stretch, rotate. It works for any matrix and exposes rank, conditioning, null space and the best low-rank approximation.
 
+**Bridge to the next question:** SVD describes how a matrix transforms directions. For a robot's collected dataset, can we use those directions to retain the most informative variation while reducing the number of features? This is the goal of PCA.
+
 ---
 
 ## 15. Principal Component Analysis (PCA)
@@ -1340,6 +1376,8 @@ def pca(X, k):
 **Caution:** PCA is sensitive to feature scale. Standardize features with different units (amps vs. degrees) first.
 
 **Key takeaway:** PCA = eigenvectors of the covariance matrix = right singular vectors of the centered data.
+
+**Bridge to the next question:** PCA tells us which directions contain the most variance. But when we build an optimisation objective from errors and penalties, how can we tell whether the resulting cost surface has a well-defined minimum?
 
 ---
 
@@ -1499,6 +1537,8 @@ Gradient descent $\mathbf{x}\leftarrow\mathbf{x}-\alpha\,2A\mathbf{x}$ converges
 
 **Key takeaway:** Positive definite ⇒ all eigenvalues positive ⇒ bowl-shaped cost ⇒ unique minimum. Test it with eigenvalues, Sylvester's criterion, or Cholesky.
 
+**Bridge to the next question:** Once we know a matrix has useful structure, can we factor it so that repeated engineering calculations become faster and more reliable? This leads to LU, Cholesky and eigenvalue decompositions.
+
 ---
 
 ## 17. Matrix Decompositions: LU, Cholesky and Eigen
@@ -1579,6 +1619,8 @@ $$
 called **orthogonal diagonalization**. Why is it useful? It transforms a *coupled* linear operation into *independent* scaling operations along the eigenvector directions. This is central to understanding PCA (Section 15), stability and general matrix behaviour.
 
 **Key takeaway:** Factor once, solve many times. LU for general square systems, Cholesky for positive definite ones (fastest), QR for least squares, SVD for rank-deficient or ill-conditioned problems.
+
+**Bridge to the next question:** What if no ordinary inverse exists, because the system is rectangular or redundant? We need a generalised inverse that still gives a meaningful solution.
 
 ---
 ## 18. The Pseudoinverse
@@ -1679,6 +1721,8 @@ Here $(I-J^+J)$ projects any secondary motion $\dot{\mathbf{q}}_0$ (e.g., "move 
 
 **Key takeaway:** The pseudoinverse solves *any* linear system in the best-fit, smallest-size sense; in robotics it is the workhorse of redundant-arm inverse kinematics.
 
+**Bridge to the next question:** The pseudoinverse gives a mathematical answer, but which numerical method should a real controller use when the data are noisy or nearly singular? We now compare practical solvers.
+
 ---
 
 ## 19. Choosing a Least-Squares Method in Practice
@@ -1729,9 +1773,11 @@ print(np.linalg.cond(A), np.linalg.cond(A.T @ A))  # second is the square of the
 
 **Key takeaway:** Do not invert $A^TA$. Use QR for well-conditioned full-rank problems and SVD when rank or conditioning is in doubt.
 
+**Bridge to the next question:** We have now selected the tools needed to represent, transform, estimate and analyse the robot. The next step is to deepen the practical ideas that determine whether these methods behave reliably with real measurements.
+
 ---
 
-## 20. Summary and Quick Reference
+## 20. Integration Checkpoint: Summary and Quick Reference
 
 ### 20.1 Returning to the six-joint arm
 
@@ -1812,10 +1858,23 @@ We began with a six-joint arm and asked how to compute and control its end-effec
 5. Why should you avoid `inv(A.T @ A)` for regression? *(It squares the condition number; use `lstsq`, QR or SVD.)*
 6. A symmetric matrix has eigenvalues $2,\,-1$. Is it a valid positive definite cost matrix? *(No: it is indefinite.)*
 
-## New additions
 
-Vector norms
-2.1 L1 norm – Manhattan norm
+
+
+---
+
+# Additional connected topics and engineering investigations
+
+The following material was included after the original core chapters. It is retained in full and placed here as a connected extension. It deepens the ideas of magnitude, matrix amplification, conditioning, eigen-analysis, SVD and PCA. Use it to answer practical questions that arise when the ideal mathematical model is implemented on a real robot.
+
+## 21. Vector norms and matrix norms
+
+**Starting engineering question:** A robot controller reports an error vector. Is the error "large" because the total displacement is large, because one joint is far out of position, or because the sum of all joint deviations is large? The answer depends on how we measure magnitude. Norms make that choice explicit.
+
+
+### 21.1 Vector norms
+
+21.1.1 L1 norm – Manhattan norm
 The L1 norm is the sum of the absolute values of all vector components.
 \[
 \boxed{
@@ -1845,7 +1904,7 @@ Applications include:
 - Sparse optimization.
 - L1 regularization in machine learning.
 - Penalizing the total absolute control effort in a robot.
-2.2 L2 norm – Euclidean norm
+21.1.2 L2 norm – Euclidean norm
 The L2 norm is the ordinary geometric length of a vector.
 \[
 \boxed{
@@ -1875,7 +1934,7 @@ Applications:
 - Position error.
 - Trajectory tracking error.
 - Least-squares optimization.
-2.3 L-infinity norm – Maximum norm
+21.1.3 L-infinity norm – Maximum norm
 This norm measures the largest absolute component.
 \[
 \boxed{
@@ -1900,7 +1959,7 @@ Applications:
 - Worst-case sensor error.
 - Maximum deviation from a desired position.
 - Constraint monitoring.
-2.4 Comparing the norms
+21.1.4 Comparing the norms
 For the same vector:
 \[
 \mathbf x=
@@ -1927,7 +1986,7 @@ ubcmath.github.io
 
 The different norms measure magnitude differently. They are not competing definitions of physical distance; they are different mathematical tools suited to different objectives.
 
-3. Fundamental properties of norms
+21.1.5 Fundamental properties of norms
 A function qualifies as a norm if it satisfies four properties.
 
 For any vectors \(\mathbf x,\mathbf y\) and scalar \(a\):
@@ -1960,8 +2019,11 @@ Property 4 – Triangle inequality
 
 These properties ensure that the norm behaves consistently as a measure of magnitude.
 
+**Next question:** We can now measure the size of an error vector. But a matrix transforms vectors and may amplify some directions more than others. How do we measure the size and maximum amplification of a matrix?
+
 For example, the triangle inequality says that travelling directly between two points cannot be longer than travelling through an intermediate point, when distance is measured using a norm.
-4. Matrix norms
+### 21.2 Matrix norms
+
 We have studied vector norms. Now we need to measure matrices.
 
 A matrix norm measures the magnitude of a matrix.
@@ -1975,7 +2037,7 @@ A=
 \end{bmatrix}
 \]
 
-4.1 Frobenius norm
+21.2.1 Frobenius norm
 The Frobenius norm is the square root of the sum of squares of all matrix elements.
 \[
 \boxed{
@@ -1999,7 +2061,7 @@ Applications:
 - Comparing predicted and actual matrices.
 - Evaluating SVD approximations.
 - Measuring error in numerical simulations.
-4.2 Induced matrix norm
+21.2.2 Induced matrix norm
 An induced matrix norm measures the maximum amplification of a vector by a matrix.
 \[
 \boxed{
@@ -2062,7 +2124,10 @@ A=
 
 The L2 norm requires the largest singular value, which we will calculate using Python.
 
-What is a condition number?
+**Next question:** If a matrix can stretch a vector strongly in one direction and barely in another, what happens when we solve a system using that matrix? This leads to conditioning and sensitivity.
+
+## 22. Conditioning and sensitivity: will a small measurement error create a large solution error?
+
 Now we reach the most important concept in this lesson.
 
 Consider the linear system:
@@ -2181,7 +2246,10 @@ This assumes \(A\) is unchanged and the same induced norm is used consistently.
 
 The condition number gives a worst-case amplification bound, not a prediction that every perturbation will be amplified by exactly that factor.
 
-Connection to robotics: singularities in inverse kinematics
+**Next question:** A robot Jacobian is also a matrix that maps joint motion to hand motion. What does poor conditioning mean when the robot tries to move its end-effector near a singular pose?
+
+### 22.1 Connection to robotics: singularities in inverse kinematics
+
 This concept is extremely important in robotics.
 
 Recall the velocity relationship:
@@ -2269,8 +2337,11 @@ Here:
 - \(I\) is the identity matrix.
 The damping term improves numerical behaviour near singularities, at the cost of some task-space accuracy.
 
+**Next question:** The same matrix tools also describe physical systems. Can eigenvalues tell us how a robot structure vibrates, whether a controller is stable, and how uncertainty is oriented?
 
-Case study 1 – Vibration analysis of a two-degree-of-freedom robot structure
+
+## 23. Engineering case study 1 – Vibration analysis of a two-degree-of-freedom robot structure
+
 Engineering case study
 Imagine a robot mounting structure with two moving masses connected by springs.
 
@@ -2449,7 +2520,10 @@ Eigenvalue analysis helps engineers:
 5. Avoid excitation near resonant frequencies.
 Important limitation: This is an undamped linear model. Real robot structures may have damping, changing configurations, nonlinear stiffness and coupled actuator dynamics. Those need more detailed models.
 
-9. Case study 2 – Stability of a discrete-time robot control system
+**Next question:** Vibration analysis studies the natural modes of a physical structure. What if the matrix instead describes how a robot's tracking error evolves from one control sample to the next?
+
+## 24. Engineering case study 2 – Stability of a discrete-time robot control system
+
 Control systems application
 Consider a simplified robot tracking controller represented by:
 \[
@@ -2538,6 +2612,8 @@ Determine:
 4. Why reducing the controller sampling interval or retuning gains might change the eigenvalues.
 Research question: How does the spectral radius of a closed-loop system relate to its convergence rate?
 
+**Next question:** A robot's state is never known perfectly. How can we represent uncertainty in position and identify the directions in which the estimate is least certain?
+
 The spectral radius is:
 \[
 \rho(A)=\max_i|\lambda_i|
@@ -2545,7 +2621,8 @@ The spectral radius is:
 
 For an asymptotically stable discrete-time system, it is less than one. A value close to one generally indicates a slowly decaying mode.
 
-10. Case study 3 – Eigenvalue analysis for robot sensor fusion
+## 25. Engineering case study 3 – Eigenvalue analysis for robot sensor fusion
+
 AI and estimation application
 Suppose a mobile robot estimates its two-dimensional position using GPS and wheel encoders.
 
@@ -2605,14 +2682,20 @@ If the robot moves into an environment with poor GPS reception, what might happe
 
 Discuss which uncertainty directions might increase and how sensor fusion could reduce uncertainty using wheel encoder and IMU measurements.
 
+**Next question:** We have seen eigenvalues describe vibration modes, stability and uncertainty. How can we extend the same ideas to rectangular measurement matrices, identify effective rank, and construct a robust pseudoinverse? The extended SVD section develops this.
+
 For a general mass matrix \(M\), use a generalized eigenvalue solver such as:
-from scipy.linalg import eigheigenvalues, modes = eigh(K, M)
+```python
+from scipy.linalg import eigh
+eigenvalues, modes = eigh(K, M)
+```
 
 
 
 The eigh solver is appropriate here because both matrices are real symmetric and \(M\) is positive definite.
 
-## SVD
+## 26. Extended SVD: numerical rank, pseudoinverse and conditioning
+
 For a square matrix \(A\), an eigenvector keeps its direction under multiplication by \(A\):
 \[
 Av=\lambda v
@@ -2858,7 +2941,8 @@ This is useful for:
 - Building efficient approximations of large matrices.
 Caution: a small reconstruction error does not automatically mean the discarded information is irrelevant to the robot's task. A low-energy feature may still be important for detecting a small obstacle or a fault.
 
-## PCA
+## 27. Extended PCA: derivation, variance, reconstruction and feature scaling
+
 PCA is a mathematical method for identifying the directions in a dataset along which the data varies most. It helps reduce the number of variables while retaining as much of the original variation as possible.
 
 In robotics and AI, PCA is useful for:
@@ -3358,4 +3442,647 @@ For the optimal PCA subspace, the discarded variance equals the sum of the omitt
 
 This is a useful relationship for checking your implementation.
 
+**Next question:** PCA preserves directions of high variance, but how do we calculate the sensitivity of a model's output when its input or parameters change? We now move from linear transformations to derivatives of functions.
+
 Important: low reconstruction error does not guarantee good classification, obstacle detection, fault detection or robot control. PCA optimises variance preservation, not task accuracy.
+
+## 28. Vector and Matrix Differentiation – Foundations, Derivations and Robotics Applications
+Consider a robot arm. Its end-effector position depends on its joint angles:
+\[
+\mathbf{x}=f(\mathbf{q})
+\]
+
+If you change one joint angle slightly, how does the end-effector move?
+
+If you change several joint angles simultaneously, how does the entire robot configuration affect its position?
+
+These questions are answered using Jacobians and derivatives.
+
+If you want to optimize the robot's trajectory, you need gradients. If you want to understand curvature and second-order optimization, you need Hessians.
+
+1. First understand the types of functions
+Before differentiating, identify the input and output dimensions.
+1.1 Scalar-valued function of a scalar
+\[
+y=f(x)
+\]
+
+Example:
+\[
+f(x)=x^2+3x+2
+\]
+
+Its derivative is:
+\[
+\frac{df}{dx}=2x+3
+\]
+
+1.2 Scalar-valued function of a vector
+Now consider:
+\[
+f:\mathbb R^n\rightarrow\mathbb R
+\]
+
+The input is a vector, but the output is one scalar.
+
+Example:
+\[
+f(x,y)=x^2+3xy+2y^2
+\]
+
+The derivative is represented by the gradient:
+\[
+\nabla f=
+\begin{bmatrix}
+\frac{\partial f}{\partial x}\\
+\frac{\partial f}{\partial y}
+\end{bmatrix}
+\]
+
+1.3 Vector-valued function of a vector
+Consider:
+\[
+\mathbf y=f(\mathbf x)
+\]
+
+where:
+\[
+f:\mathbb R^n\rightarrow\mathbb R^m
+\]
+
+The output contains multiple functions. Its derivative is the Jacobian:
+\[
+J=
+\frac{\partial\mathbf y}{\partial\mathbf x}
+\]
+
+with dimensions:
+\[
+J\in\mathbb R^{m\times n}
+\]
+
+1.4 Matrix-valued function
+A function may also produce a matrix:
+\[
+A=A(x,y)
+\]
+
+For example:
+\[
+A(t)=
+\begin{bmatrix}
+t^2&\sin t\\
+e^t&3t
+\end{bmatrix}
+\]
+
+Its derivative is calculated element by element:
+\[
+\frac{dA}{dt}=
+\begin{bmatrix}
+2t&\cos t\\
+e^t&3
+\end{bmatrix}
+\]
+
+The four important derivative types
+Scalar → scalar	Ordinary derivative
+Vector → scalar	Gradient
+Vector → vector	Jacobian
+Scalar → matrix	Element-wise matrix derivative
+
+
+
+2. Partial differentiation and gradients
+A multivariable function may depend on several independent variables.
+
+Consider:
+\[
+f(x,y)=x^2+3xy+2y^2
+\]
+
+To differentiate with respect to \(x\), treat \(y\) as constant:
+\[
+\frac{\partial f}{\partial x}=2x+3y
+\]
+
+To differentiate with respect to \(y\), treat \(x\) as constant:
+\[
+\frac{\partial f}{\partial y}=3x+4y
+\]
+
+Therefore, the gradient is:
+\[
+\boxed{
+\nabla f(x,y)=
+\begin{bmatrix}
+2x+3y\\
+3x+4y
+\end{bmatrix}
+}
+\]
+
+2.1 Numerical example
+Evaluate the gradient at:
+\[
+x=1,\qquad y=2
+\]
+
+\[
+\nabla f(1,2)=
+\begin{bmatrix}
+2(1)+3(2)\\
+3(1)+4(2)
+\end{bmatrix}
+\]
+
+\[
+\boxed{
+\nabla f(1,2)=
+\begin{bmatrix}
+8\\11
+\end{bmatrix}
+}
+\]
+
+This means:
+- A small positive change in \(x\) increases \(f\) at approximately 8 units per unit change.
+- A small positive change in \(y\) increases \(f\) at approximately 11 units per unit change.
+2.2 Geometric meaning of the gradient
+The gradient points in the direction of maximum local increase of a differentiable scalar function.
+
+The negative gradient points in the direction of maximum local decrease.
+
+For a robot optimizer, the gradient can tell us which direction to adjust a trajectory parameter to reduce a cost function.
+2.3 Directional derivative
+The directional derivative measures the rate of change along a specified direction.
+
+For a unit vector \(d\):
+\[
+\boxed{D_df=\nabla f^Td}
+\]
+
+For the previous example, let:
+\[
+d=\frac{1}{\sqrt5}
+\begin{bmatrix}1\\2\end{bmatrix}
+\]
+
+Then:
+\[
+D_df=
+\begin{bmatrix}8&11\end{bmatrix}
+\frac{1}{\sqrt5}
+\begin{bmatrix}1\\2\end{bmatrix}
+\]
+
+\[
+\boxed{D_df=\frac{30}{\sqrt5}=6\sqrt5}
+\]
+
+This is the rate of increase in that direction at the chosen point.
+
+3. The Jacobian matrix
+The Jacobian generalises the derivative to vector-valued functions.
+
+Suppose:
+\[
+f(x,y)=
+\begin{bmatrix}
+f_1(x,y)\\
+f_2(x,y)
+\end{bmatrix}
+\]
+
+Its Jacobian is:
+\[
+\boxed{
+J=
+\begin{bmatrix}
+\frac{\partial f_1}{\partial x}&
+\frac{\partial f_1}{\partial y}\\
+\frac{\partial f_2}{\partial x}&
+\frac{\partial f_2}{\partial y}
+\end{bmatrix}
+}
+\]
+
+Each row corresponds to one output; each column corresponds to one input.
+3.1 Worked example
+Let:
+\[
+f(x,y)=
+\begin{bmatrix}
+x^2+y\\
+xy+\sin y
+\end{bmatrix}
+\]
+
+Calculate each partial derivative:
+\[
+\frac{\partial f_1}{\partial x}=2x
+,\quad
+\frac{\partial f_1}{\partial y}=1
+\]
+
+\[
+\frac{\partial f_2}{\partial x}=y
+,\quad
+\frac{\partial f_2}{\partial y}=x+\cos y
+\]
+
+Therefore:
+\[
+\boxed{
+J(x,y)=
+\begin{bmatrix}
+2x&1\\
+y&x+\cos y
+\end{bmatrix}
+}
+\]
+
+At \(x=2,y=0\):
+\[
+J(2,0)=
+\begin{bmatrix}
+4&1\\
+0&3
+\end{bmatrix}
+\]
+
+3.2 Why is the Jacobian important?
+For a small input change \(\Delta x\):
+\[
+\boxed{
+\Delta y\approx J\Delta x
+}
+\]
+
+This is the local linear approximation of a nonlinear function.
+
+The approximation becomes more accurate as the input change becomes sufficiently small, provided the function is differentiable.
+
+This relationship is fundamental to:
+- Robot forward and inverse kinematics.
+- Sensor fusion and state estimation.
+- Neural-network backpropagation.
+- Nonlinear least-squares optimization.
+- Motion planning and trajectory optimization.
+
+The multivariable chain rule
+The chain rule is essential when a function is built from multiple transformations.
+
+Suppose:
+\[
+\mathbf z=f(\mathbf y)
+\]
+
+and:
+\[
+\mathbf y=g(\mathbf x)
+\]
+
+Then:
+\[
+\mathbf z=f(g(\mathbf x))
+\]
+
+The Jacobian of the composite function is:
+\[
+\boxed{
+J_{\mathbf z,\mathbf x}
+=
+J_{\mathbf z,\mathbf y}
+J_{\mathbf y,\mathbf x}
+}
+\]
+
+Notice the order: the Jacobian of the outer function comes first.
+6.1 Worked example
+Let:
+\[
+u=x^2+y
+\]
+
+\[
+z=3u^2
+\]
+
+First:
+\[
+\frac{du}{d\mathbf x}
+=
+\begin{bmatrix}
+2x&1
+\end{bmatrix}
+\]
+
+Next:
+\[
+\frac{dz}{du}=6u
+\]
+
+Therefore:
+\[
+\frac{dz}{d\mathbf x}
+=
+6u
+\begin{bmatrix}
+2x&1
+\end{bmatrix}
+\]
+
+Substitute \(u=x^2+y\):
+\[
+\boxed{
+\nabla z=
+\begin{bmatrix}
+12x(x^2+y)\\
+6(x^2+y)
+\end{bmatrix}
+}
+\]
+
+You can verify this by first expanding:
+\[
+z=3(x^2+y)^2
+\]
+
+and differentiating directly.
+
+Both methods give the same result.
+6.2 Connection to neural-network backpropagation
+A neural network consists of successive transformations:
+\[
+x\rightarrow h_1\rightarrow h_2\rightarrow\hat y
+\]
+
+The chain rule propagates derivatives backwards from the output loss to earlier layers.
+
+This is the mathematical basis of backpropagation.
+
+For a sequence of layers:
+\[
+J_{\hat y,x}
+=
+J_{\hat y,h_2}
+J_{h_2,h_1}
+J_{h_1,x}
+\]
+
+The same mathematical principle applies whether the transformations describe robot kinematics or a neural network.
+
+7. Matrix differentiation: essential identities
+Matrix calculus is a collection of derivative rules for expressions involving vectors and matrices.
+
+We will use column vectors throughout this section.
+7.1 Derivative of a linear function
+Let:
+\[
+f(x)=a^Tx
+\]
+
+where \(a,x\in\mathbb R^n\).
+
+Then:
+\[
+\boxed{\nabla_x f=a}
+\]
+
+7.2 Derivative of a squared norm
+\[
+f(x)=x^Tx=\|x\|_2^2
+\]
+
+Expand:
+\[
+f(x)=x_1^2+x_2^2+\cdots+x_n^2
+\]
+
+Therefore:
+\[
+\boxed{\nabla_x(x^Tx)=2x}
+\]
+
+7.3 Derivative of a quadratic form
+Consider:
+\[
+f(x)=x^TAx
+\]
+
+where \(A\) is a constant matrix.
+
+The derivative is:
+\[
+\boxed{
+\nabla_x(x^TAx)=(A+A^T)x
+}
+\]
+
+If \(A\) is symmetric:
+\[
+A=A^T
+\]
+
+then:
+\[
+\boxed{\nabla_x(x^TAx)=2Ax}
+\]
+
+The Hessian is:
+\[
+\boxed{H=A+A^T}
+\]
+
+For symmetric \(A\), it becomes \(2A\).
+7.4 Derivative of a least-squares cost
+This identity is extremely important in robotics and machine learning.
+
+Let:
+\[
+J(x)=\frac12\|Ax-b\|_2^2
+\]
+
+Define the residual:
+\[
+r=Ax-b
+\]
+
+Then:
+\[
+J(x)=\frac12(Ax-b)^T(Ax-b)
+\]
+
+Differentiating:
+\[
+\boxed{
+\nabla_xJ=A^T(Ax-b)
+}
+\]
+
+The Hessian is:
+\[
+\boxed{
+H=A^TA
+}
+\]
+
+This result is used in least-squares estimation, inverse problems and parameter fitting.
+7.5 A compact reference table
+Expression	Gradient with respect to \(x\)
+\(a^Tx\)	\(a\)
+\(x^Tx\)	\(2x\)
+\(b^Tx\)	\(b\)
+\(x^TAx\)	\((A+A^T)x\)
+\(\frac12\|Ax-b\|^2\)	\(A^T(Ax-b)\)
+\(\frac12x^TAx-b^Tx\), symmetric \(A\)	\(Ax-b\)
+
+These identities assume the matrices and vectors not being differentiated are constant.
+
+Numerical differentiation: checking your analytical derivatives
+In practical research, an analytical derivative may contain a sign error, indexing error or incorrect matrix orientation.
+
+A numerical approximation can help verify it.
+9.1 Forward finite difference
+For a scalar function:
+\[
+f:\mathbb R^n\rightarrow\mathbb R
+\]
+
+the derivative with respect to \(x_i\) can be approximated as:
+\[
+\boxed{
+\frac{\partial f}{\partial x_i}
+\approx
+\frac{f(x+he_i)-f(x)}{h}
+}
+\]
+
+where \(e_i\) is the unit vector in direction \(i\).
+9.2 Central finite difference
+A more accurate approximation for smooth functions is:
+\[
+\boxed{
+\frac{\partial f}{\partial x_i}
+\approx
+\frac{f(x+he_i)-f(x-he_i)}{2h}
+}
+\]
+
+The central difference has a truncation error of order \(O(h^2)\), compared with \(O(h)\) for the forward difference.
+
+However, choosing \(h\) extremely small can increase floating-point cancellation errors.
+9.3 Numerical Jacobian
+For a vector-valued function:
+\[
+f:\mathbb R^n\rightarrow\mathbb R^m
+\]
+
+each Jacobian column can be approximated as:
+\[
+\boxed{
+J_{:,i}\approx
+\frac{f(x+he_i)-f(x-he_i)}{2h}
+}
+\]
+
+This provides a way to compare an analytical Jacobian with a numerical one.
+9.4 Numerical Hessian
+One option is to numerically differentiate the gradient:
+\[
+H_{:,i}\approx
+\frac{\nabla f(x+he_i)-\nabla f(x-he_i)}{2h}
+\]
+
+For research work, use appropriate step sizes and compare errors across several values of \(h\).
+
+Additional matrix-calculus identities
+11.1 Trace differentiation
+The trace of a square matrix is the sum of its diagonal elements:
+\[
+\operatorname{tr}(A)=\sum_i A_{ii}
+\]
+
+For a constant matrix \(A\):
+\[
+\boxed{
+\nabla_x\operatorname{tr}(Axx^T)
+=(A+A^T)x
+}
+\]
+
+If \(A\) is symmetric:
+\[
+\nabla_x\operatorname{tr}(Axx^T)=2Ax
+\]
+
+This is equivalent to differentiating a quadratic form because:
+\[
+\operatorname{tr}(Axx^T)=x^TAx
+\]
+
+11.2 Derivative of a matrix product
+If:
+\[
+C(t)=A(t)B(t)
+\]
+
+then:
+\[
+\boxed{
+\frac{dC}{dt}
+=
+\frac{dA}{dt}B+
+A\frac{dB}{dt}
+}
+\]
+
+The order of multiplication matters. Matrix multiplication is generally not commutative.
+11.3 Derivative of a transpose
+\[
+\boxed{
+\frac{dA^T}{dt}
+=
+\left(\frac{dA}{dt}\right)^T
+}
+\]
+
+11.4 Derivative of a matrix inverse
+For an invertible differentiable matrix \(A(t)\):
+\[
+A^{-1}A=I
+\]
+
+Differentiate both sides:
+\[
+\frac{dA^{-1}}{dt}A+
+A^{-1}\frac{dA}{dt}=0
+\]
+
+Rearranging:
+\[
+\boxed{
+\frac{dA^{-1}}{dt}
+=
+-A^{-1}\frac{dA}{dt}A^{-1}
+}
+\]
+
+This is useful in sensitivity analysis and differentiable numerical models.
+
+---
+
+## what have we gained, and why does calculus come next?
+
+Linear algebra has given us tools to represent a robot's state, combine directions, transform coordinate frames, test reachability, solve systems, fit noisy measurements, analyse vibration and stability, represent uncertainty, and reduce high-dimensional data.
+
+Differentiation now tells us how these quantities change when an input, joint angle, trajectory parameter or model parameter changes. In this section, the gradient describes the local direction of change of a scalar objective, the Jacobian describes the local change of a vector output, and the Hessian describes second-order curvature.
+
+**Important distinction:** differentiation is one part of calculus. Calculus also studies integration and the broader behaviour of changing quantities. The next module, **Calculus**, will build on the derivatives introduced here and develop limits, continuity, differentiation techniques, integration and their engineering applications.
+
+### Question to open the next module
+
+A robot arm is moving toward a target. Linear algebra lets us represent its joint angles and calculate how a small joint change maps to a small end-effector displacement. But how can we calculate the exact rate of change at an instant, determine how velocity changes into acceleration, and use those rates to design a smooth trajectory over time?
+
+**This is the starting question for the next module: Calculus.**

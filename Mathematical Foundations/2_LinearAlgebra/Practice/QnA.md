@@ -129,3 +129,97 @@ For a redundant robot, null-space joint motions produce **no change in end-effec
    - staying away from joint limits,
    - avoiding singular configurations,
    - minimizing energy or keeping a preferred posture.
+
+## Q22. Why are gradients needed?
+
+A gradient tells us how a scalar-valued function changes with respect to its input variables. For a function \(f:\mathbb R^n\to\mathbb R\),
+
+\[
+\nabla f(\mathbf x)=
+\begin{bmatrix}
+\partial f/\partial x_1\\
+\partial f/\partial x_2\\
+\vdots\\
+\partial f/\partial x_n
+\end{bmatrix}.
+\]
+
+The gradient points in the direction of the steepest local increase. Its negative points in the direction of steepest local decrease.
+
+In robotics and machine learning, gradients are used to:
+- Reduce a trajectory cost or energy function.
+- Tune controller parameters.
+- Train neural-network weights using gradient descent and backpropagation.
+- Optimise joint configurations subject to constraints.
+
+For example, if \(J(\mathbf q)\) measures a robot's motion cost, an update such as
+
+\[
+\mathbf q_{\text{new}}=\mathbf q-\alpha\nabla J(\mathbf q)
+\]
+
+moves the configuration toward a lower-cost value for a suitably chosen step size \(\alpha\). The gradient gives a local direction; it does not by itself guarantee a global optimum.
+
+## Q23. Why are Jacobians useful in robotics?
+
+A Jacobian is a matrix of first-order partial derivatives. It describes how small changes in a robot's input variables produce small changes in its outputs.
+
+For a robot whose end-effector position is \(\mathbf p=f(\mathbf q)\), where \(\mathbf q\) contains the joint variables,
+
+\[
+J(\mathbf q)=\frac{\partial \mathbf p}{\partial \mathbf q},
+\qquad
+\dot{\mathbf p}=J(\mathbf q)\dot{\mathbf q}.
+\]
+
+The Jacobian is useful because it:
+- Converts joint velocities into end-effector velocity.
+- Helps solve inverse-velocity kinematics.
+- Identifies singular configurations through rank loss.
+- Supports force and torque relationships (with the appropriate transpose relationship).
+- Enables local linearisation for control and numerical optimisation.
+
+For a redundant robot, the Jacobian may have a non-trivial null space. Null-space motion can then support secondary objectives such as obstacle avoidance or joint-limit avoidance while preserving the primary end-effector velocity to first order.
+
+## Q24. How does the Hessian affect optimisation?
+
+The Hessian is the matrix of second-order partial derivatives of a scalar function:
+
+\[
+H(\mathbf x)=\nabla^2 f(\mathbf x).
+\]
+
+The gradient describes the local slope; the Hessian describes how that slope changes, or the local curvature.
+
+For a twice-differentiable function:
+- **Positive definite Hessian:** positive curvature in every nonzero direction; a stationary point is a strict local minimum.
+- **Negative definite Hessian:** negative curvature in every direction; a stationary point is a strict local maximum.
+- **Indefinite Hessian:** curvature has both signs; a stationary point is a saddle point.
+- **Positive semidefinite Hessian:** non-negative curvature; this is consistent with convexity for a twice-differentiable function over a convex domain.
+
+Optimisers use Hessian information to estimate curvature and choose more informed steps. Newton's method, for example, uses
+
+\[
+\mathbf x_{\text{new}}
+=\mathbf x-H(\mathbf x)^{-1}\nabla f(\mathbf x),
+\]
+
+when the Hessian is invertible and the step is appropriate. In robotics, Hessians appear in trajectory optimisation and second-order methods. They can improve convergence, but computing and solving with a large Hessian can be expensive.
+
+## Q25. Why does numerical differentiation have limitations?
+
+Numerical differentiation estimates derivatives from nearby function evaluations. A common central-difference estimate is
+
+\[
+f'(x)\approx\frac{f(x+h)-f(x-h)}{2h}.
+\]
+
+The choice of step size \(h\) creates a trade-off:
+
+- **If \(h\) is too large**, the approximation may have significant truncation error because the function is not locally linear over that interval.
+- **If \(h\) is too small**, subtracting nearly equal floating-point values can cause cancellation and round-off error.
+- **Noisy measurements** can make derivative estimates unstable.
+- **Discontinuous or non-smooth functions** may not have a well-defined derivative at some points.
+- **Higher-dimensional inputs** require many function evaluations when estimating a full Jacobian or Hessian.
+
+Numerical derivatives are still valuable for checking analytical gradients and Jacobians. A good practice is to test several step sizes and compare numerical results against analytical derivatives, using absolute and relative error rather than exact floating-point equality.

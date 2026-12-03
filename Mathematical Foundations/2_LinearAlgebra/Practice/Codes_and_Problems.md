@@ -319,7 +319,7 @@ x=A^+b
 \]
 
 Verify by substituting into \(Ax=b\).
-Problem 4: low-rank approximation
+### Additional Exercise: Low-Rank Approximation
 A data matrix has singular values:
 \[
 [10,\ 5,\ 2,\ 1]
@@ -369,8 +369,7 @@ Calculate:
 4. Minimum components required to retain at least 90% variance.
 5. Minimum components required to retain at least 95% variance.
 
-### Problem 39:
-feature standardisation
+### Problem 39: feature standardisation
 A mobile robot collects two features:
 - Velocity: values around 0–2 m/s.
 - Motor current: values around 0–100 A.
@@ -415,7 +414,128 @@ The PCA-based classifier has:
 - Inference time: 5 ms
 Discuss whether this is an acceptable engineering trade-off. What additional information would you need before deciding?
 
-# Part B: Python Code
+### Problem 43: gradient calculation
+Given:
+\[
+f(x,y)=3x^2+2xy+4y^2
+\]
+
+Calculate:
+1. \(\partial f/\partial x\).
+2. \(\partial f/\partial y\).
+3. The gradient.
+4. The gradient at \((1,2)\).
+5. The directional derivative along the unit vector:
+   \[
+   d=\frac1{\sqrt2}\begin{bmatrix}1\1\end{bmatrix}
+   \]
+### Problem 44: Jacobian calculation
+Given:
+\[
+f(x,y)=
+\begin{bmatrix}
+x^2+y^2\\
+xy\\
+x-y
+\end{bmatrix}
+\]
+
+Calculate the \(3\times2\) Jacobian matrix.
+
+Then evaluate it at:
+\[
+(x,y)=(2,1)
+\]
+
+Explain the physical meaning of the three rows and two columns if the inputs represent robot joint variables and the outputs represent three measured quantities.
+
+### Problem 45: Hessian and classification
+Given:
+\[
+f(x,y)=2x^2+4xy+5y^2
+\]
+
+Calculate:
+1. The gradient.
+2. The Hessian.
+3. The determinant of the Hessian.
+4. Its eigenvalues.
+5. Whether the Hessian is positive definite, negative definite or indefinite.
+What does this imply about the curvature of the function?
+
+### Problem 46: least-squares gradient
+Given:
+\[
+A=
+\begin{bmatrix}
+1&0\\
+1&1\\
+1&2
+\end{bmatrix}
+,\qquad
+b=
+\begin{bmatrix}
+1\\2\\2
+\end{bmatrix}
+\]
+
+and:
+\[
+J(x)=\frac12\|Ax-b\|^2
+\]
+
+Calculate:
+1. \(\nabla J(x)\).
+2. \(A^TA\).
+3. The Hessian.
+4. The least-squares minimiser by solving the normal equations.
+Verify that the gradient is zero at the solution.
+
+### Problem 47: two-link robot Jacobian
+For:
+\[
+L_1=0.5\text{ m},\qquad L_2=0.3\text{ m}
+\]
+
+\[
+\theta_1=30^\circ,\qquad\theta_2=60^\circ
+\]
+
+Calculate:
+1. End-effector position.
+2. The Jacobian.
+3. End-effector velocity for:
+   \[
+   \dot q=\begin{bmatrix}0.2\0.4\end{bmatrix}
+   \text{ rad/s}
+   \]
+4. Verify the result with a small numerical joint displacement.
+
+### Problem 48: trajectory optimization
+Given:
+\[
+X_{\text{ref}}=
+\begin{bmatrix}
+0\\1\\2\\4
+\end{bmatrix}
+,\qquad
+X=
+\begin{bmatrix}
+0\\0\\0\\0
+\end{bmatrix}
+,\qquad
+\lambda=2
+\]
+
+Calculate:
+1. The first-difference matrix \(D\).
+2. The smoothness matrix \(L=D^TD\).
+3. The cost \(J(X)\).
+4. The gradient \(\nabla J(X)\).
+5. One gradient-descent update with \(\alpha=0.1\).
+
+
+# Part B: Python Implementation Exercises
  
 All examples use NumPy/SciPy/Matplotlib. Install with `pip install numpy scipy matplotlib`.
  
@@ -722,3 +842,519 @@ for a well-scaled test matrix.
 ## 27. estimate_plane_normal(points) – estimate a 3D plane normal using PCA.
 
 ## 28. compare_pca_methods(X) – compare covariance-based PCA and SVD-based PCA.
+
+## For the following code problems
+Required test conditions:
+- At least three different input dimensions.
+- At least three robot configurations.
+- Multiple finite-difference step sizes.
+- A singular or near-singular Jacobian configuration.
+- A convex quadratic optimization problem.
+- A comparison of analytical and numerical derivatives.
+
+### gradient(f, x) – central finite-difference gradient for a scalar function.
+
+### jacobian(f, x) – central finite-difference Jacobian for a vector-valued function.
+
+### hessian_from_gradient(grad_f, x) – numerical Hessian.
+
+### two_link_jacobian(q, L1, L2) – analytical robot Jacobian.
+
+### verify_jacobian(analytical, numerical) – calculate absolute and relative error.
+
+### quadratic_cost(x, A, b) – least-squares cost and gradient.
+
+### trajectory_cost(X, X_ref, lam) – trajectory objective.
+
+### trajectory_gradient(X, X_ref, lam) – analytical gradient.
+
+### gradient_descent(f, grad_f, x0, alpha) – optimizer with convergence monitoring.
+
+---
+
+# Part C: Worked Solutions for the Extended Problem Set
+
+This section supplies worked answers for the exercises that were originally posed without solutions. Existing worked answers for Problems 1–27 are retained above.
+
+## Problem 20: Linear Combination
+
+The expression defines \(A=[1,0]^T\) and \(B=[0,1]^T\). Therefore,
+
+\[
+C=5A+7B
+=5\begin{bmatrix}1\0\end{bmatrix}
++7\begin{bmatrix}0\1\end{bmatrix}
+=\boxed{\begin{bmatrix}5\7\end{bmatrix}}.
+\]
+
+## Problem 28: Robot Actuator Response
+
+Given \(A=\operatorname{diag}(0.7,0.9)\) and \(\mathbf x_0=[5,3]^T\):
+
+1. **Eigenvalues and eigenvectors**
+
+   \[
+   \lambda_1=0.7,\quad v_1=[1,0]^T;\qquad
+   \lambda_2=0.9,\quad v_2=[0,1]^T.
+   \]
+
+2. **State after five iterations**
+
+   \[
+   \mathbf x_5=A^5\mathbf x_0
+   =\begin{bmatrix}5(0.7)^5\\3(0.9)^5\end{bmatrix}
+   \approx\begin{bmatrix}0.84035\\1.77147\end{bmatrix}.
+   \]
+
+3. **State after twenty iterations**
+
+   \[
+   \mathbf x_{20}
+   =\begin{bmatrix}5(0.7)^{20}\\3(0.9)^{20}\end{bmatrix}
+   \approx\begin{bmatrix}0.0039896\\0.364730\end{bmatrix}.
+   \]
+
+4. **Faster-decaying mode:** the first component, because \(0.7<0.9\).
+
+5. **Iterations to fall below 1% of the initial magnitude**
+
+   Require \(|\lambda|^k<0.01\). Thus
+   \(k>\ln(0.01)/\ln|\lambda|\).
+   The first component requires **13 iterations** and the second requires **44 iterations**.
+
+## Problem 29: Manipulator Vibration
+
+Solve the generalised eigenvalue problem \(K\mathbf v=\lambda M\mathbf v\).
+
+\[
+\det(K-\lambda M)
+=\begin{vmatrix}6-2\lambda&-2\\-2&4-\lambda\end{vmatrix}
+=2(\lambda-2)(\lambda-5)=0.
+\]
+
+Therefore \(\lambda_1=2\) and \(\lambda_2=5\).
+
+- For \(\lambda=2\), a mode shape is \(\mathbf v_1=[1,1]^T\).
+- For \(\lambda=5\), a mode shape is \(\mathbf v_2=[1,-2]^T\).
+
+The natural angular frequencies are
+
+\[
+\omega_1=\sqrt2\approx1.414\ \text{rad/s},\qquad
+\omega_2=\sqrt5\approx2.236\ \text{rad/s}.
+\]
+
+The second mode has the higher frequency. Increasing effective stiffness or reducing mass generally raises natural frequencies; the actual effect depends on how the structural change affects each mode.
+
+## Problem 30: Robot Localisation Uncertainty
+
+For \(P=\begin{bmatrix}9&3\\3&4\end{bmatrix}\),
+
+\[
+\det(P-\lambda I)=\lambda^2-13\lambda+27=0.
+\]
+
+Hence
+
+\[
+\lambda_{\max,\min}=\frac{13\pm\sqrt{61}}2
+\approx10.4051,\ 2.5949.
+\]
+
+Corresponding eigenvector directions can be taken as
+
+\[
+v_{\max}\propto
+\begin{bmatrix}(5+\sqrt{61})/6\\1\end{bmatrix},
+\qquad
+v_{\min}\propto
+\begin{bmatrix}(5-\sqrt{61})/6\\1\end{bmatrix}.
+\]
+
+Normalise these vectors if unit eigenvectors are required. The eigenvectors give the principal uncertainty directions; the eigenvalues give the variances along them.
+
+\[
+\frac{\lambda_{\max}}{\lambda_{\min}}
+=\frac{13+\sqrt{61}}{13-\sqrt{61}}
+\approx4.01.
+\]
+
+The larger-variance direction is less certain. Sensor placement or measurement design can prioritise reducing uncertainty along that direction.
+
+## Problem 31: Diagonalisation
+
+For \(A=\begin{bmatrix}6&2\\2&3\end{bmatrix}\),
+
+\[
+\det(A-\lambda I)
+=(6-\lambda)(3-\lambda)-4
+=\lambda^2-9\lambda+14
+=(\lambda-7)(\lambda-2).
+\]
+
+Thus the eigenvalues are \(7\) and \(2\). Choose eigenvectors
+
+\[
+v_1=\begin{bmatrix}2\\1\end{bmatrix},\qquad
+v_2=\begin{bmatrix}-1\\2\end{bmatrix}.
+\]
+
+Then
+
+\[
+P=\begin{bmatrix}2&-1\\1&2\end{bmatrix},\quad
+D=\begin{bmatrix}7&0\\0&2\end{bmatrix},\quad
+P^{-1}=\frac15\begin{bmatrix}2&1\\-1&2\end{bmatrix}.
+\]
+
+These satisfy \(A=PDP^{-1}\). Therefore
+
+\[
+A^5=PD^5P^{-1}
+=\begin{bmatrix}13452&6710\\6710&3387\end{bmatrix}.
+\]
+
+## Problem 32: Stability Diagnosis
+
+The eigenvalues are \(0.8,-0.95,1.02\).
+
+1. The system is **not asymptotically stable**, because one eigenvalue has magnitude \(1.02>1\).
+2. The mode associated with \(1.02\) grows.
+3. The negative eigenvalue \(-0.95\) produces sign alternation from one step to the next, while its magnitude below one makes the mode decay.
+4. If the initial state has exactly zero component along the unstable eigenvector, that unstable mode is not excited in the ideal linear model; the remaining modes decay. In practice, disturbances and numerical errors can excite it.
+5. The determinant is the product of eigenvalues. A product alone does not reveal whether each eigenvalue lies inside the unit circle; for example, one eigenvalue can exceed one while another has small magnitude.
+
+## Problem 33: Singular Values and Robot Movement
+
+Given \(\sigma_{\max}=5\) and \(\sigma_{\min}=0.5\):
+
+\[
+\|J\|_2=\sigma_{\max}=5,\qquad
+\kappa_2(J)=\frac{5}{0.5}=10.
+\]
+
+The maximum-to-minimum directional stretching ratio is **10**. If the second singular value approaches zero, the condition number grows without bound; motion in one task-space direction becomes poorly controllable, and inverse-kinematics solutions can require very large joint velocities.
+
+## Problem 34: Rank and Degrees of Freedom
+
+The singular values are \([4,2,0,0]\).
+
+1. Numerical rank: **2** (using the exact zero values supplied).
+2. Independent task-space directions: **2**.
+3. With four columns, nullity \(=4-2=\mathbf2\).
+4. The Jacobian can produce only a two-dimensional subspace of task-space velocities. It cannot produce an arbitrary velocity in a task space with more than two independent dimensions.
+
+## Problem 35: Pseudoinverse
+
+For \(A=\operatorname{diag}(2,4)\), the matrix is invertible, so its pseudoinverse equals its inverse:
+
+\[
+A^+=A^{-1}=\begin{bmatrix}1/2&0\\0&1/4\end{bmatrix}.
+\]
+
+Therefore
+
+\[
+x=A^+b
+=\begin{bmatrix}1/2&0\\0&1/4\end{bmatrix}
+\begin{bmatrix}6\\8\end{bmatrix}
+=\begin{bmatrix}3\\2\end{bmatrix}.
+\]
+
+Verification: \(Ax=[6,8]^T=b\).
+
+## Additional Exercise: Low-Rank Approximation
+
+The singular values are \([10,5,2,1]\). Total squared energy is
+
+\[
+10^2+5^2+2^2+1^2=130.
+\]
+
+- Rank-1 retained energy: \(100/130\approx\mathbf{76.92\%}\).
+- Rank-2 retained energy: \(125/130\approx\mathbf{96.15\%}\).
+- Minimum rank for at least 95%: **2**.
+
+Retaining 95% of total energy may still discard a low-variance feature that is crucial for detecting a rare or safety-critical fault. Explained variance is not the same as task performance or safety.
+
+## Problem 36: Point-Cloud Alignment
+
+Subtracting the centroids removes the translation component:
+
+\[
+P_c=P-\bar p,\qquad Q_c=Q-\bar q.
+\]
+
+Rotation can then be estimated from the centred point distributions. If the original, uncentred coordinates are used directly, the translation can contaminate the covariance/cross-covariance calculation and bias the estimated rotation. After estimating rotation, translation is recovered from the centroids.
+
+## Problem 37: Covariance Matrix
+
+For the supplied centred data,
+
+\[
+X_c^TX_c=
+\begin{bmatrix}10&8\\8&10\end{bmatrix}.
+\]
+
+There are \(N=4\) observations, so the sample covariance is
+
+\[
+C=\frac{1}{N-1}X_c^TX_c
+=\begin{bmatrix}10/3&8/3\\8/3&10/3\end{bmatrix}.
+\]
+
+Its eigenvalues are \(6\) and \(2/3\). A unit first principal direction is
+
+\[
+w_1=\frac1{\sqrt2}\begin{bmatrix}1\\1\end{bmatrix}.
+\]
+
+The explained variance of PC1 is
+
+\[
+\frac{6}{6+2/3}=0.9=\mathbf{90\%}.
+\]
+
+## Problem 38: Explained Variance
+
+Eigenvalues: \([12,6,1.5,0.5]\). Total variance \(=20\).
+
+| Component | Individual explained variance | Cumulative |
+|---|---:|---:|
+| PC1 | 60% | 60% |
+| PC2 | 30% | 90% |
+| PC3 | 7.5% | 97.5% |
+| PC4 | 2.5% | 100% |
+
+Minimum components: **2** for at least 90%; **3** for at least 95%.
+
+## Problem 39: Feature Standardisation
+
+Raw covariance PCA may favour motor current because its numerical scale and variance can be much larger than velocity's. Standardisation puts both features on a comparable scale:
+
+\[
+z_v=\frac{1.5-1.0}{0.5}=\mathbf1,\qquad
+z_I=\frac{60-50}{10}=\mathbf1.
+\]
+
+The standardised observation is \([1,1]^T\).
+
+## Problem 40: Dimensionality Reduction and Reconstruction
+
+Total variance \(=9+4+1=14\). Retaining two components preserves \(9+4=13\).
+
+- Retained variance: **13**.
+- Discarded variance: **1**.
+- Percentage lost: \(1/14\times100\approx\mathbf{7.14\%}\).
+
+The reconstruction omits variation along the third principal direction. The actual reconstruction error depends on the data and the retained subspace; for PCA, the discarded eigenvalue sum is the average squared reconstruction error under the usual centred-data convention.
+
+## Problem 41: Point-Cloud Geometry
+
+The eigenvalues are \([10,9.5,0.01]\). Two large eigenvalues and one very small eigenvalue indicate an approximately **planar** point cloud. The eigenvector associated with \(0.01\), the smallest eigenvalue, estimates the plane normal.
+
+Noise can perturb the covariance matrix and rotate the estimated eigenvector, especially when the separation between eigenvalues is small. If the second eigenvalue also becomes very small, the point cloud becomes approximately line-like; a unique plane normal is then not well determined.
+
+## Problem 42: PCA for Motor-Fault Monitoring
+
+The PCA classifier reduces inference time from 12 ms to 5 ms, but recall falls from 98% to 90% (an 8-percentage-point reduction). Whether this is acceptable depends on the consequences of missed faults and the real-time requirement.
+
+Before deciding, obtain:
+- The cost and severity of false negatives and false positives.
+- Per-fault recall, especially for rare or dangerous faults.
+- Precision, F1-score and confusion matrices.
+- Test-set size, class balance and confidence intervals.
+- End-to-end latency, including preprocessing and PCA projection.
+- Memory and compute requirements on the target hardware.
+- Whether the 90% recall meets a predefined safety requirement.
+
+For safety-critical monitoring, the recall reduction should not be accepted solely because 96% of variance is retained.
+
+## Problem 43: Gradient Calculation
+
+\[
+f(x,y)=3x^2+2xy+4y^2.
+\]
+
+\[
+\frac{\partial f}{\partial x}=6x+2y,\qquad
+\frac{\partial f}{\partial y}=2x+8y.
+\]
+
+Thus
+
+\[
+\nabla f=\begin{bmatrix}6x+2y\\2x+8y\end{bmatrix},
+\qquad
+\nabla f(1,2)=\begin{bmatrix}10\\18\end{bmatrix}.
+\]
+
+For \(d=[1,1]^T/\sqrt2\), the directional derivative is
+
+\[
+\nabla f(1,2)^Td=\frac{28}{\sqrt2}=\mathbf{14\sqrt2}\approx19.799.
+\]
+
+## Problem 44: Jacobian Calculation
+
+For
+
+\[
+f(x,y)=\begin{bmatrix}x^2+y^2\\xy\\x-y\end{bmatrix},
+\]
+
+the Jacobian is
+
+\[
+J(x,y)=
+\begin{bmatrix}
+2x&2y\\
+y&x\\
+1&-1
+\end{bmatrix}.
+\]
+
+At \((2,1)\),
+
+\[
+J(2,1)=
+\begin{bmatrix}
+4&2\\
+1&2\\
+1&-1
+\end{bmatrix}.
+\]
+
+Each row corresponds to one output quantity; each column corresponds to sensitivity to one input variable (for example, one robot joint). Entry \(J_{ij}\) is the rate of change of output \(i\) with respect to input \(j\).
+
+## Problem 45: Hessian and Classification
+
+\[
+f(x,y)=2x^2+4xy+5y^2.
+\]
+
+Gradient:
+
+\[
+\nabla f=\begin{bmatrix}4x+4y\\4x+10y\end{bmatrix}.
+\]
+
+Hessian:
+
+\[
+H=\begin{bmatrix}4&4\\4&10\end{bmatrix},\qquad
+\det(H)=40-16=\mathbf{24}.
+\]
+
+The eigenvalues are \(2\) and \(12\), both positive. Therefore \(H\) is **positive definite**, and the function is strictly convex. Its curvature is positive in every nonzero direction, so its stationary point is a strict global minimum.
+
+## Problem 46: Least-Squares Gradient
+
+Given \(J(x)=\frac12\|Ax-b\|_2^2\),
+
+\[
+\nabla J(x)=A^T(Ax-b),\qquad
+H=A^TA.
+\]
+
+For the supplied \(A\) and \(b\),
+
+\[
+A^TA=\begin{bmatrix}3&3\\3&5\end{bmatrix},\qquad
+A^Tb=\begin{bmatrix}5\\6\end{bmatrix}.
+\]
+
+The normal equations are
+
+\[
+\begin{bmatrix}3&3\\3&5\end{bmatrix}
+\begin{bmatrix}x_1\\x_2\end{bmatrix}
+=\begin{bmatrix}5\\6\end{bmatrix}.
+\]
+
+Solving gives
+
+\[
+\hat x=\begin{bmatrix}7/6\\1/2\end{bmatrix}.
+\]
+
+At this solution \(A^T(A\hat x-b)=0\), so the gradient is zero. The Hessian \(A^TA\) is positive definite, hence this is the unique least-squares minimiser.
+
+## Problem 47: Two-Link Robot Jacobian
+
+Given \(L_1=0.5\) m, \(L_2=0.3\) m, \(\theta_1=30^\circ\), \(\theta_2=60^\circ\):
+
+\[
+x=0.5\cos30^\circ+0.3\cos90^\circ
+\approx\mathbf{0.4330\ m},
+\]
+
+\[
+y=0.5\sin30^\circ+0.3\sin90^\circ
+=\mathbf{0.5500\ m}.
+\]
+
+The Jacobian is
+
+\[
+J=
+\begin{bmatrix}
+-0.55&-0.30\\
+0.4330&0
+\end{bmatrix}.
+\]
+
+For \(\dot q=[0.2,0.4]^T\) rad/s,
+
+\[
+\dot p=J\dot q
+=\begin{bmatrix}-0.23\\0.08660\end{bmatrix}\text{ m/s}.
+\]
+
+A forward finite-difference check uses
+\([f(q+\epsilon\dot q)-f(q)]/\epsilon\). For \(\epsilon=10^{-3}\), it gives approximately \([-0.23000865,\ 0.08654354]^T\) m/s; for \(\epsilon=10^{-5}\), approximately \([-0.23000009,\ 0.08660195]^T\) m/s. These approach the analytical result \([-0.23,\ 0.08660254]^T\) m/s. Reducing the step improves truncation error here, but an excessively small step can eventually increase round-off error.
+
+## Problem 48: Trajectory Optimisation
+
+For four points,
+
+\[
+D=\begin{bmatrix}
+-1&1&0&0\\
+0&-1&1&0\\
+0&0&-1&1
+\end{bmatrix},
+\]
+
+\[
+L=D^TD=
+\begin{bmatrix}
+1&-1&0&0\\
+-1&2&-1&0\\
+0&-1&2&-1\\
+0&0&-1&1
+\end{bmatrix}.
+\]
+
+Using the objective defined in Case Study 13,
+
+\[
+J(X)=\frac12\|X-X_{\rm ref}\|^2+
+\frac{\lambda}{2}X^TLX,
+\qquad
+\nabla J(X)=X-X_{\rm ref}+\lambda LX.
+\]
+
+Here \(X_{\rm ref}=[0,1,2,4]^T\), \(X=0\), and \(\lambda=2\).
+
+- Since \(X=0\), \(LX=0\).
+- Cost: \(J(0)=\frac12(0^2+1^2+2^2+4^2)=\mathbf{10.5}\).
+- Gradient: \(\nabla J(0)=[0,-1,-2,-4]^T\).
+- With \(\alpha=0.1\),
+
+\[
+X_{\rm new}=X-\alpha\nabla J(X)
+=\boxed{\begin{bmatrix}0\\0.1\\0.2\\0.4\end{bmatrix}}.
+\]
+
+This is one gradient-descent step toward the reference trajectory.
