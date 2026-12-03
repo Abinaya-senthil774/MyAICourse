@@ -337,6 +337,84 @@ A robot observes a set of points before and after a rigid transformation.
 
 Explain why the centroids must be subtracted before estimating rotation. What error could arise if you estimate rotation directly from the uncentred coordinates?
 
+### Problem 37: covariance matrix
+Given the centred dataset:
+\[
+X_c=
+\begin{bmatrix}
+1&2\\
+2&1\\
+-1&-2\\
+-2&-1
+\end{bmatrix}
+\]
+
+Calculate:
+1. \(X_c^TX_c\).
+2. The sample covariance matrix.
+3. The eigenvalues of the covariance matrix.
+4. The first principal direction.
+5. The percentage of variance explained by PC1.
+
+### Problem 38: explained variance
+A robot perception dataset has covariance eigenvalues:
+\[
+[12,\ 6,\ 1.5,\ 0.5]
+\]
+
+Calculate:
+1. Total variance.
+2. Individual explained variance ratios.
+3. Cumulative explained variance.
+4. Minimum components required to retain at least 90% variance.
+5. Minimum components required to retain at least 95% variance.
+
+### Problem 39:
+feature standardisation
+A mobile robot collects two features:
+- Velocity: values around 0–2 m/s.
+- Motor current: values around 0–100 A.
+Explain why PCA on the raw covariance matrix may favour current.
+
+Calculate the standardised values for one observation with velocity \(1.5\), mean velocity \(1.0\), velocity standard deviation \(0.5\); and current \(60\), mean current \(50\), current standard deviation \(10\).
+
+### Problem 40: dimensionality reduction and reconstruction
+A dataset has eigenvalues:
+\[
+[9,\ 4,\ 1]
+\]
+
+You retain only two components.
+
+Calculate:
+1. The retained variance.
+2. The discarded variance.
+3. The percentage of variance lost.
+4. Explain what this means for reconstruction.
+
+### Problem 41: point-cloud geometry
+A 3D point cloud has covariance eigenvalues:
+\[
+[10,\ 9.5,\ 0.01]
+\]
+
+Answer:
+1. Is the point cloud approximately planar, linear or volumetric?
+2. Which eigenvector estimates the surface normal?
+3. Why could measurement noise affect the estimated normal?
+4. What happens if the second eigenvalue is also very small?
+
+### Problem 42: PCA for motor-fault monitoring
+A motor-fault dataset contains 30 features. PCA retains 5 components and explains 96% of the variance.
+
+A classifier trained on the original features has:
+- Recall: 98%
+- Inference time: 12 ms
+The PCA-based classifier has:
+- Recall: 90%
+- Inference time: 5 ms
+Discuss whether this is an acceptable engineering trade-off. What additional information would you need before deciding?
+
 # Part B: Python Code
  
 All examples use NumPy/SciPy/Matplotlib. Install with `pip install numpy scipy matplotlib`.
@@ -636,3 +714,11 @@ for a well-scaled test matrix.
 ## 23. Implement the Kabsch alignment algorithm and test it using a known 3D rotation and translation.
 
 ## 24. Add Gaussian noise to the transformed point cloud and measure how the alignment error changes.
+
+## 25. Reconstruct_data(X, components) – project and reconstruct the original observations.
+
+## 26. select_components(eigenvalues, threshold) – find the minimum component count for a target variance.
+
+## 27. estimate_plane_normal(points) – estimate a 3D plane normal using PCA.
+
+## 28. compare_pca_methods(X) – compare covariance-based PCA and SVD-based PCA.

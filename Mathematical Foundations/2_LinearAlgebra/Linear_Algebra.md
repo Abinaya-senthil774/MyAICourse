@@ -2857,3 +2857,505 @@ This is useful for:
 - Reducing the dimensionality of learned features.
 - Building efficient approximations of large matrices.
 Caution: a small reconstruction error does not automatically mean the discarded information is irrelevant to the robot's task. A low-energy feature may still be important for detecting a small obstacle or a fault.
+
+## PCA
+PCA is a mathematical method for identifying the directions in a dataset along which the data varies most. It helps reduce the number of variables while retaining as much of the original variation as possible.
+
+In robotics and AI, PCA is useful for:
+- Reducing high-dimensional sensor data.
+- Extracting features from camera and LiDAR measurements.
+- Finding the dominant orientation of a point cloud.
+- Removing correlated or redundant features.
+- Visualising complex datasets.
+- Preprocessing data before machine-learning algorithms.
+Important distinction: PCA is an unsupervised linear dimensionality-reduction method. It does not know which features are important to a particular task. It preserves variance, not necessarily task-relevant information.
+
+Imagine an autonomous mobile robot collecting five measurements at every time step:
+- Linear velocity.
+- Angular velocity.
+- Left-wheel encoder speed.
+- Right-wheel encoder speed.
+- IMU acceleration.
+Some measurements may be strongly correlated. For example, left- and right-wheel speeds may both increase when the robot moves faster.
+
+If we train a machine-learning model using every measurement, we may introduce redundant information.
+
+PCA tries to find a smaller set of new variables that captures most of the variation in the original measurements.
+Suppose the original dataset has \(n\) observations and \(d\) features:
+\[
+X\in\mathbb R^{n\times d}
+\]
+
+PCA transforms it into:
+\[
+Z\in\mathbb R^{n\times k}
+\]
+
+where:
+\[
+k<d
+\]
+
+The transformed features are called principal components.
+
+2. Mathematical foundations: mean, variance and covariance
+Before deriving PCA, we need to understand three concepts.
+2.1 Mean
+For a feature \(x\) containing \(n\) observations:
+\[
+\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i
+\]
+
+The mean represents the central value of the observations.
+2.2 Variance
+Variance measures how widely observations are distributed around their mean:
+\[
+\sigma_x^2=\frac{1}{n-1}
+\sum_{i=1}^{n}(x_i-\bar{x})^2
+\]
+
+A large variance means the feature changes considerably. A small variance means its values are concentrated near the mean.
+2.3 Covariance
+Covariance measures how two variables change together:
+\[
+\operatorname{Cov}(x,y)=
+\frac{1}{n-1}
+\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})
+\]
+
+Interpretation:
+Covariance	Meaning
+Positive	Both variables tend to increase or decrease together
+Negative	One tends to increase as the other decreases
+Near zero	Little linear co-variation
+
+Covariance is not the same as correlation. Its magnitude depends on the measurement units.
+2.4 Covariance matrix
+For a dataset with \(d\) features, the covariance matrix is:
+\[
+\boxed{C=\frac{1}{n-1}X_c^TX_c}
+\]
+
+where \(X_c\) is the mean-centred data matrix.
+
+For three features:
+\[
+C=
+\begin{bmatrix}
+\operatorname{Var}(x_1)&
+\operatorname{Cov}(x_1,x_2)&
+\operatorname{Cov}(x_1,x_3)\\
+\operatorname{Cov}(x_2,x_1)&
+\operatorname{Var}(x_2)&
+\operatorname{Cov}(x_2,x_3)\\
+\operatorname{Cov}(x_3,x_1)&
+\operatorname{Cov}(x_3,x_2)&
+\operatorname{Var}(x_3)
+\end{bmatrix}
+\]
+
+The covariance matrix is symmetric and positive semidefinite. This is why eigenvalue decomposition can be used to derive PCA.
+
+3. Deriving PCA from first principles
+This is the most important mathematical part of the lesson.
+3.1 Find a direction of maximum variance
+Let \(x\) be a mean-centred observation and let \(w\) be a unit vector representing a candidate direction.
+
+Project the observation onto that direction:
+\[
+z=w^Tx
+\]
+
+The variance of the projected data is:
+\[
+\operatorname{Var}(z)=w^TCw
+\]
+
+We want to find the direction \(w\) that maximises this variance:
+\[
+\max_w w^TCw
+\]
+
+subject to:
+\[
+w^Tw=1
+\]
+
+The unit-length constraint prevents us from making the variance arbitrarily large simply by increasing the length of \(w\).
+3.2 Apply the Lagrange multiplier method
+Construct the Lagrangian:
+\[
+\mathcal L(w,\lambda)=
+w^TCw-\lambda(w^Tw-1)
+\]
+
+Differentiate with respect to \(w\):
+\[
+\frac{\partial\mathcal L}{\partial w}
+=2Cw-2\lambda w=0
+\]
+
+Rearranging:
+\[
+Cw=\lambda w
+\]
+
+Therefore:
+\[
+\boxed{Cw=\lambda w}
+\]
+
+This is an eigenvalue equation.
+
+Key result: the principal directions of a centred dataset are the eigenvectors of its covariance matrix.
+3.3 Identify the principal components
+The eigenvector associated with the largest eigenvalue is the first principal component.
+\[
+Cw_1=\lambda_1w_1
+\]
+
+with:
+\[
+\lambda_1\geq\lambda_2\geq\cdots\geq\lambda_d\geq0
+\]
+
+The second principal component is the eigenvector corresponding to the second-largest eigenvalue, and so on.
+
+For a covariance matrix, these eigenvectors can be chosen orthonormally.
+3.4 Why are the components uncorrelated?
+Let:
+\[
+W=[w_1\ w_2\ \cdots\ w_d]
+\]
+
+and transform the centred dataset:
+\[
+Z=X_cW
+\]
+
+The covariance matrix of the transformed data is:
+\[
+C_Z=W^TCW
+\]
+
+Since the columns of \(W\) are orthonormal eigenvectors:
+\[
+\boxed{
+C_Z=
+\begin{bmatrix}
+\lambda_1&0&\cdots&0\\
+0&\lambda_2&\cdots&0\\
+\vdots&\vdots&\ddots&\vdots\\
+0&0&\cdots&\lambda_d
+\end{bmatrix}
+}
+\]
+
+The transformed components are uncorrelated.
+
+Note: uncorrelated does not necessarily mean statistically independent. Independence requires additional assumptions, such as certain distributional conditions.
+
+4. Worked numerical example: PCA by hand
+Consider a dataset with two features:
+\[
+X=
+\begin{bmatrix}
+2&1\\
+3&2\\
+4&3\\
+5&4
+\end{bmatrix}
+\]
+
+We want to reduce the two features into one principal component.
+Step 1: Calculate the mean
+\[
+\bar{x}_1=\frac{2+3+4+5}{4}=3.5
+\]
+
+\[
+\bar{x}_2=\frac{1+2+3+4}{4}=2.5
+\]
+
+Step 2: Centre the data
+Subtract the mean of each column:
+\[
+X_c=
+\begin{bmatrix}
+-1.5&-1.5\\
+-0.5&-0.5\\
+0.5&0.5\\
+1.5&1.5
+\end{bmatrix}
+\]
+
+Step 3: Calculate covariance
+\[
+C=\frac{1}{n-1}X_c^TX_c
+\]
+
+\[
+C=\frac13
+\begin{bmatrix}
+5&5\\
+5&5
+\end{bmatrix}
+\]
+
+Therefore:
+\[
+C=
+\begin{bmatrix}
+5/3&5/3\\
+5/3&5/3
+\end{bmatrix}
+\]
+
+Step 4: Calculate eigenvalues
+\[
+\det(C-\lambda I)=0
+\]
+
+\[
+\begin{vmatrix}
+5/3-\lambda&5/3\\
+5/3&5/3-\lambda
+\end{vmatrix}=0
+\]
+
+\[
+(5/3-\lambda)^2-(5/3)^2=0
+\]
+
+Expanding:
+\[
+\lambda^2-\frac{10}{3}\lambda=0
+\]
+
+Hence:
+\[
+\boxed{\lambda_1=\frac{10}{3},\qquad\lambda_2=0}
+\]
+
+Step 5: Calculate eigenvectors
+For the largest eigenvalue:
+\[
+w_1=
+\frac{1}{\sqrt2}
+\begin{bmatrix}1\\1\end{bmatrix}
+\]
+
+For the second eigenvalue:
+\[
+w_2=
+\frac{1}{\sqrt2}
+\begin{bmatrix}1\\-1\end{bmatrix}
+\]
+
+The first principal component points along the direction in which both features increase together.
+Step 6: Calculate explained variance
+Total variance:
+\[
+\lambda_1+\lambda_2=\frac{10}{3}
+\]
+
+First component:
+\[
+EVR_1=\frac{\lambda_1}{\lambda_1+\lambda_2}=1
+\]
+
+\[
+\boxed{EVR_1=100\%}
+\]
+
+In this deliberately simple dataset, the second feature is exactly the first feature minus one. The data lies on a straight line, so one principal component retains all its variation.
+Step 7: Project the data
+\[
+Z=X_cw_1
+\]
+
+\[
+Z=
+\begin{bmatrix}
+-1.5&-1.5\\
+-0.5&-0.5\\
+0.5&0.5\\
+1.5&1.5
+\end{bmatrix}
+\frac{1}{\sqrt2}
+\begin{bmatrix}1\\1\end{bmatrix}
+\]
+
+\[
+\boxed{
+Z=
+\begin{bmatrix}
+-2.121\\
+-0.707\\
+0.707\\
+2.121
+\end{bmatrix}
+}
+\]
+
+We have converted the original two-dimensional observations into one-dimensional values without losing any variation in this example.
+
+PCA can be calculated using either eigenvalue decomposition of the covariance matrix or SVD of the centred data matrix.
+
+This connection is important because SVD is often numerically preferable, particularly for high-dimensional datasets.
+
+Let:
+\[
+X_c=U\Sigma V^T
+\]
+
+be the SVD of the centred data matrix.
+
+The covariance matrix is:
+\[
+C=\frac{1}{n-1}X_c^TX_c
+\]
+
+Substitute the SVD:
+\[
+C=\frac{1}{n-1}
+(U\Sigma V^T)^T(U\Sigma V^T)
+\]
+
+\[
+C=\frac{1}{n-1}
+V\Sigma^TU^TU\Sigma V^T
+\]
+
+Since:
+\[
+U^TU=I
+\]
+
+we obtain:
+\[
+\boxed{
+C=V\frac{\Sigma^T\Sigma}{n-1}V^T
+}
+\]
+
+Therefore:
+- The columns of \(V\) are the principal directions.
+- The eigenvalues of the covariance matrix are the squared singular values divided by \(n-1\).
+- The principal-component scores are obtained from \(X_cV=U\Sigma\).
+Thus:
+\[
+\boxed{\lambda_i=\frac{\sigma_i^2}{n-1}}
+\]
+
+This is the mathematical relationship between PCA and SVD.
+Which approach should you use?
+Method	Advantages	Limitations
+Covariance + eigenvalue decomposition	Directly explains the covariance structure	Forming covariance can worsen numerical conditioning
+SVD of centred data	More numerically stable; avoids explicitly forming covariance	Can be computationally expensive for very large datasets
+Randomised/truncated SVD	Efficient for large matrices when only leading components are needed	Approximate; needs accuracy validation
+
+For most practical implementations, use a trusted PCA or SVD library rather than writing a production eigensolver yourself.
+
+6. Selecting the number of principal components
+A practical question is: how many components should we retain?
+
+Suppose a dataset has eigenvalues:
+\[
+\lambda=[8,\ 4,\ 2,\ 1]
+\]
+
+Total variance:
+\[
+V_T=8+4+2+1=15
+\]
+
+Explained variance ratio:
+\[
+EVR_i=\frac{\lambda_i}{\sum_j\lambda_j}
+\]
+
+Component	Eigenvalue	Explained variance	Cumulative variance
+PC1	8	53.33%	53.33%
+PC2	4	26.67%	80.00%
+PC3	2	13.33%	93.33%
+PC4	1	6.67%	100.00%
+
+If we want at least 90% explained variance, retain three components.
+
+Scree plot
+A scree plot displays eigenvalues in descending order.
+
+Look for an elbow: a point after which adding components contributes relatively little additional variance.
+
+However, an elbow is a heuristic, not a mathematical guarantee.
+6.2 Cumulative explained variance
+\[
+CEV(k)=
+\frac{\sum_{i=1}^{k}\lambda_i}
+{\sum_{i=1}^{d}\lambda_i}
+\]
+
+A common practice is to retain enough components to reach a chosen threshold, such as 90%, 95% or 99%.
+
+The threshold must be selected based on the application, not simply because it is a popular value.
+
+7. Standardisation: why feature scaling matters
+Consider a robot dataset containing:
+- Linear velocity: m/s.
+- Motor current: A.
+- Temperature: °C.
+- Wheel position: radians.
+These features have different units and numerical ranges.
+
+PCA on the raw covariance matrix may be dominated by a feature with a large numerical scale, even if that feature is not inherently more informative.
+7.1 Standard score
+For feature \(j\):
+\[
+z_{ij}=\frac{x_{ij}-\mu_j}{s_j}
+\]
+
+where \(s_j\) is the sample standard deviation.
+
+This gives each standardised feature approximately zero mean and unit variance.
+7.2 Covariance PCA versus correlation PCA
+- PCA on mean-centred raw features uses their covariance matrix.
+- PCA on standardised features is equivalent to PCA using the correlation matrix.
+Engineering decision:
+
+Use standardisation when features have different units or scales and you want to prevent scale alone from dominating.
+
+Do not standardise automatically. If physical magnitudes are meaningful and deliberately calibrated, removing those scale differences may hide important engineering information.
+
+Also, fit the scaler using training data only. Applying statistics from the full dataset before train/test splitting causes data leakage.
+
+8. Reconstruction and information loss
+PCA is not only a transformation. It can also reconstruct an approximation of the original dataset.
+
+For \(k\) retained components:
+\[
+Z=X_cW_k
+\]
+
+where \(W_k\) contains the first \(k\) principal directions.
+
+The reconstructed data is:
+\[
+\boxed{\hat X=ZW_k^T+\mu}
+\]
+
+where \(\mu\) is the original feature-mean vector.
+
+The reconstruction error is:
+\[
+E=\|X-\hat X\|_F^2
+\]
+
+For the optimal PCA subspace, the discarded variance equals the sum of the omitted eigenvalues:
+\[
+\frac{E}{n-1}=\sum_{i=k+1}^{d}\lambda_i
+\]
+
+This is a useful relationship for checking your implementation.
+
+Important: low reconstruction error does not guarantee good classification, obstacle detection, fault detection or robot control. PCA optimises variance preservation, not task accuracy.

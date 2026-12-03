@@ -408,3 +408,128 @@ A real point-cloud dataset contains noise, missing points, outliers and imperfec
 4. Outlier contamination.
 5. Nearly collinear or nearly planar points.
 Measure rotation error, translation error, point alignment RMSE and runtime. SVD gives the least-squares rigid alignment for known correspondences, but it does not by itself solve the correspondence or outlier problem.
+
+## Case Study 9 - finding the dominant orientation of a 3D point cloud
+A robot uses LiDAR or a depth camera to observe a surface. We want to estimate the dominant directions of the point cloud.
+
+PCA can identify the principal axes of the observed geometry.
+
+
+
+
+
+
+
+
+mdpi.com
+
+
+Problem
+Suppose the robot observes points on a roughly planar surface. The point cloud has three coordinates:
+\[
+P=
+\begin{bmatrix}
+x_1&y_1&z_1\\
+x_2&y_2&z_2\\
+\vdots&\vdots&\vdots\\
+x_N&y_N&z_N
+\end{bmatrix}
+\]
+
+We need to estimate:
+1. The centroid.
+2. The main direction of variation.
+3. The second direction within the plane.
+4. The direction normal to the plane.
+Step 1: Centre the point cloud
+\[
+P_c=P-\bar P
+\]
+
+Step 2: Calculate covariance
+\[
+C=\frac{1}{N-1}P_c^TP_c
+\]
+
+Step 3: Perform eigenvalue decomposition
+\[
+Cw_i=\lambda_iw_i
+\]
+
+Sort the eigenvalues:
+\[
+\lambda_1\geq\lambda_2\geq\lambda_3
+\]
+
+Interpretation:
+- \(w_1\): direction of maximum spread.
+- \(w_2\): second principal direction.
+- \(w_3\): direction of minimum spread.
+For a clean planar point cloud, \(w_3\) approximates the plane normal.
+Step 4: Estimate a plane
+Let the centroid be \(\bar p\) and the normal be \(w_3\).
+
+The plane equation is:
+\[
+\boxed{w_3^T(p-\bar p)=0}
+\]
+
+This can support:
+- Surface orientation estimation.
+- Robot grasping.
+- Table and floor detection.
+- Point-cloud segmentation.
+- Local geometric feature extraction.
+Step 5: Assess the geometry
+Use the eigenvalues to understand the point distribution.
+Eigenvalue pattern	Likely geometry
+\(\lambda_1\gg\lambda_2\approx\lambda_3\)	Approximately line-like
+\(\lambda_1\approx\lambda_2\gg\lambda_3\)	Approximately planar
+All three similar	Approximately volumetric or isotropic
+
+These are qualitative patterns, not absolute classification rules.
+Critical limitation
+If the point cloud is perfectly symmetric or has repeated eigenvalues, individual principal directions may not be unique. Noise can cause the estimated orientation to change substantially.
+
+PCA also does not automatically identify which points belong to the surface. Outliers must be addressed, for example using filtering or robust plane-fitting methods.
+
+## Case Study 10 - dimensionality reduction for motor condition monitoring
+Imagine a robot's motor produces sensor data containing:
+- RMS vibration.
+- Peak vibration.
+- Vibration kurtosis.
+- Motor current.
+- Motor temperature.
+- Rotational speed.
+- Spectral energy in multiple frequency bands.
+A fault-monitoring system may have dozens of correlated input features.
+
+PCA can transform these into a smaller number of components before a classification or anomaly-detection model.
+Problem definition
+Assume:
+\[
+X\in\mathbb R^{1000\times20}
+\]
+
+There are 1,000 measurement windows and 20 extracted features.
+
+We want to determine whether a smaller set of principal components can represent most of the variation.
+Workflow
+1. Divide data into training and testing sets.
+2. Fit a scaler using training data only.
+3. Transform training data.
+4. Fit PCA on the scaled training data.
+5. Select the number of components using the training data.
+6. Transform training and testing data using the same fitted PCA.
+7. Train a baseline fault classifier on all original features.
+8. Train another classifier using the reduced features.
+9. Compare the results.
+Metrics
+Metric	Why it matters
+Explained variance	Measures retained statistical variation
+Reconstruction error	Measures information lost during dimensionality reduction
+Accuracy	Overall classification performance
+Precision and recall	Particularly important when faults are rare
+F1-score	Balances precision and recall
+Inference time	Measures deployment efficiency
+Model size	Relevant to embedded robot syste
