@@ -809,41 +809,41 @@ Test the robot near a singular configuration.
 
 Measure joint velocity magnitude and end-effector velocity error.
  
-## 15. Write a function that calculates eigenvalues and eigenvectors and verifies each eigenpair.
+### 15. Write a function that calculates eigenvalues and eigenvectors and verifies each eigenpair.
 
 
-## 16. Write a function that checks whether a matrix is diagonalizable numerically.
+### 16. Write a function that checks whether a matrix is diagonalizable numerically.
 
 
-## 17. Write a simulation that calculates x(k+1) = Ax(k) for 100 steps.
+### 17. Write a simulation that calculates x(k+1) = Ax(k) for 100 steps.
 
-## 18. Implement a generalized eigenvalue solver for a mechanical vibration system.
+### 18. Implement a generalized eigenvalue solver for a mechanical vibration system.
 
-## 19. Write a function that verifies:
+### 19. Write a function that verifies:
 \[
 |A-U\Sigma V^T|_F<10^{-10}
 \]
 for a well-scaled test matrix.
 
-## 20. Implement numerical rank using a tolerance you calculate yourself.
+### 20. Implement numerical rank using a tolerance you calculate yourself.
 
-## 21.Implement a pseudoinverse using SVD, including a configurable singular-value cutoff.
+### 21.Implement a pseudoinverse using SVD, including a configurable singular-value cutoff.
 
-## 22. Write a low-rank approximation function that accepts the requested rank \(r\).
+### 22. Write a low-rank approximation function that accepts the requested rank \(r\).
 
-## 23. Implement the Kabsch alignment algorithm and test it using a known 3D rotation and translation.
+### 23. Implement the Kabsch alignment algorithm and test it using a known 3D rotation and translation.
 
-## 24. Add Gaussian noise to the transformed point cloud and measure how the alignment error changes.
+### 24. Add Gaussian noise to the transformed point cloud and measure how the alignment error changes.
 
-## 25. Reconstruct_data(X, components) – project and reconstruct the original observations.
+### 25. Reconstruct_data(X, components) – project and reconstruct the original observations.
 
-## 26. select_components(eigenvalues, threshold) – find the minimum component count for a target variance.
+### 26. select_components(eigenvalues, threshold) – find the minimum component count for a target variance.
 
-## 27. estimate_plane_normal(points) – estimate a 3D plane normal using PCA.
+### 27. estimate_plane_normal(points) – estimate a 3D plane normal using PCA.
 
-## 28. compare_pca_methods(X) – compare covariance-based PCA and SVD-based PCA.
+### 28. compare_pca_methods(X) – compare covariance-based PCA and SVD-based PCA.
 
-## For the following code problems
+### For the following code problems
 Required test conditions:
 - At least three different input dimensions.
 - At least three robot configurations.
@@ -872,9 +872,297 @@ Required test conditions:
 
 ---
 
+
+# Part D: Worked Python Implementations for Programming Exercises 15–23
+
+The following implementations correspond to the programming exercises numbered 15–23 in Part B. They are kept in a separate section so that they are not confused with the earlier numerical/application problem set, which uses some of the same numbers.
+
+## Programming Exercise 15: Eigenvalues, eigenvectors, and eigenpair verification
+
+```python
+import numpy as np
+
+def eigenpairs_with_verification(A, tol=1e-9):
+    A = np.asarray(A, dtype=float)
+    values, vectors = np.linalg.eig(A)
+    results = []
+
+    for i, lam in enumerate(values):
+        v = vectors[:, i]
+        residual = np.linalg.norm(A @ v - lam * v)
+        results.append({
+            "eigenvalue": lam,
+            "eigenvector": v,
+            "residual": residual,
+            "verified": residual <= tol * max(1.0, np.linalg.norm(A))
+        })
+    return results
+
+A = np.array([[4., 1.], [2., 3.]])
+for item in eigenpairs_with_verification(A):
+    print(item)
+```
+
+The residual \(||Av-\lambda v||_2\) measures how closely each computed pair satisfies the eigenvalue equation.
+
+## Programming Exercise 16: Numerical diagonalizability check
+
+```python
+import numpy as np
+
+def check_diagonalizable(A, tol=1e-9):
+    A = np.asarray(A, dtype=float)
+    if A.ndim != 2 or A.shape[0] != A.shape[1]:
+        raise ValueError("A must be square.")
+
+    values, vectors = np.linalg.eig(A)
+    n = A.shape[0]
+
+    rank = np.linalg.matrix_rank(vectors, tol=tol)
+    condition = np.linalg.cond(vectors)
+    return {
+        "diagonalizable_numerically": rank == n,
+        "eigenvector_matrix_rank": rank,
+        "matrix_size": n,
+        "eigenvector_matrix_condition": condition,
+        "warning": "A very large condition number means the numerical test may be unreliable."
+    }
+
+print(check_diagonalizable(np.array([[2., 1.], [1., 2.]])))
+print(check_diagonalizable(np.array([[1., 1.], [0., 1.]])))
+```
+
+A matrix is diagonalizable when it has a complete set of linearly independent eigenvectors. Numerically, the eigenvector matrix should have full rank. A poorly conditioned eigenvector matrix makes the decision sensitive to floating-point error.
+
+## Programming Exercise 17: Discrete state simulation for 100 steps
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+def simulate_discrete_system(A, x0, steps=100):
+    A = np.asarray(A, dtype=float)
+    x = np.asarray(x0, dtype=float)
+    if A.shape != (x.size, x.size):
+        raise ValueError("A must be square and compatible with x0.")
+
+    states = np.empty((steps + 1, x.size))
+    states[0] = x
+    for k in range(steps):
+        states[k + 1] = A @ states[k]
+    return states
+
+A = np.array([[0.90, 0.05], [0.00, 0.80]])
+x0 = np.array([1.0, 2.0])
+states = simulate_discrete_system(A, x0, 100)
+
+plt.plot(states[:, 0], label="State x1")
+plt.plot(states[:, 1], label="State x2")
+plt.xlabel("Step k")
+plt.ylabel("State value")
+plt.title("Discrete-time state evolution")
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+The simulation applies \(x_{k+1}=Ax_k\) repeatedly, storing the initial state and all 100 subsequent states.
+
+## Programming Exercise 18: Generalized eigenvalue solver for mechanical vibration
+
+For an undamped system, the vibration modes satisfy \(K\phi=\omega^2M\phi\), where \(K\) is the stiffness matrix and \(M\) is the mass matrix.
+
+```python
+import numpy as np
+from scipy.linalg import eigh
+
+def vibration_modes(K, M):
+    K = np.asarray(K, dtype=float)
+    M = np.asarray(M, dtype=float)
+    if K.shape != M.shape or K.shape[0] != K.shape[1]:
+        raise ValueError("K and M must be square matrices of the same size.")
+
+    eigenvalues, modes = eigh(K, M)
+    if np.any(eigenvalues < -1e-10):
+        raise ValueError("Negative eigenvalue: check the physical model.")
+
+    omega = np.sqrt(np.clip(eigenvalues, 0.0, None))
+    frequencies_hz = omega / (2 * np.pi)
+    return eigenvalues, omega, frequencies_hz, modes
+
+M = np.diag([2.0, 1.0])
+K = np.array([[6.0, -2.0], [-2.0, 4.0]])
+lam, omega, freq, modes = vibration_modes(K, M)
+
+print("Eigenvalues (omega^2):", lam)
+print("Natural frequencies (rad/s):", omega)
+print("Natural frequencies (Hz):", freq)
+print("Mode shapes (columns):\n", modes)
+```
+
+`eigh` is appropriate here because the standard mechanical mass and stiffness matrices are symmetric, and the mass matrix should be positive definite.
+
+## Programming Exercise 19: Verify SVD reconstruction
+
+```python
+import numpy as np
+
+def verify_svd_reconstruction(A, tolerance=1e-10):
+    A = np.asarray(A, dtype=float)
+    U, singular_values, Vt = np.linalg.svd(A, full_matrices=False)
+    reconstructed = U @ np.diag(singular_values) @ Vt
+    error = np.linalg.norm(A - reconstructed, ord="fro")
+    return {
+        "frobenius_error": error,
+        "tolerance": tolerance,
+        "verified": error < tolerance,
+        "U": U,
+        "singular_values": singular_values,
+        "Vt": Vt
+    }
+
+A = np.array([[3.0, 1.0], [0.0, 2.0], [1.0, 4.0]])
+result = verify_svd_reconstruction(A)
+print("Reconstruction error:", result["frobenius_error"])
+print("Verified:", result["verified"])
+```
+
+The requested inequality is checked directly using the Frobenius norm. A well-scaled test matrix helps avoid an unnecessarily strict absolute tolerance.
+
+## Programming Exercise 20: Numerical rank with a calculated tolerance
+
+```python
+import numpy as np
+
+def numerical_rank(A):
+    A = np.asarray(A, dtype=float)
+    singular_values = np.linalg.svd(A, compute_uv=False)
+    if singular_values.size == 0:
+        return 0, 0.0, singular_values
+
+    tol = max(A.shape) * np.finfo(float).eps * singular_values[0]
+    rank = int(np.sum(singular_values > tol))
+    return rank, tol, singular_values
+
+A = np.array([[1., 2., 3.], [2., 4., 6.], [1., 1., 1.]])
+rank, tol, s = numerical_rank(A)
+print("Singular values:", s)
+print("Calculated tolerance:", tol)
+print("Numerical rank:", rank)
+```
+
+The tolerance follows the common floating-point rule
+\(\tau=\max(m,n)\epsilon_{\mathrm{machine}}\sigma_{\max}\).
+
+## Programming Exercise 21: Pseudoinverse using SVD and configurable cutoff
+
+```python
+import numpy as np
+
+def pseudoinverse_svd(A, rtol=None, atol=0.0):
+    A = np.asarray(A, dtype=float)
+    U, s, Vt = np.linalg.svd(A, full_matrices=False)
+
+    if rtol is None:
+        rtol = max(A.shape) * np.finfo(float).eps
+    cutoff = max(atol, rtol * s[0]) if s.size else atol
+
+    s_inv = np.zeros_like(s)
+    keep = s > cutoff
+    s_inv[keep] = 1.0 / s[keep]
+    A_pinv = Vt.T @ np.diag(s_inv) @ U.T
+    return A_pinv, cutoff
+
+A = np.array([[1., 0.], [0., 1.], [1., 1.]])
+A_pinv, cutoff = pseudoinverse_svd(A, rtol=1e-10)
+print("Pseudoinverse:\n", A_pinv)
+print("Cutoff:", cutoff)
+print("Moore-Penrose check:", np.allclose(A @ A_pinv @ A, A))
+```
+
+The relative cutoff controls which singular values are treated as numerically zero. Increasing it suppresses small, noise-sensitive singular directions.
+
+## Programming Exercise 22: Rank-r low-rank approximation
+
+```python
+import numpy as np
+
+def low_rank_approximation(A, r):
+    A = np.asarray(A, dtype=float)
+    U, s, Vt = np.linalg.svd(A, full_matrices=False)
+    if not 1 <= r <= len(s):
+        raise ValueError("r must be between 1 and the number of singular values.")
+
+    A_r = U[:, :r] @ np.diag(s[:r]) @ Vt[:r, :]
+    return A_r, s
+
+A = np.array([[4., 0., 0.], [0., 2., 0.], [0., 0., 1.]])
+A2, singular_values = low_rank_approximation(A, r=2)
+print("Singular values:", singular_values)
+print("Rank-2 approximation:\n", A2)
+print("Frobenius approximation error:", np.linalg.norm(A - A2, ord="fro"))
+```
+
+Truncating the SVD to the largest \(r\) singular values gives the best rank-\(r\) approximation in the Frobenius norm.
+
+## Programming Exercise 23: Kabsch point-cloud alignment
+
+The implementation below finds the rigid rotation and translation that align corresponding points. Points are stored row-wise.
+
+```python
+import numpy as np
+
+def kabsch_alignment(P, Q):
+    P = np.asarray(P, dtype=float)
+    Q = np.asarray(Q, dtype=float)
+    if P.shape != Q.shape or P.ndim != 2 or P.shape[1] != 3:
+        raise ValueError("P and Q must have the same (N, 3) shape.")
+
+    p_mean = P.mean(axis=0)
+    q_mean = Q.mean(axis=0)
+    Pc = P - p_mean
+    Qc = Q - q_mean
+
+    H = Pc.T @ Qc
+    U, _, Vt = np.linalg.svd(H)
+    correction = np.eye(3)
+    correction[2, 2] = np.linalg.det(U @ Vt)
+    R = U @ correction @ Vt
+    t = q_mean - p_mean @ R
+    P_aligned = P @ R + t
+    return R, t, P_aligned
+
+# Generate a known 3D rotation (about z) and translation.
+theta = np.deg2rad(30.0)
+R_true = np.array([
+    [np.cos(theta), -np.sin(theta), 0.0],
+    [np.sin(theta),  np.cos(theta), 0.0],
+    [0.0,            0.0,           1.0]
+])
+t_true = np.array([1.0, -2.0, 0.5])
+
+P = np.array([
+    [0., 0., 0.],
+    [1., 0., 0.],
+    [0., 1., 0.],
+    [0., 0., 1.],
+    [1., 1., 1.]
+])
+Q = P @ R_true + t_true
+
+R_est, t_est, P_fit = kabsch_alignment(P, Q)
+print("Rotation error:", np.linalg.norm(R_est - R_true))
+print("Translation error:", np.linalg.norm(t_est - t_true))
+print("Point alignment RMS error:",
+      np.sqrt(np.mean(np.sum((P_fit - Q)**2, axis=1))))
+```
+
+The determinant correction prevents the SVD solution from returning a reflection. For exact, non-degenerate test points, the recovered rotation, translation, and alignment error should be close to their theoretical values, subject to floating-point precision.
+
+
 # Part C: Worked Solutions for the Extended Problem Set
 
-This section supplies worked answers for the exercises that were originally posed without solutions. Existing worked answers for Problems 1–27 are retained above.
+This section supplies worked answers for the numerical/application exercises that were originally posed without solutions. The separate programming exercises 15–23 are implemented in Part D above; their numbering is independent of the numerical problem numbering.
 
 ## Problem 20: Linear Combination
 
