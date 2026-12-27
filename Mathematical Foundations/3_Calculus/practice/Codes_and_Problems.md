@@ -73,3 +73,145 @@ J(w)=(w-4)^2
 Calculate the loss at \(w=2\), \(w=3\), \(w=4\) and \(w=5\).
 
 Explain where the minimum occurs and how a derivative could help identify it.
+
+Problem 1 – Robot trajectory
+A robot moves along a straight line:
+\[
+x(t)=2t^4-3t^2+5t
+\]
+
+Find its velocity and acceleration. Calculate both at \(t=1\).
+Problem 2 – Product rule
+A robot's position is:
+\[
+x(t)=(2t+1)(t^2+3)
+\]
+
+Find its velocity and calculate it at \(t=2\).
+Problem 3 – Chain rule
+A robot's angular position is:
+\[
+\theta(t)=\sin(3t^2+2)
+\]
+
+Find angular velocity.
+Problem 4 – Quotient rule
+A robot's speed-related function is:
+\[
+f(t)=\frac{t^2+4}{2t+1}
+\]
+
+Find \(f'(t)\) and evaluate it at \(t=1\).
+Problem 5 – Exponential model
+A motor's response is modelled by:
+\[
+\omega(t)=20(1-e^{-0.5t})
+\]
+
+Find angular acceleration and calculate it at \(t=2\).
+Problem 6 – AI loss
+A model uses:
+\[
+J(w)=(5w-15)^2
+\]
+
+Find the derivative and evaluate it at \(w=2\).
+Problem 7 – Combined differentiation
+Given:
+\[
+f(x)=(x^2+1)e^{3x}
+\]
+
+Find \(f'(x)\). Identify where you used the product rule and chain rule.
+Problem 8 – Research interpretation
+A robot's position sensor records noisy measurements. You calculate velocity using central differences.
+
+Explain:
+- Why numerical differentiation amplifies noise.
+- How step size affects the estimate.
+- Why smoothing measurements may help.
+- What information could be lost through smoothing.
+
+Challenge 1: Write a function that evaluates:
+\[
+f(x)=3x^5-4x^3+7x-2
+\]
+
+and another function that calculates its analytical derivative.
+
+Challenge 2: Implement the product rule for two arbitrary functions.
+
+Challenge 3: Implement the quotient rule, including a check for division by zero.
+
+Challenge 4: Implement a central-difference derivative calculator that accepts a function, an input value and a step size.
+
+Challenge 5: Compare analytical and numerical derivatives for:
+\[
+f(x)=(x^2+2)\sin(3x)
+\]
+
+at 10 different points. Plot the absolute error against the input value.
+
+Problem 1 – Two-variable energy function
+A robot's simplified energy cost is:
+\[
+E(v,a)=3v^2+4a^2+2va+10
+\]
+
+Find:
+1. \(\partial E/\partial v\)
+2. \(\partial E/\partial a\)
+3. Both derivatives at \(v=2,\ a=3\).
+4. Interpret the results.
+Problem 2 – Higher-order derivatives
+Given:
+\[
+f(x,y)=2x^3+5x^2y+3xy^2
+\]
+
+Find:
+1. \(f_x\)
+2. \(f_y\)
+3. \(f_{xx}\)
+4. \(f_{yy}\)
+5. \(f_{xy}\)
+6. \(f_{yx}\)
+Check whether the mixed derivatives are equal.
+Problem 3 – Implicit differentiation
+A robot is constrained by:
+\[
+x^2+4y^2=64
+\]
+
+Find:
+1. \(dy/dx\).
+2. The slope at \(x=4,\ y=\sqrt{3}\).
+3. Explain the physical meaning of the slope.
+Problem 4 – Robot trajectory constraint
+A robot's end-effector follows:
+\[
+x^2+y^2=0.25
+\]
+
+At a particular instant:
+\[
+x=0.3,\quad y=0.4,\quad \dot{x}=0.15
+\]
+
+Calculate \(\dot y\).
+Problem 5 – Multivariable AI loss
+A model's loss is:
+\[
+J(w_1,w_2)=
+(w_1+2w_2-6)^2
+\]
+
+Find:
+1. \(\partial J/\partial w_1\)
+2. \(\partial J/\partial w_2\)
+3. Both derivatives at \(w_1=1,\ w_2=2\).
+4. Explain what the two derivatives tell us about the parameters.
+Problem 6 – Research interpretation
+A numerical partial derivative is calculated using central differences. The estimated derivative changes significantly when the step size is reduced.
+
+Discuss at least three possible causes and propose an experiment to identify the most likely cause.
