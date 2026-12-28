@@ -215,3 +215,133 @@ Problem 6 – Research interpretation
 A numerical partial derivative is calculated using central differences. The estimated derivative changes significantly when the step size is reduced.
 
 Discuss at least three possible causes and propose an experiment to identify the most likely cause.
+
+Does the step size affect the jacoban accuracy?
+For each step size, calculate:
+\[
+E_{\max}=
+\max_{i,j}|J_{ij}^{analytic}-J_{ij}^{numeric}|
+\]
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.array([2.0, 1.0])
+
+J_true = analytical_jacobian(x)
+
+step_sizes = [10.0**(-i) for i in range(1, 8)]
+errors = []
+
+for h in step_sizes:
+    J_est = numerical_jacobian(F, x, h)
+    error = np.max(np.abs(J_true - J_est))
+
+    errors.append(error)
+
+    print(f"h={h:.0e}, max error={error:.8e}")
+
+plt.figure()
+plt.loglog(step_sizes, errors, marker="o")
+plt.xlabel("Step size h")
+plt.ylabel("Maximum absolute Jacobian error")
+plt.title("Numerical Jacobian accuracy")
+plt.grid(True)
+plt.show()
+
+For this polynomial function, central differences may be extremely accurate over a useful range of step sizes.
+
+However:
+- Large \(h\) produces truncation error.
+- Very small \(h\) can produce floating-point cancellation.
+- No single step size is optimal for every function.
+- Measurement noise can make numerical Jacobians unstable.
+
+Problem 1 – Jacobian construction
+Given:
+\[
+F(x,y)=
+\begin{bmatrix}
+3x^2+2y\\
+xy+4y^2
+\end{bmatrix}
+\]
+
+Find:
+1. The Jacobian matrix.
+2. Its dimensions.
+3. Its value at \((x,y)=(1,2)\).
+Problem 2 – Local approximation
+Given:
+\[
+F(x,y)=
+\begin{bmatrix}
+x^2+y\\
+2xy
+\end{bmatrix}
+\]
+
+At:
+\[
+(x,y)=(2,1)
+\]
+
+Calculate the approximate output change when:
+\[
+\Delta x=0.05,\qquad\Delta y=0.1
+\]
+
+Then calculate the exact output change and compare the errors.
+Problem 3 – Differential-drive robot
+A robot has:
+\[
+v=2\text{ m/s},\quad
+\omega=0.4\text{ rad/s},\quad
+\theta=60^\circ
+\]
+
+Calculate:
+1. The control-input Jacobian.
+2. The robot's global velocity.
+3. Explain why the Jacobian is \(3\times2\).
+Problem 4 – Sensor transformation
+A sensor point is transformed using:
+\[
+X=t_x+x_s\cos\theta-y_s\sin\theta
+\]
+
+\[
+Y=t_y+x_s\sin\theta+y_s\cos\theta
+\]
+
+Find the Jacobian with respect to:
+\[
+[t_x,t_y,\theta,x_s,y_s]
+\]
+
+Explain why the orientation derivative depends on the sensor point coordinates.
+Problem 5 – Uncertainty propagation
+Given:
+\[
+J=
+\begin{bmatrix}
+1&2\\
+3&1
+\end{bmatrix}
+\]
+
+and:
+\[
+\Sigma_x=
+\begin{bmatrix}
+0.01&0\\
+0&0.04
+\end{bmatrix}
+\]
+
+Calculate:
+\[
+\Sigma_y=J\Sigma_xJ^T
+\]
+
+Interpret the diagonal and off-diagonal values.
