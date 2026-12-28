@@ -345,3 +345,73 @@ Calculate:
 \]
 
 Interpret the diagonal and off-diagonal values.
+
+Problem 1 – Construct the Hessian
+Given:
+\[
+f(x,y)=4x^2+3xy+5y^2
+\]
+
+Calculate:
+1. First-order partial derivatives.
+2. Second-order partial derivatives.
+3. Hessian matrix.
+4. Eigenvalues.
+5. Determine whether the Hessian is positive definite.
+Problem 2 – Find and classify a stationary point
+Given:
+\[
+f(x,y)=2x^2+y^2-8x+6y+10
+\]
+
+Find:
+1. The gradient.
+2. The stationary point.
+3. The Hessian.
+4. The determinant.
+5. The classification.
+6. The function value at the stationary point.
+Problem 3 – Identify a saddle point
+Given:
+\[
+f(x,y)=x^2-y^2+4x+2y
+\]
+
+Find the stationary point and use the Hessian to classify it.
+Problem 4 – Robot optimization
+A robot trajectory planner uses:
+\[
+J(a,b)=5a^2+3b^2+2ab-10a-12b
+\]
+
+Calculate:
+1. The gradient.
+2. The Hessian.
+3. The stationary point.
+4. The determinant.
+5. Whether the stationary point is a minimum, maximum or saddle point.
+Problem 5 – AI loss analysis
+Consider:
+\[
+L(w_1,w_2)=
+(w_1+2w_2-5)^2+3w_1^2
+\]
+
+Find:
+1. The gradient.
+2. The Hessian.
+3. The determinant of the Hessian.
+4. Whether it is positive definite.
+5. Explain what this means for the curvature of the loss.
+Problem 6 – Research interpretation
+Suppose a numerical Hessian has the eigenvalues:
+\[
+\lambda_1=10.2,\qquad
+\lambda_2=0.003
+\]
+
+Discuss:
+- What the eigenvalues indicate.
+- Why optimization may be difficult.
+- How the small eigenvalue affects curvature.
+- What experimental evidence you would collect before choosing an optimization method.
