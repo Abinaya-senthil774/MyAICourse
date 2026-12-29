@@ -415,3 +415,83 @@ Discuss:
 - Why optimization may be difficult.
 - How the small eigenvalue affects curvature.
 - What experimental evidence you would collect before choosing an optimization method.
+
+Problem 1 – Robot angular approximation
+A robot's forward velocity is:
+\[
+v_x=3\cos\theta
+\]
+
+Its nominal orientation is \(45^\circ\), and the orientation changes by \(3^\circ\).
+
+Calculate:
+1. Exact velocity.
+2. First-order approximation.
+3. Second-order approximation.
+4. Absolute error for both approximations.
+Remember to convert degrees to radians before differentiation-based calculations.
+Problem 2 – Manipulator-related nonlinear function
+Consider:
+\[
+f(\theta)=\sin(\theta)+\cos(\theta)
+\]
+
+Construct the second-order Taylor approximation around:
+\[
+a=\frac{\pi}{4}
+\]
+
+Use it to estimate the function at:
+\[
+\theta=\frac{\pi}{4}+0.1
+\]
+
+Compare it against the exact result.
+Problem 3 – AI model approximation
+Consider:
+\[
+f(x)=e^{-x}
+\]
+
+Construct a third-order Maclaurin polynomial.
+
+Estimate:
+\[
+f(0.4)
+\]
+
+Calculate the absolute and relative error.
+Problem 4 – Multivariable approximation
+Consider:
+\[
+f(x,y)=x^2+3xy+y^2
+\]
+
+At:
+\[
+(x_0,y_0)=(2,1)
+\]
+
+Use:
+\[
+\Delta\mathbf{x}=
+\begin{bmatrix}
+0.1\\0.2
+\end{bmatrix}
+\]
+
+Calculate:
+1. Function value at the expansion point.
+2. Gradient.
+3. Hessian.
+4. First-order approximation.
+5. Second-order approximation.
+6. Exact function value at the new point.
+Problem 5 – Research interpretation
+A robot motion model has a first-order approximation error of 0.002 m/s for a 1-degree orientation change and 0.15 m/s for a 15-degree orientation change.
+
+Explain:
+1. Why the error increases.
+2. Whether a single linear model is appropriate for the full orientation range.
+3. How you would select a suitable approximation region.
+4. What experiment would validate your decision.
